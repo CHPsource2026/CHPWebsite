@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title description">
+  <title id="title">Anonymous man portrait</title>
+  <desc id="description">A neutral illustrated silhouette used when a team member photo is unavailable.</desc>
+  <rect width="800" height="1000" fill="#e4e1d6"/>
+  <circle cx="400" cy="345" r="168" fill="#aecf8a"/>
+  <circle cx="400" cy="343" r="116" fill="#f0ece0"/>
+  <path d="M286 328c5-121 48-183 114-183s109 62 114 183c-38-8-77-33-114-75-37 42-76 67-114 75Z" fill="#1e3d28"/>
+  <path d="M302 401c25 77 58 115 98 115s73-38 98-115c-1 104-32 173-98 173s-97-69-98-173Z" fill="#1e3d28"/>
+  <path d="M141 1000c16-246 106-381 259-381s243 135 259 381H141Z" fill="#1e3d28"/>
+  <path d="M335 610h130l31 105-96 73-96-73 31-105Z" fill="#f0ece0"/>
+</svg>

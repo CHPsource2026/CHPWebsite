@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title description">
+  <title id="title">Anonymous woman portrait</title>
+  <desc id="description">A neutral illustrated silhouette used when a team member photo is unavailable.</desc>
+  <rect width="800" height="1000" fill="#e4e1d6"/>
+  <circle cx="400" cy="345" r="168" fill="#aecf8a"/>
+  <path d="M223 381c0-177 71-260 177-260s177 83 177 260c0 61-21 120-57 162-14-85-56-143-120-143s-106 58-120 143c-36-42-57-101-57-162Z" fill="#1e3d28"/>
+  <circle cx="400" cy="343" r="111" fill="#f0ece0"/>
+  <path d="M280 325c18-111 68-168 120-168s102 57 120 168c-39-18-79-47-120-87-41 40-81 69-120 87Z" fill="#1e3d28"/>
+  <path d="M141 1000c16-246 106-381 259-381s243 135 259 381H141Z" fill="#1e3d28"/>
+  <path d="M335 610h130l31 105-96 73-96-73 31-105Z" fill="#f0ece0"/>
+</svg>
