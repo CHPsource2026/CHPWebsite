@@ -43,6 +43,9 @@
       "optional": true
     }
   },
+  "overrides": {
+    "tar": "8.1.7"
+  },
   "pnpm": {
     "overrides": {
       "tar": "8.1.7",
