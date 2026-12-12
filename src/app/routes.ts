@@ -33,11 +33,13 @@ import { DrivingEventsPage } from "./pages/DrivingEventsPage";
 import { VisitFaqPage } from "./pages/VisitFaqPage";
 import { NewsMediaPage } from "./pages/NewsMediaPage";
 import { FoundationImpactPage } from "./pages/FoundationImpactPage";
+import { NotFoundPage, RouteErrorBoundary } from "./pages/NotFoundPage";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
+    ErrorBoundary: RouteErrorBoundary,
     children: [
       { index: true, Component: HomePage },
       { path: "events", Component: EventsPage },
@@ -72,6 +74,7 @@ export const router = createBrowserRouter([
       { path: "vendors", Component: VendorPage },
       { path: "contact", Component: ContactPage },
       { path: "sponsor-preview/linder-tt", Component: LinderSponsorConceptPage },
+      { path: "*", Component: NotFoundPage },
     ],
   },
 ]);
