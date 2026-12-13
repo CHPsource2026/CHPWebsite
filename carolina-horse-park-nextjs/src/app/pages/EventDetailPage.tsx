@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import {
   ChevronRight, ExternalLink, Home,
   ArrowLeft, MapPin, Phone, Mail, Globe, CalendarPlus, Calendar,
-  Activity, BarChart2, Clock, FileText, Download, Map, MessageCircle, Users,
+  Activity, BarChart2, Clock, FileText, Download, Map, MessageCircle, Users, HeartHandshake,
 } from "lucide-react";
 import { ResourceGroup, ResourceLink } from "../components/WHESResources";
 import { SubPageHero } from "../components/SubPageHero";
@@ -297,6 +297,32 @@ export function EventDetailPage() {
                 </div>
               )}
             </div>
+
+            {event.charitableFeature && (
+              <section
+                aria-label={event.charitableFeature.title}
+                className="flex flex-col gap-4 p-6 md:flex-row md:items-start md:gap-5 md:p-7"
+                style={{ background: `${ACCENT}0d`, border: `1px solid ${ACCENT}35`, borderLeft: `3px solid ${ACCENT}`, borderRadius: "10px" }}
+              >
+                <div
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+                  style={{ background: `${ACCENT}18`, color: ACCENT }}
+                >
+                  <HeartHandshake size={22} aria-hidden="true" />
+                </div>
+                <div>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", fontWeight: 700, color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                    Community Giving
+                  </span>
+                  <h2 className="mt-1 mb-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: HEADING }}>
+                    {event.charitableFeature.title}
+                  </h2>
+                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.75, margin: 0 }}>
+                    {event.charitableFeature.description}
+                  </p>
+                </div>
+              </section>
+            )}
 
             {/* WHES Primary Buttons + Resource Links */}
             {isWarHorse && (
