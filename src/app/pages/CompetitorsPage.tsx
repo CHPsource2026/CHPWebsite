@@ -5,6 +5,7 @@ import { SubPageHero } from "../components/SubPageHero";
 import { EventCalendar, schedule2027 } from "../components/EventCalendar";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
+import { CarolinaHorseParkMap } from "../components/CarolinaHorseParkMap/CarolinaHorseParkMap";
 
 const facilityMapPdf = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf";
 
@@ -178,6 +179,22 @@ export function CompetitorsPage() {
           </div>
         </div>
       )}
+
+      {/* ── Interactive Facilities Map ── */}
+      <section id="interactive-facilities-map" style={{ background: COMP_DARK }}>
+        <div className="max-w-7xl mx-auto px-6 md:px-16 pt-16 pb-10">
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+            Navigate the Park
+          </span>
+          <h2 className="mt-2 mb-4" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, color: "var(--cream)", lineHeight: 1.1 }}>
+            Interactive Facilities Map
+          </h2>
+          <p style={{ maxWidth: "720px", fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,235,224,0.62)", lineHeight: 1.8 }}>
+            Find arenas, permanent barns, parking, restrooms, AEDs, cross-country landmarks, and other facilities before you arrive.
+          </p>
+        </div>
+        <CarolinaHorseParkMap className="chp-map-embed" showPinEditor={false} />
+      </section>
 
       {/* ── Stabling & Venue — cream ── */}
       <div id="stabling" className="max-w-7xl mx-auto px-6 md:px-16 pt-16 pb-0">
@@ -1288,4 +1305,3 @@ function ExpandingGallery() {
     </>
   );
 }
-

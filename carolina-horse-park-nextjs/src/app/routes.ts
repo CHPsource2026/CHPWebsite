@@ -34,6 +34,7 @@ import { VisitFaqPage } from "./pages/VisitFaqPage";
 import { NewsMediaPage } from "./pages/NewsMediaPage";
 import { FoundationImpactPage } from "./pages/FoundationImpactPage";
 import { NotFoundPage, RouteErrorBoundary } from "./pages/NotFoundPage";
+import { FacilitiesMapPage } from "./pages/FacilitiesMapPage";
 
 export const router = createBrowserRouter([
   {
@@ -56,6 +57,7 @@ export const router = createBrowserRouter([
       { path: "visit/faq", Component: VisitFaqPage },
       { path: "visit/grounds", Component: VersatileGroundsPage },
       { path: "visit/directions-lodging", Component: DirectionsLodgingPage },
+      { path: "visit/interactive-facilities-map", Component: FacilitiesMapPage },
       { path: "support", Component: SupportPage },
       { path: "support/corporate-sponsorship", Component: CorporateSponsorshipPage },
       { path: "support/donor", Component: DonorPage },
