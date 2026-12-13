@@ -46,20 +46,13 @@
   gap: 15px;
   flex: 0 0 auto;
 }
-.chp-map-brand-logo {
-  display: block;
-  width: 192px;
-  height: 70px;
-  object-fit: contain;
-}
 .chp-map-brand span {
   color: var(--chp-brown);
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   font-weight: 700;
-  padding-left: 15px;
-  border-left: 1px solid #c9bba5;
   white-space: nowrap;
 }
 .chp-map-search-wrap {
@@ -710,13 +703,11 @@
   .chp-map-brand {
     min-width: 0;
   }
-  .chp-map-brand-logo {
-    width: 145px;
-    height: 58px;
-  }
-  .chp-map-brand span,
   .chp-map-header-meta {
     display: none;
+  }
+  .chp-map-brand span {
+    font-size: 14px;
   }
   .chp-map-search-wrap {
     margin-left: auto;

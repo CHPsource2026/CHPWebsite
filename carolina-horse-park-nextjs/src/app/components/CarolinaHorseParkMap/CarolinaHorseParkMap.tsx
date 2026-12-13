@@ -8,7 +8,6 @@ export const DEFAULT_MAP_IMAGE_URL =
 
 export type CarolinaHorseParkMapProps = {
   mapImageUrl?: string;
-  logoUrl?: string;
   className?: string;
   showPinEditor?: boolean;
 };
@@ -174,7 +173,6 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
 
 export function CarolinaHorseParkMap({
   mapImageUrl = DEFAULT_MAP_IMAGE_URL,
-  logoUrl = "/assets/carolina-horse-park-logo.png",
   className = "",
   showPinEditor = false,
 }: CarolinaHorseParkMapProps) {
@@ -363,12 +361,7 @@ export function CarolinaHorseParkMap({
     <main className={`chp-map-app-shell ${className}`.trim()}>
       <header className="chp-map-topbar">
         <div className="chp-map-brand">
-          <img
-            src={logoUrl}
-            alt="Carolina Horse Park"
-            className="chp-map-brand-logo"
-          />
-          <span>Grounds map</span>
+          <span>Interactive Facilities Map</span>
         </div>
         <div className="chp-map-search-wrap" data-map-control>
           <Icon name="search" size={18} />
