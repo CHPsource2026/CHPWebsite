@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { Link } from "react-router";
 import { CheckCircle2, Download, MapPin, ChevronRight, ChevronDown, X, ZoomIn, ChevronLeft, Calendar } from "lucide-react";
 import { SubPageHero } from "../components/SubPageHero";
 import { EventCalendar, schedule2027 } from "../components/EventCalendar";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
-import { CarolinaHorseParkMap } from "../components/CarolinaHorseParkMap/CarolinaHorseParkMap";
 
 const facilityMapPdf = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf";
 
@@ -182,7 +182,7 @@ export function CompetitorsPage() {
 
       {/* ── Interactive Facilities Map ── */}
       <section id="interactive-facilities-map" style={{ background: COMP_DARK }}>
-        <div className="max-w-7xl mx-auto px-6 md:px-16 pt-16 pb-10">
+        <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Navigate the Park
           </span>
@@ -192,8 +192,25 @@ export function CompetitorsPage() {
           <p style={{ maxWidth: "720px", fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,235,224,0.62)", lineHeight: 1.8 }}>
             Find arenas, permanent barns, parking, restrooms, AEDs, cross-country landmarks, and other facilities before you arrive.
           </p>
+          <Link
+            to="/visit/interactive-facilities-map"
+            className="inline-flex items-center gap-2 mt-7 px-6 py-3"
+            style={{
+              fontFamily: "'Outfit', sans-serif",
+              fontSize: "12px",
+              fontWeight: 700,
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              textDecoration: "none",
+              color: COMP_DARK,
+              background: ACCENT,
+              borderRadius: "6px",
+            }}
+          >
+            Open Interactive Map
+            <ChevronRight size={15} />
+          </Link>
         </div>
-        <CarolinaHorseParkMap className="chp-map-embed" showPinEditor={false} />
       </section>
 
       {/* ── Stabling & Venue — cream ── */}
