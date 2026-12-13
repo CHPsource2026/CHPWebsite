@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./CarolinaHorseParkMap.css";
 
 export const DEFAULT_MAP_IMAGE_URL =
-  "/assets/carolina-horse-park-facilities-map.jpg";
+  "/assets/carolina-horse-park-facilities-map.jpg?v=20261213";
 
 export type CarolinaHorseParkMapProps = {
   mapImageUrl?: string;
