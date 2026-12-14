@@ -228,7 +228,6 @@ interface EventCalendarProps {
 export const schedule2027 = [
   { month: "January 2027", events: [
     { date: "Jan 9",  name: "PipeOpener I",          type: "Equine Schooling" },
-    { date: "Jan 16", name: "Jumper Schooling Show",  type: "Equine Schooling" },
     { date: "Jan 30", name: "Jumper Schooling Show",  type: "Equine Schooling" },
   ]},
   { month: "February 2027", events: [
