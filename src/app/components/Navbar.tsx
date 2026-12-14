@@ -75,6 +75,7 @@ const NAV = [
       { label: "Our Versatile Grounds", desc: "Ideal for outdoor sports, weddings, and other community events", href: "/visit/grounds" },
       { label: "FAQ", desc: "Common questions answered", href: "/visit/faq" },
       { label: "Directions & Lodging", desc: "Getting here and places to stay", href: "/visit/directions-lodging" },
+      { label: "Interactive Facilities Map", desc: "Explore arenas, barns, parking, amenities & more", href: "/visit/interactive-facilities-map" },
     ],
   },
   {

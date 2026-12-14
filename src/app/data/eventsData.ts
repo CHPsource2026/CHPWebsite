@@ -28,6 +28,11 @@ export interface EventContact {
   phone?: string;
 }
 
+export interface EventCharitableFeature {
+  title: string;
+  description: string;
+}
+
 export interface CompetitorEvent {
   id: number;
   slug: string;
@@ -64,6 +69,7 @@ export interface CompetitorEvent {
   additionalInfo?: string;
   seriesSponsors?: EventSeriesSponsor[];
   seriesSponsorsTitle?: string;
+  charitableFeature?: EventCharitableFeature;
   detailsComingSoon?: boolean;
   imageFit?: "cover" | "contain";
 }
@@ -110,7 +116,11 @@ export const competitorEvents: CompetitorEvent[] = [
     onlineEntryFormLink: "https://form.jotform.com/263426054154049",
     accentColor: "#4a7c59",
     category: "Eventing",
-    tags: ["Schooling Day", "Combined Tests", "Dressage", "Show Jumping"],
+    tags: ["Schooling Day", "Combined Tests", "Dressage", "Show Jumping", "Coat Drive"],
+    charitableFeature: {
+      title: "Charitable Coat Drive",
+      description: "Join us in giving back during PipeOpener I. Bring a coat to donate and help provide warmth to a neighbor in need this winter.",
+    },
   },
   {
     ...upcoming2027Defaults,
