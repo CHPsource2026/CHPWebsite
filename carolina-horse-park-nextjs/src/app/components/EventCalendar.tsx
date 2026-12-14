@@ -228,11 +228,8 @@ interface EventCalendarProps {
 export const schedule2027 = [
   { month: "January 2027", events: [
     { date: "Jan 9",  name: "PipeOpener I",          type: "Equine Schooling" },
-    { date: "Jan 16", name: "Jumper Schooling Show",  type: "Equine Schooling" },
-    { date: "Jan 30", name: "Jumper Schooling Show",  type: "Equine Schooling" },
   ]},
   { month: "February 2027", events: [
-    { date: "Feb 6",  name: "Jumper Schooling Show Make Up Date", type: "Equine Schooling" },
     { date: "Feb 13", name: "PipeOpener II",                     type: "Equine Schooling" },
     { date: "Feb 26–28", name: "Moore County Kennel Club Dog Show", type: "Non-Equine Sports" },
   ]},
@@ -254,29 +251,28 @@ export const schedule2027 = [
   { month: "May 2027", events: [
     { date: "May 1–2",   name: "Sedgefield at the Park",                      type: "Equine Competition" },
     { date: "May 1–2",   name: "Carolina Horse Park CDE",                     type: "Equine Competition" },
-    { date: "May 7–9",   name: "War Horse Event Series",                      type: "Equine Schooling" },
-    { date: "May 15–16", name: "Regional Drive",                              type: "Equine Training" },
+    { date: "May 7–9",   name: "Regional Drive",                              type: "Equine Training" },
+    { date: "May 15–16", name: "War Horse Event Series",                      type: "Equine Schooling" },
     { date: "May 20–23", name: "Triangle Farms Sandhills Classic A (Rental)", type: "Equine Competition" },
     { date: "May 28–30", name: "Sedgefield at the Park",                      type: "Equine Competition" },
   ]},
   { month: "June 2027", events: [
-    { date: "Jun 11–13", name: "War Horse Event Series",       type: "Equine Schooling", note: "Tentative — may run Jun 4–6" },
+    { date: "Jun 10",    name: "Young Event Horse Competition", type: "Equine Competition" },
+    { date: "Jun 11–13", name: "War Horse Event Series",       type: "Equine Schooling" },
     { date: "Jun 18–20", name: "Sedgefield at the Park",      type: "Equine Competition" },
-    { date: "Jun 29–30", name: "NCHJA Annual Show",           type: "Equine Competition", note: "Tentative" },
   ]},
   { month: "July 2027", events: [
-    { date: "Jul 1–4",   name: "NCHJA Annual Show",           type: "Equine Competition", note: "Tentative" },
     { date: "Jul 9–11",  name: "War Horse Event Series",      type: "Equine Schooling" },
     { date: "Jul 16–18", name: "Sedgefield at the Park",     type: "Equine Competition" },
   ]},
   { month: "August 2027", events: [
-    { date: "Aug 13–15", name: "Five Points Horse Trials",   type: "Equine Competition" },
     { date: "Aug 20–22", name: "Sedgefield at the Park",     type: "Equine Competition" },
+    { date: "Aug 27–29", name: "Five Points Horse Trials",   type: "Equine Competition" },
   ]},
   { month: "September 2027", events: [
     { date: "Sep 2–5",   name: 'Sedgefield at the Park "A" Show',   type: "Equine Competition" },
-    { date: "Sep 10–12", name: "War Horse Event Series",             type: "Equine Schooling" },
-    { date: "Sep 17–19", name: "NCDCTA Dressage Show (Rental)",     type: "Equine Competition", note: "Tentative" },
+    { date: "Sep 10–12", name: "NCDCTA Dressage Show (Rental)",     type: "Equine Competition" },
+    { date: "Sep 17–19", name: "War Horse Event Series",             type: "Equine Schooling" },
     { date: "Sep 24–26", name: "Sedgefield at the Park",            type: "Equine Competition" },
   ]},
   { month: "October 2027", events: [
