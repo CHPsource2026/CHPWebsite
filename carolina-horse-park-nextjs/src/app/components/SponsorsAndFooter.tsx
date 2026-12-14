@@ -364,7 +364,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8" style={{ borderTop: `1px solid ${T.border}` }}>
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: T.muted }}>
-            © 2026 Carolina Horse Park Foundation. All rights reserved. 501(c)(3) nonprofit.
+            © 2026 Carolina Horse Park Foundation. All rights reserved. 501(c)(3) nonprofit..
           </span>
         </div>
       </div>
