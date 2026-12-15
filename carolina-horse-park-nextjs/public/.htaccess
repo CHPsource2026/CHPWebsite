@@ -1,6 +1,10 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Canonicalize production traffic to the apex domain; staging and previews are unaffected.
+  RewriteCond %{HTTP_HOST} ^www\.carolinahorsepark\.com$ [NC]
+  RewriteRule ^ https://carolinahorsepark.com%{REQUEST_URI} [R=301,L,NE]
+
   # Serve real files and directories normally; send client-side routes to the SPA shell.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
