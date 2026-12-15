@@ -46,6 +46,7 @@ export interface CompetitorEvent {
   entryLink?: string | null;
   entryFormDownload?: string;
   onlineEntryFormLink?: string;
+  eventEntriesInformationLink?: string;
   entryOpenDate?: string;
   entryCloseDate?: string;
   rvLink?: string;
@@ -114,6 +115,7 @@ export const competitorEvents: CompetitorEvent[] = [
     endDate: "January 9, 2027",
     entryCloseDate: "January 5, 2027",
     onlineEntryFormLink: "https://form.jotform.com/263426054154049",
+    eventEntriesInformationLink: "https://evententries.com/#ShowMzMwNA==",
     accentColor: "#4a7c59",
     category: "Eventing",
     tags: ["Schooling Day", "Combined Tests", "Dressage", "Show Jumping", "Coat Drive"],
