@@ -108,7 +108,7 @@ export const competitorEvents: CompetitorEvent[] = [
     id: 22,
     slug: "pipe-opener-1-2027",
     series: "Pipe Opener",
-    name: "PipeOpener I",
+    name: "Pipe Opener I",
     rating: "Schooling Day · Combined Tests & Dressage",
     date: "January 9, 2027",
     startDate: "January 9, 2027",
@@ -121,7 +121,7 @@ export const competitorEvents: CompetitorEvent[] = [
     tags: ["Schooling Day", "Combined Tests", "Dressage", "Show Jumping", "Coat Drive"],
     charitableFeature: {
       title: "Charitable Coat Drive",
-      description: "Join us in giving back during PipeOpener I. Bring a coat to donate and help provide warmth to a neighbor in need this winter.",
+      description: "Join us in giving back during Pipe Opener I. Bring a coat to donate and help provide warmth to a neighbor in need this winter.",
     },
   },
   {
@@ -130,7 +130,7 @@ export const competitorEvents: CompetitorEvent[] = [
     id: 23,
     slug: "pipe-opener-2-2027",
     series: "Pipe Opener",
-    name: "PipeOpener II",
+    name: "Pipe Opener II",
     rating: "Schooling Day · Combined Tests & Dressage",
     date: "February 13, 2027",
     startDate: "February 13, 2027",
