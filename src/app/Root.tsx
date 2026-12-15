@@ -4,6 +4,7 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/SponsorsAndFooter";
 import { SiteHead } from "./components/SiteHead";
 import { WebsiteAlerts } from "./components/WebsiteAlerts";
+import { ProductionGoogleTagManager } from "./components/ProductionGoogleTagManager";
 
 export function Root() {
   const location = useLocation();
@@ -28,6 +29,7 @@ export function Root() {
         ::selection { background: rgba(201,168,76,0.3); color: var(--cream); }
         html, body { overflow-anchor: none; }
       `}</style>
+      <ProductionGoogleTagManager />
       <SiteHead />
       <Navbar />
       <WebsiteAlerts />
