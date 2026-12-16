@@ -3,6 +3,7 @@ import { CalendarDays, ExternalLink, Mail, Newspaper } from "lucide-react";
 import { SubPageHero } from "../components/SubPageHero";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
+import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
 const ARTICLE_URL = "https://eventingnation.com/tuesday-news-notes-from-kentucky-performance-products-194/";
 const HERO_IMAGE = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CarolinaInternational-087333-1.webp";
@@ -25,6 +26,10 @@ const articles = [
     dateTime: "2026-12-17",
     title: "Carolina Horse Park Unveils Faith Caldwell Memorial Dedication",
     subtitle: "Announcement of 2027 Slate of Charitable Partners",
+    pressPhoto: {
+      src: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/A090D549-7274-494B-B145-82063C06A89C.webp",
+      alt: "A woman stands beside a horse and its mounted rider outside a barn.",
+    },
     summary: [
       "RAEFORD, N.C. — December 17, 2026 — The Carolina Horse Park Foundation (CHP) announced a landmark milestone in its mission of stewardship and community impact honoring the late equestrian visionary Faith Caldwell alongside seven new official Charitable Partners for 2027.",
       "Approved unanimously by the Board of Directors, the Foundation will honor Faith Caldwell through two permanent initiatives: the dedication of the “Caldwell Loop” on the Park’s championship cross country course, which will include a permanent memorial plaque, and the launch of an ongoing, multidisciplinary educational clinic series focused on equine conditioning, pacing, and welfare. This focus is a nod to passions that defined Caldwell’s lifelong commitment to the sport.",
@@ -202,6 +207,14 @@ export function NewsMediaPage() {
                     <p className="mb-5 text-lg font-semibold" style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>
                       {article.subtitle}
                     </p>
+                  )}
+                  {article.pressPhoto && (
+                    <ImageWithFallback
+                      src={article.pressPhoto.src}
+                      alt={article.pressPhoto.alt}
+                      className="mb-6 block aspect-[682/987] w-full max-w-sm self-start rounded-lg object-contain"
+                      decoding="async"
+                    />
                   )}
 
                   {article.summary.map((paragraph) => (
