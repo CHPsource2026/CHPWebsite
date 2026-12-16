@@ -103,7 +103,7 @@ export function NonEquestrianPage() {
           <div className="flex flex-col gap-4">
             {[
               {
-                date: "Oct 16–18, 2026",
+                date: "February 26–28, 2027",
                 title: "Moore County Kennel Club CAT & Fast CAT",
                 desc: "Three days of coursing fun — two CATs and two FCATs each day. Watch dogs demonstrate their speed and instinct in a safe, structured course setting open to spectators.",
                 tags: ["Dog Sports", "3 Days"],
