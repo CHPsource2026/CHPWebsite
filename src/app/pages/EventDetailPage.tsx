@@ -278,8 +278,15 @@ export function EventDetailPage() {
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.85, margin: 0 }}>
                 {event.description}
               </p>
-              {(event.entryFormDownload || event.onlineEntryFormLink) && (
+              {(event.entryFormDownload || event.onlineEntryFormLink || event.eventEntriesInformationLink) && (
                 <div className="mt-4 flex flex-wrap gap-3">
+                  {event.eventEntriesInformationLink && (
+                    <a href={event.eventEntriesInformationLink} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
+                      <ExternalLink size={16} className="shrink-0" aria-hidden="true" />
+                      Event Entries Information
+                    </a>
+                  )}
                   {event.onlineEntryFormLink && (
                     <a href={event.onlineEntryFormLink} target="_blank" rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
