@@ -14,6 +14,6 @@
 <Files "2027-Pipe-Opener-Entry-Form.docx">
   ForceType application/vnd.openxmlformats-officedocument.wordprocessingml.document
   <IfModule mod_headers.c>
-    Header set Content-Disposition "attachment; filename=\"2027-Pipe-Opener-Entry-Form.docx\""
+    Header set Content-Disposition "attachment; filename=2027-Pipe-Opener-Entry-Form.docx"
   </IfModule>
 </Files>
