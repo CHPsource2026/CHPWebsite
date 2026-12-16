@@ -227,10 +227,10 @@ interface EventCalendarProps {
 
 export const schedule2027 = [
   { month: "January 2027", events: [
-    { date: "Jan 9",  name: "PipeOpener I",          type: "Equine Schooling" },
+    { date: "Jan 9",  name: "Pipe Opener I",         type: "Equine Schooling" },
   ]},
   { month: "February 2027", events: [
-    { date: "Feb 13", name: "PipeOpener II",                     type: "Equine Schooling" },
+    { date: "Feb 13", name: "Pipe Opener II",                    type: "Equine Schooling" },
     { date: "Feb 26–28", name: "Moore County Kennel Club Dog Show", type: "Non-Equine Sports" },
   ]},
   { month: "March 2027", events: [
