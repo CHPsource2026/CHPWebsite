@@ -166,7 +166,7 @@ export function NewsMediaPage() {
                   </span>
                 </div>}
 
-                <div className={`p-7 md:p-10 lg:p-12 flex flex-col justify-center${article.partners ? " max-w-4xl" : ""}`}>
+                <div className="p-7 md:p-10 lg:p-12 flex flex-col justify-center">
                   {article.partners && (
                     <span className="mb-4 self-start rounded bg-[#e8e4d6] px-3 py-1 font-semibold uppercase tracking-wider text-xs text-[#1a2b1f]">
                       {article.category}
@@ -208,29 +208,31 @@ export function NewsMediaPage() {
                       {article.subtitle}
                     </p>
                   )}
-                  {article.pressPhoto && (
-                    <ImageWithFallback
-                      src={article.pressPhoto.src}
-                      alt={article.pressPhoto.alt}
-                      className="mb-6 block aspect-[682/987] w-full max-w-sm self-start rounded-lg object-contain"
-                      decoding="async"
-                    />
-                  )}
+                  <div className="flow-root">
+                    {article.pressPhoto && (
+                      <ImageWithFallback
+                        src={article.pressPhoto.src}
+                        alt={article.pressPhoto.alt}
+                        className="mb-4 ml-auto block aspect-[682/987] w-full max-w-36 rounded-lg object-contain md:float-right md:ml-6 md:max-w-44 lg:max-w-52"
+                        decoding="async"
+                      />
+                    )}
 
-                  {article.summary.map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      style={{
-                        fontFamily: "'Outfit', sans-serif",
-                        fontSize: "15px",
-                        color: BODY,
-                        lineHeight: 1.82,
-                        marginBottom: "14px",
-                      }}
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
+                    {article.summary.map((paragraph) => (
+                      <p
+                        key={paragraph}
+                        style={{
+                          fontFamily: "'Outfit', sans-serif",
+                          fontSize: "15px",
+                          color: BODY,
+                          lineHeight: 1.82,
+                          marginBottom: "14px",
+                        }}
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
 
                   {article.partners && (
                     <div className="space-y-4 text-[15px] leading-relaxed" style={{ fontFamily: "'Outfit', sans-serif", color: BODY }}>
