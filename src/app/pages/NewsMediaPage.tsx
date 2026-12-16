@@ -19,9 +19,29 @@ const BORDER = "rgba(26,43,31,0.11)";
 
 const articles = [
   {
+    category: "Press Release",
+    publication: "Carolina Horse Park Foundation",
+    date: "December 17, 2026",
+    dateTime: "2026-12-17",
+    title: "Carolina Horse Park Unveils Faith Caldwell Memorial Dedication",
+    subtitle: "Announcement of 2027 Slate of Charitable Partners",
+    summary: [
+      "RAEFORD, N.C. — December 17, 2026 — The Carolina Horse Park Foundation (CHP) announced a landmark milestone in its mission of stewardship and community impact honoring the late equestrian visionary Faith Caldwell alongside seven new official Charitable Partners for 2027.",
+      "Approved unanimously by the Board of Directors, the Foundation will honor Faith Caldwell through two permanent initiatives: the dedication of the “Caldwell Loop” on the Park’s championship cross country course, which will include a permanent memorial plaque, and the launch of an ongoing, multidisciplinary educational clinic series focused on equine conditioning, pacing, and welfare. This focus is a nod to passions that defined Caldwell’s lifelong commitment to the sport.",
+      "“Faith Caldwell believed deeply that proper horsemanship begins with education, care, and giving back to the horses and community that sustain us,” said Katherine Thornton, President and Board Chairperson of the Carolina Horse Park Foundation. “As we honor her impact on our grounds, we are bringing that same spirit of generosity and stewardship into our broader mission by aligning with seven exceptional non-profit organizations. CHP is more than 250 acres of preserved open space—it is a platform to help our neighbors thrive.”",
+    ],
+    partners: [
+      { label: "National & Global Leadership", description: "Wounded Warrior Project (veteran support) and Brooke USA (working equine welfare)." },
+      { label: "Regional Equine & Veteran Empowerment", description: "Weymouth Center for the Arts & Humanities (equestrian programs) and The Alltru Foundation (female veterans and military families)." },
+      { label: "Preserving Sandhills Sporting Heritage", description: "The Hounds Foundation (support and care for the Moore County Hunt hounds)." },
+      { label: "Grassroots Community Impact", description: "Upchurch Elementary Family Resource Center (education and youth support) and the Open Door Soup Kitchen (food security in Hoke County)." },
+    ],
+  },
+  {
     category: "In the News",
     publication: "Eventing Nation",
     date: "November 3, 2026",
+    dateTime: "2026-11-03",
     title: "Tuesday News & Notes from Kentucky Performance Products",
     image: PROJECT_IMAGE,
     imageAlt: "The 2026 Project campaign artwork",
@@ -31,7 +51,7 @@ const articles = [
     ],
     url: ARTICLE_URL,
   },
-];
+].sort((a, b) => b.dateTime.localeCompare(a.dateTime));
 
 export function NewsMediaPage() {
   return (
@@ -100,12 +120,12 @@ export function NewsMediaPage() {
           <div className="flex flex-col gap-8">
             {articles.map((article, index) => (
               <motion.article
-                key={article.url}
+                key={article.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: index * 0.08 }}
                 viewport={{ once: true }}
-                className="grid lg:grid-cols-[0.9fr_1.1fr] overflow-hidden"
+                className={article.image ? "grid lg:grid-cols-[0.9fr_1.1fr] overflow-hidden" : "overflow-hidden"}
                 style={{
                   background: "#fff",
                   border: `1px solid ${BORDER}`,
@@ -113,7 +133,7 @@ export function NewsMediaPage() {
                   boxShadow: "0 14px 38px rgba(26,43,31,0.08)",
                 }}
               >
-                <div className="relative min-h-[300px] lg:min-h-[480px] overflow-hidden" style={{ background: BG2 }}>
+                {article.image && <div className="relative min-h-[300px] lg:min-h-[480px] overflow-hidden" style={{ background: BG2 }}>
                   <img
                     src={article.image}
                     alt={article.imageAlt}
@@ -139,9 +159,14 @@ export function NewsMediaPage() {
                   >
                     {article.category}
                   </span>
-                </div>
+                </div>}
 
-                <div className="p-7 md:p-10 lg:p-12 flex flex-col justify-center">
+                <div className={`p-7 md:p-10 lg:p-12 flex flex-col justify-center${article.partners ? " max-w-4xl" : ""}`}>
+                  {article.partners && (
+                    <span className="mb-4 self-start rounded bg-[#e8e4d6] px-3 py-1 font-semibold uppercase tracking-wider text-xs text-[#1a2b1f]">
+                      {article.category}
+                    </span>
+                  )}
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5">
                     <span
                       style={{
@@ -157,7 +182,7 @@ export function NewsMediaPage() {
                     </span>
                     <span className="inline-flex items-center gap-1.5" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY }}>
                       <CalendarDays size={13} color={ACCENT} />
-                      <time dateTime="2026-11-03">{article.date}</time>
+                      <time dateTime={article.dateTime}>{article.date}</time>
                     </span>
                   </div>
 
@@ -173,6 +198,11 @@ export function NewsMediaPage() {
                   >
                     {article.title}
                   </h3>
+                  {article.subtitle && (
+                    <p className="mb-5 text-lg font-semibold" style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>
+                      {article.subtitle}
+                    </p>
+                  )}
 
                   {article.summary.map((paragraph) => (
                     <p
@@ -189,6 +219,26 @@ export function NewsMediaPage() {
                     </p>
                   ))}
 
+                  {article.partners && (
+                    <div className="space-y-4 text-[15px] leading-relaxed" style={{ fontFamily: "'Outfit', sans-serif", color: BODY }}>
+                      <h4 className="text-lg font-semibold" style={{ color: HEADING }}>2027 Charitable Partners</h4>
+                      <p>The Park’s new Charitable Partners span national service organizations, equine and animal welfare foundations, and local community essentials:</p>
+                      <ul className="list-disc space-y-2 pl-5">
+                        {article.partners.map(({ label, description }) => (
+                          <li key={label}><strong style={{ color: HEADING }}>{label}:</strong> {description}</li>
+                        ))}
+                      </ul>
+                      <p>Through this initiative, CHP competitors, sponsors, and spectators will see these partners integrated directly into event programming, education, and community outreach throughout the year.</p>
+                      <p>
+                        For more information on upcoming events, visit{" "}
+                        <a href="https://www.carolinahorsepark.com" className="inline-flex min-h-11 items-center rounded-sm font-semibold text-[#1a2b1f] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                          www.carolinahorsepark.com
+                        </a>.
+                      </p>
+                    </div>
+                  )}
+
+                  {article.url && <>
                   <div className="flex flex-wrap items-center gap-4 mt-5">
                     <a
                       href={article.url}
@@ -226,6 +276,7 @@ export function NewsMediaPage() {
                   >
                     {article.url}
                   </a>
+                  </>}
                 </div>
               </motion.article>
             ))}
