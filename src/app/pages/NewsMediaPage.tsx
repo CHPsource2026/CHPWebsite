@@ -213,7 +213,7 @@ export function NewsMediaPage() {
                       <ImageWithFallback
                         src={article.pressPhoto.src}
                         alt={article.pressPhoto.alt}
-                        className="mb-4 ml-auto block aspect-[682/987] w-full max-w-36 rounded-lg object-contain md:float-right md:ml-6 md:max-w-44 lg:max-w-52"
+                        className="mb-4 ml-auto block aspect-[682/987] w-full max-w-54 rounded-lg object-contain md:float-right md:ml-6 md:max-w-66 lg:max-w-78"
                         decoding="async"
                       />
                     )}
