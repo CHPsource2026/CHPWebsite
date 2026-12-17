@@ -113,7 +113,6 @@ export const competitorEvents: CompetitorEvent[] = [
     startDate: "January 9, 2027",
     endDate: "January 9, 2027",
     entryCloseDate: "January 5, 2027",
-    onlineEntryFormLink: "https://form.jotform.com/263426054154049",
     accentColor: "#4a7c59",
     category: "Eventing",
     tags: ["Schooling Day", "Combined Tests", "Dressage", "Show Jumping", "Coat Drive"],
