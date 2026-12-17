@@ -167,10 +167,10 @@ function NewsDeskSection() {
               From the News Desk
             </h2>
             <p className="mt-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.25rem, 2vw, 1.6rem)", fontWeight: 600, color: "#f0ece0", lineHeight: 1.3 }}>
-              Carolina Horse Park Unveils Faith Caldwell Memorial Dedication
+              Carolina Horse Park Unveils Faith Caldwell Memorial Dedication plus Announcement of 2027 Charitable Partners
             </p>
             <p className="mt-4 max-w-2xl" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.72)", lineHeight: 1.7 }}>
-              The Carolina Horse Park Foundation announced a dedication honoring Faith Caldwell and seven charitable partners for 2027.
+              The Carolina Horse Park Foundation announced a landmark milestone in its mission of stewardship and community impact honoring the late equestrian visionary Faith Caldwell alongside seven new official Charitable Partners for 2027.
             </p>
             <span className="mt-6 inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>
               Read the release <ArrowRight size={15} />
