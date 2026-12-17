@@ -2,7 +2,7 @@
   "title": "Carolina Horse Park Foundation",
   "description": "This interactive website enhances user engagement for Carolina Horse Park with dynamic widgets, video content, and dedicated portals for competitors and donors.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
