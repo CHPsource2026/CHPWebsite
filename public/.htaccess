@@ -18,6 +18,10 @@
   # Old front controller. Linked /index.php addresses belong on the homepage.
   RewriteRule ^index\.php/?$ /? [R=301,L]
 
+  # One canonical path. /events/ and /events are the same page.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
   # Serve a full disallow file on every host except production.
   RewriteCond %{HTTP_HOST} !^(www\.)?carolinahorsepark\.com$ [NC]
   RewriteRule ^robots\.txt$ robots-staging.txt [L]
@@ -103,10 +107,10 @@
   RewriteRule ^social-media-links/?$ /? [R=301,L,NC]
   RewriteRule ^(carolina-international-cci-horse-trials-returns-in-2026-with-enhanced-layout-expanded-hospitality-and-a-world-class-experience-that-feels-like-home|will-coleman-and-diabolo-take-dressage-lead-in-cdp-stables-cci4-s-at-setters-run-farm-carolina-international|drive-fore-the-park-a-new-way-to-support-carolina-horse-park|the-land-before-carolina-horse-park|building-the-park-from-the-ground-up|the-beginning-a-vision-takes-shape|a-blank-slate-with-big-possibilities-supporting-the-future|looking-ahead-to-the-srf-carolina-international|boyd-martin-takes-command-of-cdp-eventing-stables-cci4-s-at-setters-run-farm-carolina-international-cci-h-t|what-to-expect-at-the-five-points-horse-trials|carolina-horse-park-sees-record-350-horse-registrations-at-sept-treehouse-event-series|chp-chronicles-summer-2025|official-statement-biosecurity-enhancements-april-22-2026|pre-planning-for-the-five-points-horse-trials|foundations-building-carolina-horse-park|gift-from-the-estate-of-faith-caldwell|the-legacy-of-faith-caldwell|pipe-opener-i-ii-what-to-expect-of-the-ct-schooling-day-format|california-girl-tamie-smith-takes-three-carolina-titles-at-setters-run-farm-carolina-international-cci-h-t|five-points-horse-trials-adds-usea-classic-series-divisions|carolina-horse-park-welcomes-helen-murray-as-director-of-programs-and-committee-development)/?$ /about/news-media? [R=301,L,NC]
 
-  # Send client-side routes to the SPA shell.
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  # Known pages are the app. Anything else is a real 404, not a soft 404.
+  RewriteRule ^$ index.html [L]
+  RewriteRule ^(events|events/carolina-international|events/war-horse|events/sedgefield|events/satp-haunted-classic|events/recognized-eventing|events/driving-events|events/non-equestrian|competitors|visit|visit/faq|visit/grounds|visit/directions-lodging|visit/interactive-facilities-map|support|support/corporate-sponsorship|support/donor|support/painted-ponies|support/volunteer|support/buy-a-brick|support/artists|about|about/foundation-impact|about/board-of-directors|about/team|about/mission-vision|about/careers|about/land-conservation|about/news-media|vendors|contact|sponsor-preview/linder-tt|events/pipe-opener-1-2027|events/pipe-opener-2-2027|events/moore-county-kennel-club-dog-show-2027|events/southern-pines-horse-trials-2027|events/chili-cookoff-5k-2027|events/march-madness-dressage-show-2027|events/carolina-international-2027|events/sedgefield-a|events/war-horse-sep|events/harvest-moon|events/sedgefield-c-sep|events/nchja-finals|events/war-horse-oct|events/birds-of-prey|events/autumn-leaves-dressage|events/trooper-trot|events/war-horse-championships|events/dressage-at-the-park|events/sedgefield-c-nov)$ index.html [L]
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 <Files "2027-Pipe-Opener-Entry-Form.docx">
