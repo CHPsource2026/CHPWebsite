@@ -7,7 +7,7 @@ import { EventCalendar, schedule2027 } from "../components/EventCalendar";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
 
-const facilityMapPdf = "/downloads/CHP-Map.pdf";
+const facilityMapPdf = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf";
 
 const ACCENT = "#688EB4";
 const COMP_DARK = "#0b1624";   // dark navy for all dark sections in the Competitors area

@@ -138,8 +138,6 @@ public/assets/carolina-horse-park-facilities-map.jpg -filter -diff -merge -text
 carolina-horse-park-nextjs/public/assets/carolina-horse-park-facilities-map.jpg -filter -diff -merge -text
 public/downloads/2027-Pipe-Opener-Entry-Form.docx -filter -diff -merge -text
 carolina-horse-park-nextjs/public/downloads/2027-Pipe-Opener-Entry-Form.docx -filter -diff -merge -text
-public/downloads/CHP-Map.pdf -filter -diff -merge -text
-carolina-horse-park-nextjs/public/downloads/CHP-Map.pdf -filter -diff -merge -text
 
 # ---------------------------------------------------------------------------
 # CAD & Scientific
