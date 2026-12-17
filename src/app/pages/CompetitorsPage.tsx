@@ -225,7 +225,6 @@ export function CompetitorsPage() {
               "192 permanent stalls on-site",
               "Electric hook-up for LQ trailers",
               "Multiple wash rack stations",
-              "On-site farrier & veterinary services during events",
               "Proximity to all competition arenas",
             ].map((item) => (
               <div key={item} className="flex items-center gap-3 mb-3">
