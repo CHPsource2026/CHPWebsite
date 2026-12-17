@@ -1,11 +1,15 @@
 # Production is carolinahorsepark.com. Staging, previews, and temporary hosts are not indexed.
+# LiteSpeed ignores a negated env= condition and would noindex production too, so the flag is set only for other hosts.
 <IfModule mod_headers.c>
-  SetEnvIf Host "^(www\.)?carolinahorsepark\.com$" production_host
-  Header set X-Robots-Tag "noindex, nofollow" env=!production_host
+  Header set X-Robots-Tag "noindex, nofollow" env=STAGING_NOINDEX
+  Header set X-Robots-Tag "noindex, nofollow" env=REDIRECT_STAGING_NOINDEX
 </IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  RewriteCond %{HTTP_HOST} !^(www\.)?carolinahorsepark\.com$ [NC]
+  RewriteRule ^ - [E=STAGING_NOINDEX:1]
 
   # Canonicalize production traffic to the apex domain; staging and previews are unaffected.
   RewriteCond %{HTTP_HOST} ^www\.carolinahorsepark\.com$ [NC]
