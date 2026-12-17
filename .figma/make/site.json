@@ -1,6 +1,9 @@
 {
   "title": "Carolina Horse Park Foundation",
-  "description": "This interactive website enhances user engagement for Carolina Horse Park with dynamic widgets, video content, and dedicated portals for competitors and donors.",
+  "description": "Carolina Horse Park is a 501(c)(3) equestrian venue on 317 acres in Raeford, North Carolina, hosting competitions, community events, and visits.",
+  "openGraph": {
+    "image": "https://carolinahorsepark.com/assets/carolina-horse-park-facilities-map.jpg"
+  },
   "robots": {
     "index": true
   },
