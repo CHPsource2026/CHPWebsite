@@ -86,8 +86,6 @@ const defaultPoints: PointOfInterest[] = [
   { id: "maintenance", name: "Maintenance Building", detail: "Maintenance area across Montrose Road, near the Gate 5 side of the grounds.", layer: "facilities", x: 1158, y: 4104 },
   { id: "tobacco-barn", name: "Tobacco Barn", detail: "Named landmark on the reference, east of Karen’s Way. Approximate area; please confirm the structure position.", layer: "facilities", x: 3792, y: 4529 },
   { id: "food-court", name: "Food Court", detail: "Food court area south of Barn A on the reference. Vendor presence varies by event.", layer: "facilities", x: 1908, y: 2726 },
-  { id: "farrier", name: "Farrier", detail: "Reference service area beside the food court. Confirm event service availability.", layer: "facilities", x: 2023, y: 2663 },
-  { id: "vet", name: "Vet", detail: "Reference veterinary service area north of the officials parking lane. Confirm event service availability.", layer: "facilities", x: 1660, y: 2025 },
   { id: "longeing", name: "Longeing Area", detail: "Horse exercise area west of the permanent barns on the reference.", layer: "facilities", x: 1185, y: 2874 },
   { id: "isolation", name: "Isolation Barn Area", detail: "Designated area on the reference north of the day trailer parking. Confirm current arrangements with park staff.", layer: "facilities", x: 1177, y: 1554 },
   ...([

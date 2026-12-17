@@ -393,7 +393,7 @@ export function EventDetailPage() {
 
                   <ResourceGroup title="Documents" eyebrow="Downloads" gridCols="grid-cols-1 sm:grid-cols-2">
                     {[
-                      { label: "Grounds Map",          href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf",                        Icon: Map },
+                      { label: "Grounds Map",          href: "/downloads/CHP-Map.pdf", Icon: Map },
                       { label: "Tentative Schedule",   href: isWarHorseSep ? "https://drive.google.com/file/d/1CQo0_2EIY7-udU6xRx5yuZZe2N-yC_xY/view" : isWarHorseOct ? "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/whes_october_2026_tentative_schedule-1.pdf" : isWarHorseChamp ? "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_nov_2026_tentative_schedule-4.pdf" : null, Icon: Calendar },
                       { label: "CT & HT use Test A",   href: "https://useventing.com/events-competitions/resources/forms-documents",                                  Icon: FileText },
                       { label: "Ride Times",           href: isWarHorseOct ? "https://carolinahp.heoshows.com/RideTimes?Show=carh000821910" : isWarHorseChamp ? "https://carolinahp.heoshows.com/RideTimes?Show=carh000838494" : null,             Icon: Clock },

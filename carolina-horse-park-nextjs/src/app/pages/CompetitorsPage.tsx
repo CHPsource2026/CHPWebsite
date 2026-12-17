@@ -7,7 +7,7 @@ import { EventCalendar, schedule2027 } from "../components/EventCalendar";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
 
-const facilityMapPdf = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf";
+const facilityMapPdf = "/downloads/CHP-Map.pdf";
 
 const ACCENT = "#688EB4";
 const COMP_DARK = "#0b1624";   // dark navy for all dark sections in the Competitors area
@@ -225,7 +225,6 @@ export function CompetitorsPage() {
               "192 permanent stalls on-site",
               "Electric hook-up for LQ trailers",
               "Multiple wash rack stations",
-              "On-site farrier & veterinary services during events",
               "Proximity to all competition arenas",
             ].map((item) => (
               <div key={item} className="flex items-center gap-3 mb-3">
