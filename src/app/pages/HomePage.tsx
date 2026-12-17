@@ -173,7 +173,7 @@ function NewsDeskSection() {
               The Carolina Horse Park Foundation announced a landmark milestone in its mission of stewardship and community impact honoring the late equestrian visionary Faith Caldwell alongside seven new official Charitable Partners for 2027.
             </p>
             <span className="mt-6 inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>
-              Read the release <ArrowRight size={15} />
+              Read the latest <ArrowRight size={15} />
             </span>
           </div>
         </a>
