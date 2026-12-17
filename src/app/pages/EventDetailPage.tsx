@@ -295,7 +295,7 @@ export function EventDetailPage() {
                     </a>
                   )}
                   {event.entryFormDownload && (
-                    <a href={event.entryFormDownload} download
+                    <a href={event.entryFormDownload} download={event.entryFormDownload.split("/").pop()}
                       className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
                       <Download size={16} className="shrink-0" aria-hidden="true" />
                       Download Printable Entry Form
