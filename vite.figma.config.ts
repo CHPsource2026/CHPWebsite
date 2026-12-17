@@ -260,7 +260,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   const googleAnalyticsId = clean(config.analytics?.googleAnalyticsId)
   const robotsTxt = config.robots?.index === false
     ? 'User-agent: *\nDisallow: /\n'
-    : 'User-agent: *\nAllow: /\n'
+    : 'User-agent: *\nAllow: /\n\nSitemap: https://carolinahorsepark.com/sitemap.xml\n'
 
   return {
     name: 'figma-site-configuration',
