@@ -11,6 +11,10 @@ const communityPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/202
 const stewardshipPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/482237174_1365299521368630_794251326262252660_n.webp";
 const legacyBuildingPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/484977105_1370095347555714_7175782897452981655_n.webp";
 const educationalPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/2024-11-10CHP-WHESFullShoot-4379.webp";
+const newsDeskPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/A090D549-7274-494B-B145-82063C06A89C.webp";
+
+// Temporary homepage promo. Set to false to take the section down.
+const showNewsDesk = true;
 
 function SectionDivider({ label }: { label: string }) {
   return (
@@ -130,6 +134,54 @@ function GetInvolvedSection() {
   );
 }
 
+function NewsDeskSection() {
+  const GOLD = "#c9a84c";
+  return (
+    <section className="px-6 md:px-16 pb-20" aria-labelledby="news-desk-heading">
+      <div className="max-w-7xl mx-auto">
+        <a
+          href="/about/news-media"
+          className="grid items-center gap-8 overflow-hidden md:grid-cols-[minmax(200px,280px)_1fr] md:gap-12"
+          style={{
+            textDecoration: "none",
+            background: "rgba(240,236,224,0.04)",
+            border: "1px solid rgba(201,168,76,0.28)",
+            borderRadius: "10px",
+          }}
+        >
+          <img
+            src={newsDeskPhoto}
+            alt="A woman stands beside a horse and its mounted rider outside a barn."
+            className="h-full max-h-[460px] w-full object-contain md:max-h-none"
+            style={{ background: "#e8e4d6" }}
+          />
+          <div className="px-6 pb-8 md:px-2 md:py-10 md:pr-12">
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+              December 17, 2026
+            </span>
+            <h2
+              id="news-desk-heading"
+              className="mt-3"
+              style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}
+            >
+              From the News Desk
+            </h2>
+            <p className="mt-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.25rem, 2vw, 1.6rem)", fontWeight: 600, color: "#f0ece0", lineHeight: 1.3 }}>
+              Carolina Horse Park Unveils Faith Caldwell Memorial Dedication
+            </p>
+            <p className="mt-4 max-w-2xl" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.72)", lineHeight: 1.7 }}>
+              The Carolina Horse Park Foundation announced a dedication honoring Faith Caldwell and seven charitable partners for 2027.
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>
+              Read the release <ArrowRight size={15} />
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+  );
+}
+
 // ── Top "Our Legacy" — banner image + pillar cards only ───────────────────────
 function OurLegacyTopSection() {
   const pillars = [
@@ -228,6 +280,7 @@ export function HomePage() {
     <>
       <HeroSection onScrollDown={scrollToEvents} />
       <div id="events-wrapper"><EventCalendar compact accentColor="var(--gold)" /></div>
+      {showNewsDesk && <NewsDeskSection />}
 
       <OurLegacyTopSection />
       <GetInvolvedSection />
