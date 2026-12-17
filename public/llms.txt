@@ -1,0 +1,69 @@
+# Carolina Horse Park
+
+> Carolina Horse Park Foundation is a 501(c)(3) nonprofit equestrian venue on 317 acres in the North Carolina Sandhills. The public site covers events, visiting, competing, vendors, and ways to support the park.
+
+Base URL: https://carolinahorsepark.com/
+
+The park is an events and competition facility at 2814 Montrose Road, Raeford, NC 28376. Phone (910) 875-3740. Email info@carolinahorsepark.com. Most competitions are free for spectators.
+
+This website does not keep horses for the public to ride and does not offer riding lessons. Unless a competition or schooling day is underway, there are generally no horses on the grounds.
+
+Show entries are not taken on this website. Hunter and jumper entries, including Sedgefield at the Park, go through HorseShowsOnline. Sedgefield stall and RV reservations are on sedgefieldatthepark.com. Volunteer shifts are booked at eventingvolunteers.com, venue 77.
+
+Pages are a JavaScript application. These links are the canonical HTML pages.
+
+## Events
+
+- [Event calendar](/events): Upcoming competitions and community events at the park.
+- [War Horse Event Series](/events/war-horse): Unrecognized eventing for grassroots through international competitors, presented by Foundation Equine Clinic.
+- [Recognized eventing](/events/recognized-eventing): Recognized horse trials and related eventing at the park.
+- [Sedgefield at the Park](/events/sedgefield): Hunter and jumper shows. Entries, prize lists, stalls, and RV reservations are handled off this site.
+- [SATP Haunted Classic](/events/satp-haunted-classic): Costume hunter show in the Sedgefield series.
+- [Carolina International](/events/carolina-international): The park's international horse trials.
+- [Driving events](/events/driving-events): Combined driving and related programs.
+- [Non-equestrian events](/events/non-equestrian): Dog shows, community events, and other programs that are not horse shows.
+- [Individual event](/events/pipe-opener-1-2027): One competition. Other events use the same `/events/{slug}` pattern and are listed on the calendar.
+
+## Visit
+
+- [Plan a visit](/visit): Spectator guide, directions, and what to expect. Most events are free to attend.
+- [Visitor FAQ](/visit/faq): Practical answers for visitors, competitors, volunteers, and people hosting an event.
+- [Directions and lodging](/visit/directions-lodging): How to reach 2814 Montrose Road and where to stay nearby.
+- [Grounds and weddings](/visit/grounds): The 317 acres for weddings, outdoor sports, and community gatherings.
+- [Facilities map](/visit/interactive-facilities-map): Map of the grounds.
+
+## Competitors and vendors
+
+- [Competitor information](/competitors): What competitors need before they arrive. Entry forms on this site are downloads. Submission happens on the show's entry system.
+- [Vendors](/vendors): How to apply as a vendor at park events.
+
+## Support
+
+- [Support the park](/support): Donations, sponsorship, and volunteering. Gifts support the nonprofit's sport, scholarship, and land work.
+- [Donate](/support/donor): Tax-deductible gifts.
+- [Corporate sponsorship](/support/corporate-sponsorship): Sponsorship packages across events and the grounds.
+- [Volunteer](/support/volunteer): Roles at events. Sign up for shifts on eventingvolunteers.com, venue 77. No horse experience is required.
+- [Painted Ponies](/support/painted-ponies): The painted-pony art walk and auction.
+- [Buy a brick](/support/buy-a-brick): Commemorative brick gifts.
+- [Artists](/support/artists): Artist opportunities connected to park programs.
+
+## About
+
+- [About the park](/about): The foundation, the land, and the venue.
+- [Mission and vision](/about/mission-vision): What the foundation exists to do.
+- [Foundation impact](/about/foundation-impact): Scholarships, conservation, and community results.
+- [Land conservation](/about/land-conservation): The protected acreage.
+- [Board of directors](/about/board-of-directors): Current board profiles published by the park.
+- [Team](/about/team): Staff profiles published by the park.
+- [Careers](/about/careers): Open roles.
+- [News and media](/about/news-media): News and press contact.
+- [Contact](/contact): Messages to the park, plus phone and email.
+
+## External systems
+
+These tasks are intentionally not completed on carolinahorsepark.com.
+
+- [HorseShowsOnline](https://www.horseshowsonline.com/): Competition entries for shows that use that office, including Sedgefield.
+- [Sedgefield at the Park](https://sedgefieldatthepark.com/): Prize lists, stall reservations, and RV camping for the hunter/jumper shows. Show email shows@sedgefieldatthepark.com.
+- [Eventing Volunteers](https://www.eventingvolunteers.com/venues/77): Shift signup for Carolina Horse Park, venue 77.
+- [Painted Ponies auction](https://auction.biddingforgood.com/auction/341828675): Bidding for the painted-pony auction.
