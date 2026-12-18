@@ -137,7 +137,7 @@ export function SedgefieldPage() {
                 onMouseEnter={(e) => (e.currentTarget.style.background = "#3a6347")}
                 onMouseLeave={(e) => (e.currentTarget.style.background = ACCENT)}
               >
-                2026 Schedule <ChevronRight size={14} />
+                2027 Schedule <ChevronRight size={14} />
               </a>
             </div>
           </div>
