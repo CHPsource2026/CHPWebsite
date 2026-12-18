@@ -38,7 +38,6 @@ const NAV = [
     links: [
       { label: "Full Calendar", desc: "Browse upcoming events by date", href: "/events" },
       { label: "Sedgefield at the Park", desc: "Premier Hunter/Jumper series", href: "/events/sedgefield" },
-      { label: "SATP Haunted Classic", desc: "Oct 23–25 · NCHJA/SCHJA 'C' Show · Costumes welcome!", href: "/events/satp-haunted-classic" },
       { label: "Carolina International CCI4*", desc: "FEI CCI4* - International Eventing", href: "/events/carolina-international" },
       { label: "War Horse Event Series", desc: "Premier eventing competition", href: "/events/war-horse" },
       { label: "Recognized Eventing", desc: "Treehouse Event Series & Leaderboards", href: "/events/recognized-eventing" },

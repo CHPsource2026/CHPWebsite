@@ -160,7 +160,7 @@ export function CompetitorsPage() {
                             <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: "rgba(240,235,224,0.45)", letterSpacing: "0.05em" }}>
                               {ev.type}
                             </span>
-                            {"note" in ev && ev.note && (
+                            {ev.note && (
                               <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: `${ACCENT}90`, fontStyle: "italic" }}>
                                 — {ev.note}
                               </span>
@@ -173,7 +173,7 @@ export function CompetitorsPage() {
                 </div>
               ))}
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,235,224,0.35)", textAlign: "center", paddingTop: "8px" }}>
-                Schedule is tentative and subject to change. 102 events total. Last updated October 2026.
+                Schedule is tentative and subject to change. {schedule2027.reduce((total, { events }) => total + events.length, 0)} events listed.
               </p>
             </div>
           </div>
@@ -225,7 +225,6 @@ export function CompetitorsPage() {
               "192 permanent stalls on-site",
               "Electric hook-up for LQ trailers",
               "Multiple wash rack stations",
-              "On-site farrier & veterinary services during events",
               "Proximity to all competition arenas",
             ].map((item) => (
               <div key={item} className="flex items-center gap-3 mb-3">
