@@ -225,7 +225,7 @@ interface EventCalendarProps {
   showPastEvents?: boolean;
 }
 
-export const schedule2027 = [
+export const schedule2027: { month: string; events: { date: string; name: string; type: string; note?: string }[] }[] = [
   { month: "January 2027", events: [
     { date: "Jan 9",  name: "Pipe Opener I",         type: "Equine Schooling" },
   ]},
@@ -241,8 +241,7 @@ export const schedule2027 = [
     { date: "Mar 27–28", name: 'Sedgefield "C" Show',            type: "Equine Competition" },
   ]},
   { month: "April 2027", events: [
-    { date: "Apr 3–4",   name: "Sedgefield at the Park",              type: "Equine Competition" },
-    { date: "Apr 9–11",  name: "Longleaf Horse Trials",               type: "Equine Competition" },
+    { date: "Apr 10–11", name: "Longleaf Horse Trials",               type: "Equine Competition" },
     { date: "Apr 17–18", name: "Primetime Dressage (Rental)",         type: "Equine Competition" },
     { date: "Apr 17–18", name: "Moore County Hunt Club Team Chase",   type: "Equine Competition" },
     { date: "Apr 30",    name: "Sedgefield at the Park",              type: "Equine Competition" },
@@ -252,7 +251,7 @@ export const schedule2027 = [
     { date: "May 1–2",   name: "Sedgefield at the Park",                      type: "Equine Competition" },
     { date: "May 1–2",   name: "Carolina Horse Park CDE",                     type: "Equine Competition" },
     { date: "May 7–9",   name: "Regional Drive",                              type: "Equine Training" },
-    { date: "May 15–16", name: "War Horse Event Series",                      type: "Equine Schooling" },
+    { date: "May 14–16", name: "War Horse Event Series",                      type: "Equine Schooling" },
     { date: "May 20–23", name: "Triangle Farms Sandhills Classic A (Rental)", type: "Equine Competition" },
     { date: "May 28–30", name: "Sedgefield at the Park",                      type: "Equine Competition" },
   ]},
@@ -262,7 +261,7 @@ export const schedule2027 = [
     { date: "Jun 18–20", name: "Sedgefield at the Park",      type: "Equine Competition" },
   ]},
   { month: "July 2027", events: [
-    { date: "Jul 9–11",  name: "War Horse Event Series",      type: "Equine Schooling" },
+    { date: "Jul 9–11",  name: "War Horse Event Series - Schooling Only", type: "Equine Schooling" },
     { date: "Jul 16–18", name: "Sedgefield at the Park",     type: "Equine Competition" },
   ]},
   { month: "August 2027", events: [
@@ -285,9 +284,7 @@ export const schedule2027 = [
     { date: "Nov 5–7",   name: "War Horse Event Series Championship", type: "Equine Competition" },
     { date: "Nov 7",     name: "Volunteer Appreciation Luncheon",    type: "Community Event" },
     { date: "Nov 13–14", name: "Dressage at the Park (Rental)",     type: "Equine Competition" },
-  ]},
-  { month: "December 2027", events: [
-    { date: "Dec 4–5",   name: 'Sedgefield "C" Show',               type: "Equine Competition" },
+    { date: "Nov 19–21", name: "Sedgefield at the Park",              type: "Equine Competition" },
   ]},
 ];
 
@@ -502,7 +499,7 @@ export function EventCalendar({
                             <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: "rgba(240,235,224,0.45)", letterSpacing: "0.05em" }}>
                               {ev.type}
                             </span>
-                            {"note" in ev && ev.note && (
+                            {ev.note && (
                               <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: "rgba(201,168,76,0.6)", fontStyle: "italic" }}>
                                 — {ev.note}
                               </span>
@@ -515,7 +512,7 @@ export function EventCalendar({
                 </div>
               ))}
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,235,224,0.35)", textAlign: "center", paddingTop: "8px" }}>
-                Schedule is tentative and subject to change. 102 events total. Last updated October 2026.
+                Schedule is tentative and subject to change. {schedule2027.reduce((total, { events }) => total + events.length, 0)} events listed.
               </p>
             </div>
           </div>
