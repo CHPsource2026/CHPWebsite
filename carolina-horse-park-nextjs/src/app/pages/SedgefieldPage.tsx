@@ -82,9 +82,6 @@ export function SedgefieldPage() {
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING, marginBottom: "10px" }}>
             Sedgefield at the Park 'C'
           </h2>
-          <div className="mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.1rem, 2vw, 1.5rem)", fontWeight: 700, color: ACCENT }}>
-            September 18 – September 20
-          </div>
           <p className="mb-4" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.85, maxWidth: "72ch" }}>
             The Sedgefield at the Park Hunter Jumper Series offers a premier show experience at the Carolina Horse Park, featuring top-notch competition in a welcoming atmosphere. Sanctioned by the North Carolina Hunter Jumper Association (NCHJA) and the South Carolina Hunter Jumper Association, this series provides riders of all levels with the opportunity to compete in a professionally run, high-quality event.
           </p>
@@ -137,7 +134,7 @@ export function SedgefieldPage() {
                 onMouseEnter={(e) => (e.currentTarget.style.background = "#3a6347")}
                 onMouseLeave={(e) => (e.currentTarget.style.background = ACCENT)}
               >
-                2026 Schedule <ChevronRight size={14} />
+                2027 Schedule <ChevronRight size={14} />
               </a>
             </div>
           </div>
@@ -347,7 +344,7 @@ export function SedgefieldPage() {
         <div className="p-10 text-center" style={{ background: HEADING, borderRadius: "8px" }}>
           <img src={satpLogoWhite} alt="Sedgefield at the Park" style={{ width: "340px", margin: "0 auto 24px" }} />
           <h2 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2 }}>
-            Ready to Compete in 2026?
+            Ready to Compete in 2027?
           </h2>
           <p className="mb-8 max-w-xl mx-auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.65)", lineHeight: 1.8 }}>
             Entries for the SATP Kickoff open soon. Visit the official Sedgefield at the Park website to enter, reserve stabling, and download the prize list.
