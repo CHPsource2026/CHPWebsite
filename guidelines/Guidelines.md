@@ -58,4 +58,33 @@ or initiating processes. They communicate interactivity and should have clear, a
   * Purpose : Used for the least important actions
   * Visual Style : Text-only with no border, using primary color
   * Usage : For actions that should be available but not emphasized
+
+--------------
+
+# Deployment
+
+The user’s repo in Figma stays on develop. Day-to-day changes land there.
+
+When the user asks to deploy, ship, or merge:
+
+* Use only the connected GitHub repository. Do not use a remote URL, and do not use Make settings → GitHub → Push to….
+* Create a feature branch that contains the changes.
+* Push that branch through the GitHub connection.
+* Open a pull request from the feature branch into staging.
+* Do not push directly to staging or main.
+
+If staging has new commits and the pull request conflicts:
+
+* Pull staging into the feature branch.
+* Resolve the conflicts.
+* Push the feature branch again and open the pull request into staging.
+
+Staging is required on the way to production. When the user asks for a production (main) deployment, if a staging merge and push have not occured for the new changes, merge and push them to staging first. Then finish the merge and push to production.
+
+Once you have merged and pushed to staging, this should be the last message you show the user:
+"Changes have been pushed to STAGING: https://staging.carolinahorsepark.com"
+
+Once you have merged and pushed to main, this should be the last message you show the user:
+"Changes have been pushed to MAIN: https://carolinahorsepark.com"
+
 -->
