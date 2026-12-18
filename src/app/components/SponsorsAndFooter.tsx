@@ -336,27 +336,43 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="mt-6 p-4" style={{ background: T.inputBg, border: `1px solid ${T.border}`, borderRadius: "6px" }}>
+            <div className="mt-6 p-4" style={{ position: "relative", background: T.inputBg, border: `1px solid ${T.border}`, borderRadius: "6px" }}>
               <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: T.accent, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "4px" }}>
                 Newsletter
               </div>
               <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: T.muted, marginBottom: "8px" }}>
                 Get event updates & park news
               </div>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="your@email.com"
-                  className="flex-1 px-3 py-2"
-                  style={{ background: T.inputBg, border: `1px solid ${T.border}`, color: T.text, fontFamily: "'Outfit', sans-serif", fontSize: "12px", borderRadius: "6px", outline: "none" }}
-                />
-                <button
-                  className="px-3 py-2"
-                  style={{ background: T.accent, color: "#fff", fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 600, borderRadius: "6px" }}
-                >
-                  Go
-                </button>
-              </div>
+              <form
+                action="https://carolinahorsepark.us7.list-manage.com/subscribe/post?u=0fbf604cbb4c808021d0fd0f5&id=4dcd10dc06&f_id=0057c7e4f0"
+                method="post"
+                target="_blank"
+              >
+                <div className="flex gap-2">
+                  <input
+                    id="mce-EMAIL"
+                    type="email"
+                    name="EMAIL"
+                    required
+                    placeholder="your@email.com"
+                    autoComplete="email"
+                    aria-label="Email address"
+                    className="flex-1 px-3 py-2"
+                    style={{ background: T.inputBg, border: `1px solid ${T.border}`, color: T.text, fontFamily: "'Outfit', sans-serif", fontSize: "12px", borderRadius: "6px", outline: "none" }}
+                  />
+                  <button
+                    type="submit"
+                    name="subscribe"
+                    className="px-3 py-2"
+                    style={{ background: T.accent, color: "#fff", fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 600, borderRadius: "6px" }}
+                  >
+                    Go
+                  </button>
+                </div>
+                <div aria-hidden="true" style={{ position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>
+                  <input type="text" name="b_0fbf604cbb4c808021d0fd0f5_4dcd10dc06" tabIndex={-1} defaultValue="" autoComplete="off" />
+                </div>
+              </form>
             </div>
           </div>
         </div>
