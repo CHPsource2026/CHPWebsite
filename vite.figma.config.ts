@@ -258,7 +258,9 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   const socialImage = config.openGraph?.image ?? ''
   const language = clean(config.language) || 'en'
   const googleAnalyticsId = clean(config.analytics?.googleAnalyticsId)
-  const robotsTxt = config.robots?.index === false ? 'User-agent: *\nDisallow: /\n' : ''
+  const robotsTxt = config.robots?.index === false
+    ? 'User-agent: *\nDisallow: /\n'
+    : 'User-agent: *\nAllow: /\n\nSitemap: https://carolinahorsepark.com/sitemap.xml\n'
 
   return {
     name: 'figma-site-configuration',

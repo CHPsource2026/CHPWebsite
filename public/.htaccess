@@ -1,14 +1,116 @@
+# Production is carolinahorsepark.com. Staging, previews, and temporary hosts are not indexed.
+# LiteSpeed ignores a negated env= condition and would noindex production too, so the flag is set only for other hosts.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow" env=STAGING_NOINDEX
+  Header set X-Robots-Tag "noindex, nofollow" env=REDIRECT_STAGING_NOINDEX
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  RewriteCond %{HTTP_HOST} !^(www\.)?carolinahorsepark\.com$ [NC]
+  RewriteRule ^ - [E=STAGING_NOINDEX:1]
 
   # Canonicalize production traffic to the apex domain; staging and previews are unaffected.
   RewriteCond %{HTTP_HOST} ^www\.carolinahorsepark\.com$ [NC]
   RewriteRule ^ https://carolinahorsepark.com%{REQUEST_URI} [R=301,L,NE]
 
-  # Serve real files and directories normally; send client-side routes to the SPA shell.
-  RewriteCond %{REQUEST_FILENAME} !-f
+  # Old front controller. Linked /index.php addresses belong on the homepage.
+  RewriteRule ^index\.php/?$ /? [R=301,L]
+
+  # One canonical path. /events/ and /events are the same page.
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Serve a full disallow file on every host except production.
+  RewriteCond %{HTTP_HOST} !^(www\.)?carolinahorsepark\.com$ [NC]
+  RewriteRule ^robots\.txt$ robots-staging.txt [L]
+
+  # Real files and directories are served as-is. Everything below is for addresses
+  # the single-page app would otherwise answer with HTTP 200.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Archives, feeds, and files with no current page. 410 tells Google to drop them.
+  RewriteRule ^(tag|category|author|feed|organizer|venue|series)(/|$) - [G,L,NC]
+  RewriteRule ^(images|system|imports)/ - [G,L,NC]
+  RewriteRule ^wp- - [G,L,NC]
+  RewriteRule ^(gift-from-the-|gift-from-the-estate-|79-carolina-horse-park-|a-blank-slate-with-big-possibilities-support|daryl|jessica)/?$ - [G,L,NC]
+  RewriteRule ^event/drive-/?$ - [G,L,NC]
+
+  # Former event pages. A trailing ? drops leftover ical and eventDisplay queries.
+  RewriteRule ^event/.*(painted-ponies|paint-the-park) /support/painted-ponies? [R=301,L,NC]
+  RewriteRule ^event/.*birds-of-prey /events/birds-of-prey? [R=301,L,NC]
+  RewriteRule ^event/.*harvest-moon /events/harvest-moon? [R=301,L,NC]
+  RewriteRule ^event/.*autumn-leaves /events/autumn-leaves-dressage? [R=301,L,NC]
+  RewriteRule ^event/.*dressage-at-the-park /events/dressage-at-the-park? [R=301,L,NC]
+  RewriteRule ^event/.*haunted /events/satp-haunted-classic? [R=301,L,NC]
+  RewriteRule ^event/.*trooper /events/trooper-trot? [R=301,L,NC]
+  RewriteRule ^event/.*(southern-pines|sopines) /events/southern-pines-horse-trials-2027? [R=301,L,NC]
+  RewriteRule ^event/.*(war-horse|whes) /events/war-horse? [R=301,L,NC]
+  RewriteRule ^event/.*sedgefield /events/sedgefield? [R=301,L,NC]
+  RewriteRule ^event/.*carolina-international /events/carolina-international? [R=301,L,NC]
+  RewriteRule ^event/.*cci /events/carolina-international? [R=301,L,NC]
+  RewriteRule ^event/.*(drive|driving) /events/driving-events? [R=301,L,NC]
+  RewriteRule ^event/.*(hunter|jumper|nchja|sandhills|triangle-farms) /events/sedgefield? [R=301,L,NC]
+  RewriteRule ^event/.*(dog-|agility|kennel) /events/non-equestrian? [R=301,L,NC]
+  RewriteRule ^event/.*(eventing|treehouse|five-points|longleaf|long-leaf|pipe-opener|cross-country) /events/recognized-eventing? [R=301,L,NC]
+  RewriteRule ^event/.*dressage /events? [R=301,L,NC]
+  RewriteRule ^event(/|$) /events? [R=301,L,NC]
+
+  # Old calendar views, categories, and pre-WordPress event paths.
+  RewriteRule ^events/(list|month|summary|today|page)(/|$) /events? [R=301,L,NC]
+  RewriteRule ^events/category/dressage /events? [R=301,L,NC]
+  RewriteRule ^events/category/driving /events/driving-events? [R=301,L,NC]
+  RewriteRule ^events/category/(hunter-jumper|hunter|jumper)(/|$) /events/sedgefield? [R=301,L,NC]
+  RewriteRule ^events/category/(eventing|combined-training|recognized-eventing|unrecognized-eventing) /events/recognized-eventing? [R=301,L,NC]
+  RewriteRule ^events/category/non-equestrian /events/non-equestrian? [R=301,L,NC]
+  RewriteRule ^events/category/volunteer /support/volunteer? [R=301,L,NC]
+  RewriteRule ^events/category/fundraising /support? [R=301,L,NC]
+  RewriteRule ^events/category/ /events? [R=301,L,NC]
+  RewriteRule ^events/(82-schooling|cbes) /events/war-horse? [R=301,L,NC]
+  RewriteRule ^events/85-hunter /events/sedgefield? [R=301,L,NC]
+  RewriteRule ^events/(86-eventing|eventing/) /events/recognized-eventing? [R=301,L,NC]
+  RewriteRule ^events/driving-schooling-day /events/driving-events? [R=301,L,NC]
+  RewriteRule ^events/(stoneybrook|87-community|99-clinics) /events? [R=301,L,NC]
+  RewriteRule ^events/carolina-international/.+ /events/carolina-international? [R=301,L,NC]
+
+  # Former top-level pages.
+  RewriteRule ^calendar/?$ /events? [R=301,L,NC]
+  RewriteRule ^dressage/?$ /events? [R=301,L,NC]
+  RewriteRule ^eventing/.+/volunteer /support/volunteer? [R=301,L,NC]
+  RewriteRule ^eventing(/|$) /events/recognized-eventing? [R=301,L,NC]
+  RewriteRule ^(hunter-jumper|sedgefield-at-the-park)/?$ /events/sedgefield? [R=301,L,NC]
+  RewriteRule ^driving/?$ /events/driving-events? [R=301,L,NC]
+  RewriteRule ^(recognized-eventing|treehouse-event-series|recognized-eventing-courses-maps)/?$ /events/recognized-eventing? [R=301,L,NC]
+  RewriteRule ^(war-horse-event-series|whes-courses-and-maps)/?$ /events/war-horse? [R=301,L,NC]
+  RewriteRule ^carolina-international-cci-ht/?$ /events/carolina-international? [R=301,L,NC]
+  RewriteRule ^carolina-international-sponsorships/?$ /support/corporate-sponsorship? [R=301,L,NC]
+  RewriteRule ^(competitor-information|carolina-international-competitor-information)/?$ /competitors? [R=301,L,NC]
+  RewriteRule ^vendor-information/?$ /vendors? [R=301,L,NC]
+  RewriteRule ^(volunteer|volunteer-positions|get-involved)/?$ /support/volunteer? [R=301,L,NC]
+  RewriteRule ^(painted-ponies|painted-ponies-art-walk-auction)/?$ /support/painted-ponies? [R=301,L,NC]
+  RewriteRule ^(friends-of-the-park|support/friends|carolina-club)/?$ /support? [R=301,L,NC]
+  RewriteRule ^(sponsorship-opportunities|sponsors-donors)/?$ /support/corporate-sponsorship? [R=301,L,NC]
+  RewriteRule ^why-supporting-carolina-horse-park-matters/?$ /support? [R=301,L,NC]
+  RewriteRule ^(board-of-directors|about/committees)/?$ /about/board-of-directors? [R=301,L,NC]
+  RewriteRule ^our-team/?$ /about/team? [R=301,L,NC]
+  RewriteRule ^news-media/?$ /about/news-media? [R=301,L,NC]
+  RewriteRule ^contact-us/?$ /contact? [R=301,L,NC]
+  RewriteRule ^about-us/?$ /about? [R=301,L,NC]
+  RewriteRule ^our-venue/?$ /visit/grounds? [R=301,L,NC]
+  RewriteRule ^(visit-the-park|accessibility-statement)/?$ /visit? [R=301,L,NC]
+  RewriteRule ^education-conservation/?$ /about/land-conservation? [R=301,L,NC]
+  RewriteRule ^non-equestrian-programs-events/?$ /events/non-equestrian? [R=301,L,NC]
+  RewriteRule ^stoneybrook/?$ /events? [R=301,L,NC]
+  RewriteRule ^social-media-links/?$ /? [R=301,L,NC]
+  RewriteRule ^(carolina-international-cci-horse-trials-returns-in-2026-with-enhanced-layout-expanded-hospitality-and-a-world-class-experience-that-feels-like-home|will-coleman-and-diabolo-take-dressage-lead-in-cdp-stables-cci4-s-at-setters-run-farm-carolina-international|drive-fore-the-park-a-new-way-to-support-carolina-horse-park|the-land-before-carolina-horse-park|building-the-park-from-the-ground-up|the-beginning-a-vision-takes-shape|a-blank-slate-with-big-possibilities-supporting-the-future|looking-ahead-to-the-srf-carolina-international|boyd-martin-takes-command-of-cdp-eventing-stables-cci4-s-at-setters-run-farm-carolina-international-cci-h-t|what-to-expect-at-the-five-points-horse-trials|carolina-horse-park-sees-record-350-horse-registrations-at-sept-treehouse-event-series|chp-chronicles-summer-2025|official-statement-biosecurity-enhancements-april-22-2026|pre-planning-for-the-five-points-horse-trials|foundations-building-carolina-horse-park|gift-from-the-estate-of-faith-caldwell|the-legacy-of-faith-caldwell|pipe-opener-i-ii-what-to-expect-of-the-ct-schooling-day-format|california-girl-tamie-smith-takes-three-carolina-titles-at-setters-run-farm-carolina-international-cci-h-t|five-points-horse-trials-adds-usea-classic-series-divisions|carolina-horse-park-welcomes-helen-murray-as-director-of-programs-and-committee-development)/?$ /about/news-media? [R=301,L,NC]
+
+  # Known pages are the app. Anything else is a real 404, not a soft 404.
+  RewriteRule ^$ index.html [L]
+  RewriteRule ^(events|events/carolina-international|events/war-horse|events/sedgefield|events/satp-haunted-classic|events/recognized-eventing|events/driving-events|events/non-equestrian|competitors|visit|visit/faq|visit/grounds|visit/directions-lodging|visit/interactive-facilities-map|support|support/corporate-sponsorship|support/donor|support/painted-ponies|support/volunteer|support/buy-a-brick|support/artists|about|about/foundation-impact|about/board-of-directors|about/team|about/mission-vision|about/careers|about/land-conservation|about/news-media|vendors|contact|sponsor-preview/linder-tt|events/pipe-opener-1-2027|events/pipe-opener-2-2027|events/moore-county-kennel-club-dog-show-2027|events/southern-pines-horse-trials-2027|events/chili-cookoff-5k-2027|events/march-madness-dressage-show-2027|events/carolina-international-2027|events/sedgefield-a|events/war-horse-sep|events/harvest-moon|events/sedgefield-c-sep|events/nchja-finals|events/war-horse-oct|events/birds-of-prey|events/autumn-leaves-dressage|events/trooper-trot|events/war-horse-championships|events/dressage-at-the-park|events/sedgefield-c-nov)$ index.html [L]
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 <Files "2027-Pipe-Opener-Entry-Form.docx">

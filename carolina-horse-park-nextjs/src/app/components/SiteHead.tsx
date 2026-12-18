@@ -1,43 +1,9 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 import { useWPSiteSettings } from "../hooks/useWPSiteSettings";
-
-// ── Route → page title map ────────────────────────────────────────────────────
-
-const PAGE_TITLES: Record<string, string> = {
-  "/":                               "",
-  "/events":                         "Events",
-  "/events/carolina-international":  "Carolina International",
-  "/events/war-horse":               "War Horse Event Series",
-  "/events/sedgefield":              "Sedgefield International",
-  "/events/non-equestrian":          "Non-Equestrian Events",
-  "/competitors":                    "Competitors",
-  "/visit":                          "Plan Your Visit",
-  "/support":                        "Support the Park",
-  "/support/corporate-sponsorship":  "Corporate Sponsorship",
-  "/support/donor":                  "Donate",
-  "/support/painted-ponies":         "Painted Ponies",
-  "/support/volunteer":              "Volunteer",
-  "/about":                          "About",
-  "/about/foundation-impact":        "Foundation Impact",
-  "/about/team":                     "Our Team",
-  "/about/news-media":               "News & Media",
-  "/vendors":                        "Vendor Information",
-  "/contact":                        "Contact",
-};
-
-function resolvePageTitle(pathname: string): string {
-  // Exact match first
-  if (pathname in PAGE_TITLES) return PAGE_TITLES[pathname];
-  // Dynamic event slug: /events/:slug
-  if (pathname.startsWith("/events/")) return "Event";
-  return "";
-}
-
-// ── Helpers ───────────────────────────────────────────────────────────────────
+import { SHARE_IMAGE, canonicalUrl, jsonLdForPath, resolvePageSeo } from "../seo";
 
 function setFavicon(url: string) {
-  // Remove any existing favicon links
   document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach((el) => el.remove());
 
   const link = document.createElement("link");
@@ -46,7 +12,6 @@ function setFavicon(url: string) {
   link.href = url;
   document.head.appendChild(link);
 
-  // Also set apple-touch-icon
   document.querySelectorAll('link[rel="apple-touch-icon"]').forEach((el) => el.remove());
   const apple = document.createElement("link");
   apple.rel = "apple-touch-icon";
@@ -54,14 +19,18 @@ function setFavicon(url: string) {
   document.head.appendChild(apple);
 }
 
-function setMetaDescription(content: string) {
-  let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+function setMeta(name: string, content: string) {
+  let meta = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
   if (!meta) {
     meta = document.createElement("meta");
-    meta.name = "description";
+    meta.name = name;
     document.head.appendChild(meta);
   }
   meta.content = content;
+}
+
+function removeMeta(name: string) {
+  document.querySelector(`meta[name="${name}"]`)?.remove();
 }
 
 function setOgMeta(property: string, content: string) {
@@ -74,36 +43,55 @@ function setOgMeta(property: string, content: string) {
   meta.content = content;
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
+function setCanonical(href: string) {
+  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "canonical";
+    document.head.appendChild(link);
+  }
+  link.href = href;
+}
+
+function setJsonLd(data: Record<string, unknown> | null) {
+  const existing = document.getElementById("chp-jsonld");
+  if (!data) {
+    existing?.remove();
+    return;
+  }
+  const script = existing ?? document.createElement("script");
+  script.id = "chp-jsonld";
+  script.setAttribute("type", "application/ld+json");
+  script.textContent = JSON.stringify(data);
+  if (!existing) document.head.appendChild(script);
+}
 
 export function SiteHead() {
   const { settings } = useWPSiteSettings();
   const location = useLocation();
 
-  // Update document.title on every navigation
   useEffect(() => {
-    const page = resolvePageTitle(location.pathname);
-    document.title = page ? `${page} | ${settings.siteTitle}` : settings.siteTitle;
-  }, [location.pathname, settings.siteTitle]);
-
-  // Apply favicon + meta once settings load
-  useEffect(() => {
-    if (settings.faviconUrl) {
-      setFavicon(settings.faviconUrl);
-    }
+    if (settings.faviconUrl) setFavicon(settings.faviconUrl);
   }, [settings.faviconUrl]);
 
-  // Apply description / OG tags once settings load
   useEffect(() => {
-    if (settings.tagline) {
-      setMetaDescription(settings.tagline);
-      setOgMeta("og:description", settings.tagline);
-    }
-    if (settings.siteTitle) {
-      setOgMeta("og:site_name", settings.siteTitle);
-    }
-  }, [settings.tagline, settings.siteTitle]);
+    const page = resolvePageSeo(location.pathname);
+    const url = canonicalUrl(location.pathname);
+    document.title = page.title;
+    setMeta("description", page.description);
+    setCanonical(url);
+    setOgMeta("og:title", page.title);
+    setOgMeta("og:description", page.description);
+    setOgMeta("og:url", url);
+    setOgMeta("og:image", SHARE_IMAGE);
+    setOgMeta("og:type", "website");
+    setOgMeta("og:site_name", settings.siteTitle || "Carolina Horse Park");
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:image", SHARE_IMAGE);
+    if (page.noindex) setMeta("robots", "noindex, nofollow");
+    else removeMeta("robots");
+    setJsonLd(jsonLdForPath(location.pathname));
+  }, [location.pathname, settings.siteTitle]);
 
-  // Renders nothing — side-effects only
   return null;
 }
