@@ -109,6 +109,7 @@ export const competitorEvents: CompetitorEvent[] = [
     slug: "pipe-opener-1-2027",
     series: "Pipe Opener",
     name: "Pipe Opener I",
+    description: `${pipeOpenerEntryDetails.description} Ribbons will be awarded first through third place.`,
     rating: "Schooling Day · Combined Tests & Dressage",
     date: "January 9, 2027",
     startDate: "January 9, 2027",
