@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router";
 import { Menu, X, ChevronDown, ArrowRight, Search } from "lucide-react";
 import { useFontSize } from "../hooks/useFontSize";
 import { motion, AnimatePresence } from "motion/react";
-import { competitorEvents } from "../data/eventsData";
+import { listedCompetitorEvents } from "../data/eventsData";
 
 const chpLogoWhite = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CHP_Logo_GIF_Internet_White.webp";
 
@@ -12,7 +12,7 @@ const COMPETITOR_NAV_EXCLUDE = new Set(["war-horse-oct"]);
 function getUpcomingNavEvents(count: number) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  return competitorEvents
+  return listedCompetitorEvents
     .filter(e => {
       if (COMPETITOR_NAV_EXCLUDE.has(e.slug)) return false;
       if (e.cancelled) return false;
