@@ -455,7 +455,7 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
             </p>
 
             {/* Schooling discounts card */}
-            <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "24px", marginBottom: "14px" }}>
+            <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "24px" }}>
               <div className="flex items-center gap-3 mb-4">
                 <div style={{ width: "34px", height: "34px", borderRadius: "8px", background: `rgba(138,170,148,0.18)`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   <CheckCircle2 size={16} color={SAGE} />
@@ -478,21 +478,9 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
               </div>
             </div>
 
-            {/* Partner discounts card */}
-            <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "24px" }}>
-              <div className="flex items-center gap-3 mb-3">
-                <div style={{ width: "34px", height: "34px", borderRadius: "8px", background: `rgba(201,168,76,0.12)`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <Users size={16} color={GOLD} />
-                </div>
-                <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: CREAM }}>Partner Discounts</span>
-              </div>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13.5px", color: MUTED, lineHeight: 1.75 }}>
-                Members receive exclusive discounts at equine and retail partner businesses across the Sandhills region — extending the value of your membership well beyond the park gates.
-              </p>
-            </div>
           </div>
 
-          {/* Right: pricing grid */}
+          {/* Right: membership rates + partner discounts */}
           <div>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase" }}>Membership Rates</span>
             <div className="grid grid-cols-2 gap-3 mt-4">
@@ -515,6 +503,17 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
             <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.12em", textTransform: "uppercase", marginTop: "14px" }}>
               Family memberships cover the primary member plus up to two immediate family members.
             </p>
+            <div className="mt-4" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "24px" }}>
+              <div className="flex items-center gap-3 mb-3">
+                <div style={{ width: "34px", height: "34px", borderRadius: "8px", background: `rgba(201,168,76,0.12)`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <Users size={16} color={GOLD} />
+                </div>
+                <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: CREAM }}>Partner Discounts</span>
+              </div>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: MUTED, lineHeight: 1.75 }}>
+                Members receive exclusive discounts at equine and retail partner businesses across the Sandhills region — extending the value of your membership well beyond the park gates.
+              </p>
+            </div>
           </div>
         </div>
 
