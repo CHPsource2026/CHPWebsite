@@ -6,6 +6,7 @@ import { SubPageHero } from "../components/SubPageHero";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
 import { submitWPContactForm, useWPContactPage } from "../hooks/useWPContactPage";
 import { TurnstileWidget } from "../components/TurnstileWidget";
+import { contactFaqs as faqs } from "../data/faqs";
 
 // ── Design tokens ──────────────────────────────────────────────────────────────
 const IVORY   = "#f0ece0";
@@ -17,60 +18,6 @@ const GOLD    = "#c9a84c";
 const ACCENT  = "#aecf8a";
 const BORDER  = "rgba(26,43,31,0.09)";
 
-
-const faqs = [
-  {
-    q: "Does CHP have horses to ride or offer lessons?",
-    a: "CHP does not have horses to ride or offer lessons. In fact, unless there is a competition or schooling day underway, there are generally no horses on the premises. We are strictly an events and competition facility.",
-  },
-  {
-    q: "How can I volunteer at the park?",
-    a: "Volunteering with us gives you a unique opportunity to immerse yourself in the vibrant world of equestrian sports. We welcome anyone with a desire to lend a helping hand. We'll be happy to provide training and support to make your experience rewarding.",
-    cta: { label: "Learn More About Volunteering", href: "/support" },
-  },
-  {
-    q: "Are the trails at CHP open to the public?",
-    a: "Generally, our trails are open to public use on specific days or as scheduled for walking, biking, and running. Please contact the Park if interested at 910-875-2074.",
-  },
-  {
-    q: "Are pets allowed on the premises?",
-    a: "We love our furry friends! For the safety of all participants and animals at our events, pets must be leashed at all times, up to date on vaccines and must maintain good behavior. We appreciate your understanding in this matter.",
-  },
-  {
-    q: "Where can I find information on how to rent the Carolina Horse Park facility?",
-    a: "For information about renting the Carolina Horse Park facility, please visit our Vendor Information page.",
-    cta: { label: "Vendor Information", href: "/vendors" },
-  },
-  {
-    q: "Is the Carolina Horse Park a State Agency?",
-    a: "No, the Park is owned by the Carolina Horse Park Foundation, a private, not-for-profit 501(c)(3) organization. All donations are tax-deductible.",
-  },
-  {
-    q: "Can I stable my horses overnight at CHP?",
-    a: "The events that take place at the Park take precedence over everything else, and all horses stabled here have been registered and approved. However, occasionally special overnight stabling not in conjunction with an event might be possible. To inquire, please contact the CHP office at 910-875-2074.",
-  },
-  {
-    q: "Are there restrooms and showers available?",
-    a: "Restrooms are conveniently located centrally in the Park to ensure our guests' comfort during their visit. Showers are available to RV/Camper guests and are located in the CHP Tower. We strive to maintain clean and accessible facilities for our guests and competitors.",
-  },
-  {
-    q: "How can I get a copy of the CHP events schedule?",
-    a: "Our events calendar is kept up to date via our Calendar page.",
-    cta: { label: "View the Calendar", href: "/events" },
-  },
-  {
-    q: "Does CHP have a hotel partner?",
-    a: "Yes, CHP does have partnerships with several accommodation options in the area.",
-    hotels: [
-      { name: "Hampton Inn & Suites by Hilton", phone: "910.693.4330" },
-      { name: "TownePlace Suites by Marriott",  phone: "910.246.5080" },
-      { name: "Carolina Pine Inn",               phone: "(910) 969-1080" },
-      { name: "MTRV Rentals",                    phone: "(910) 299-2902" },
-      { name: "Idlewild Farm Stays",             phone: "Text (201) 317-9774" },
-      { name: "Microtel by Wyndham",             phone: "(910) 684-4207" },
-    ],
-  },
-];
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
