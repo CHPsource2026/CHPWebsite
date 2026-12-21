@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Link } from "react-router";
+import { visitFaqs } from "../data/faqs";
 
 const IVORY = "#f0ece0";
 const IVORY2 = "#e8e4d6";
@@ -9,53 +10,7 @@ const FOREST = "#1E0404";
 const BODY = "rgba(26,43,31,0.68)";
 const GOLD = "#c9a84c";
 
-export const visitFaqs = [
-  {
-    question: "Where is the Carolina Horse Park located?",
-    answer:
-      "The Carolina Horse Park is in Raeford, North Carolina, in the heart of the Sandhills equestrian community. The Park is convenient to Southern Pines, Pinehurst, Aberdeen, Fayetteville, and surrounding areas.",
-  },
-  {
-    question: "What types of events are held at the Carolina Horse Park?",
-    answer:
-      "The Carolina Horse Park hosts a wide variety of equestrian competitions and activities throughout the year, including eventing, hunter/jumper shows, dressage, combined driving, schooling opportunities, clinics, and other special events. Visit our Events Calendar for upcoming dates and details.",
-  },
-  {
-    question: "Does the Carolina Horse Park host non-equestrian events?",
-    answer:
-      "Yes! While the Carolina Horse Park is best known as an equestrian venue, our 315-acre property can also accommodate a variety of non-equestrian events and activities. From community gatherings and fundraisers to private events and other special occasions, the Park offers a unique and scenic setting. Contact us to discuss your event and learn more about available spaces and options.",
-  },
-  {
-    question: "Are spectators welcome at Carolina Horse Park events?",
-    answer:
-      "Yes! Spectators are welcome at every event held at the Park. Admission policies, schedules, parking information, food options, and other details may vary by event, so we recommend checking the individual event page before your visit.",
-  },
-  {
-    question: "Can I bring my dog to the Carolina Horse Park?",
-    answer:
-      "Dogs are welcome at many Carolina Horse Park events but must be kept on a leash and under control at all times.",
-  },
-  {
-    question: "How can I compete at the Carolina Horse Park?",
-    answer:
-      "Entry and registration information varies by competition. Visit our Events Calendar and select the event you are interested in for entry information, closing dates, schedules, stabling details, and other competitor information.",
-  },
-  {
-    question: "How can I volunteer at the Carolina Horse Park?",
-    answer:
-      "Volunteers are an important part of the Carolina Horse Park! Opportunities are available throughout the year and no previous equestrian experience is required for many positions. Visit our Volunteer page to learn more and sign up.",
-  },
-  {
-    question: "How can I support the Carolina Horse Park?",
-    answer:
-      "As a nonprofit organization, the Carolina Horse Park relies on the generosity of donors, sponsors, volunteers, competitors, and friends of the Park. You can support the Park by making a donation, becoming a sponsor, volunteering, or participating in one of our fundraising programs.",
-  },
-  {
-    question: "Can businesses sponsor events at the Carolina Horse Park?",
-    answer:
-      "Yes! The Carolina Horse Park offers year-round sponsorship and partnership opportunities, as well as opportunities connected to specific competitions and programs, including the Carolina International CCI & Horse Trials and the War Horse Event Series. Partnerships can be customized to meet a company’s marketing, hospitality, community engagement, and budget goals.",
-  },
-];
+export { visitFaqs };
 
 export function VisitFaqSection({ expanded = false }: { expanded?: boolean }) {
   const [openFaq, setOpenFaq] = useState<number | null>(expanded ? null : 0);

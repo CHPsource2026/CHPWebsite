@@ -7,6 +7,7 @@ import {
 import { SubPageHero } from "../components/SubPageHero";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
+import { volunteerFaqs } from "../data/faqs";
 
 const imgDaveSlagle   = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/VolunteerPage-Replacemenetfor1stPhoto.webp";
 const imgLoriKathy    = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Lori___Kathy_CI_2026.webp";
@@ -40,35 +41,28 @@ const perks = [
   { icon: <Heart size={22} color={GOLD} />,   title: "Volunteer Hall of Fame",        value: "Lasting Legacy",                 body: "Outstanding long-term volunteers are inducted into the CHP Volunteer Hall of Fame — a permanent honor for those who shape the heart of Carolina Horse Park." },
 ];
 
-const faqs: { q: string; a: string; actions?: ReactNode }[] = [
-  { q: "Do I need prior experience with horses?",  a: "No prior experience is needed for most roles. Training is provided before your first event, and new volunteers are often paired with an experienced volunteer mentor to learn the ropes." },
-  { q: "How long is a volunteer shift?",            a: "We offer both full-day and half-day shifts. Half-days split into AM and PM, with exact hours determined by the volunteer coordinator based on event scheduling." },
-  { q: "Is the work physically demanding?",         a: "Volunteering is primarily outdoor work involving standing and walking. Some roles may include horse handling. We have positions suitable for a range of physical abilities — just let us know your preferences when you sign up." },
-  { q: "What happens if it rains?",                 a: "Check the CHP website and social media for weather updates. Safety is always the priority — events may be modified or delayed, and volunteers will be notified of any changes as early as possible." },
-  { q: "Can I bring my dog?",                       a: "Yes! Well-behaved, leashed, and vaccinated pets are welcome at most events. Please clean up after your pet and keep them away from the competition areas." },
-  { q: "Where do I park?",                          a: "Ample parking is available on-site. Follow the signage upon arrival, or check the event-day volunteer briefing email for specific parking instructions." },
-  { q: "How do Park Points vouchers work?",         a: "You earn a voucher after each shift — $30 for a full day, $15 for a half day. Vouchers can be applied toward entry fees, memberships, schooling days, or volunteer merchandise. Vouchers are valid for one year from the date issued — check your expiration date." },
-  { q: "How do I sign up?", a: "Register through eventingvolunteers.com and search for Carolina Horse Park (venue #77). Once registered you can browse open shifts for each upcoming event and sign up for the roles that interest you.",
-    actions: (
-      <div className="flex flex-wrap gap-3 mt-4">
-        <a href="https://www.eventingvolunteers.com/venues/77" target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3"
-          style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none", background: GOLD, color: HEADING, borderRadius: "6px" }}
-          onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = GOLD_LT; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = GOLD; }}>
-          Sign Up to Volunteer <ExternalLink size={12} />
-        </a>
-        <a href="mailto:volunteers@carolinahorsepark.com"
-          className="inline-flex items-center gap-2 px-6 py-3"
-          style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none", background: "transparent", color: ACCENT, borderRadius: "6px", border: `1px solid ${ACCENT}` }}
-          onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = `${ACCENT}10`; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
-          <Mail size={12} /> Email Us
-        </a>
-      </div>
-    ),
-  },
-];
+const volunteerSignupActions = (
+  <div className="flex flex-wrap gap-3 mt-4">
+    <a href="https://www.eventingvolunteers.com/venues/77" target="_blank" rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 px-6 py-3"
+      style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none", background: GOLD, color: HEADING, borderRadius: "6px" }}
+      onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = GOLD_LT; }}
+      onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = GOLD; }}>
+      Sign Up to Volunteer <ExternalLink size={12} />
+    </a>
+    <a href="mailto:volunteers@carolinahorsepark.com"
+      className="inline-flex items-center gap-2 px-6 py-3"
+      style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none", background: "transparent", color: ACCENT, borderRadius: "6px", border: `1px solid ${ACCENT}` }}
+      onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = `${ACCENT}10`; }}
+      onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
+      <Mail size={12} /> Email Us
+    </a>
+  </div>
+);
+
+const faqs: { q: string; a: string; actions?: ReactNode }[] = volunteerFaqs.map((faq) => (
+  faq.q === "How do I sign up?" ? { ...faq, actions: volunteerSignupActions } : faq
+));
 
 const positionCategories = [
   {
