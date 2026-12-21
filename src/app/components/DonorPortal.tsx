@@ -75,7 +75,7 @@ export function DonorPortal({ hideTabs, homepageLayout, hideSteward }: { hideTab
           <motion.div
             initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
               Support the Park
             </span>
             <h2
@@ -239,7 +239,7 @@ export function DonorPortal({ hideTabs, homepageLayout, hideSteward }: { hideTab
                         <label
                           style={{
                             fontFamily: "'Space Mono', monospace",
-                            fontSize: "11px",
+                            fontSize: "12px",
                             color: "var(--muted-foreground)",
                             letterSpacing: "0.12em",
                             textTransform: "uppercase",
@@ -369,7 +369,7 @@ export function DonorPortal({ hideTabs, homepageLayout, hideSteward }: { hideTab
                           style={{
                             background: "var(--gold)",
                             fontFamily: "'Space Mono', monospace",
-                            fontSize: "10px",
+                            fontSize: "12px",
                             color: "var(--forest)",
                             letterSpacing: "0.1em",
                             textTransform: "uppercase",
@@ -445,7 +445,7 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
         <div className="grid md:grid-cols-2 gap-10 items-start">
           {/* Left: header + benefits */}
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>Annual Membership</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>Annual Membership</span>
             <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2.1rem)", fontWeight: 700, color: CREAM, lineHeight: 1.1, marginTop: "10px" }}>
               Friends of the Park
             </h3>
@@ -472,7 +472,7 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
                 ].map((item) => (
                   <div key={item.activity} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-0.5 pb-2.5" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
                     <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: CREAM, lineHeight: 1.5, minWidth: 0 }}>{item.activity}</span>
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: GOLD, letterSpacing: "0.08em", flexShrink: 0, marginTop: "2px" }}>{item.value}</span>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.08em", flexShrink: 0, marginTop: "2px" }}>{item.value}</span>
                   </div>
                 ))}
               </div>
@@ -482,7 +482,7 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
 
           {/* Right: membership rates + partner discounts */}
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase" }}>Membership Rates</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase" }}>Membership Rates</span>
             <div className="grid grid-cols-2 gap-3 mt-4">
               {[
                 { label: "Individual",  sub: "New Member",      price: "$180" },
@@ -496,11 +496,11 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
                   style={{ background: p.highlight ? `rgba(201,168,76,0.12)` : CARD, border: `1px solid ${p.highlight ? "rgba(201,168,76,0.4)" : BORDER}`, borderRadius: "8px" }}>
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "26px", fontWeight: 700, color: p.highlight ? GOLD : CREAM, lineHeight: 1 }}>{p.price}</div>
                   <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: CREAM, marginTop: "8px" }}>{p.label}</div>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.12em", marginTop: "4px", textTransform: "uppercase" }}>{p.sub}</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.12em", marginTop: "4px", textTransform: "uppercase" }}>{p.sub}</div>
                 </motion.div>
               ))}
             </div>
-            <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.12em", textTransform: "uppercase", marginTop: "14px" }}>
+            <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.12em", textTransform: "uppercase", marginTop: "14px" }}>
               Family memberships cover the primary member plus up to two immediate family members.
             </p>
             <div className="mt-4" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "24px" }}>
@@ -536,7 +536,7 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
         <div className="grid md:grid-cols-2 gap-10 items-start">
           {/* Left: description */}
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>Named Gift Opportunity</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>Named Gift Opportunity</span>
             <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2.1rem)", fontWeight: 700, color: CREAM, lineHeight: 1.1, marginTop: "10px" }}>
               Steward of the Park
             </h3>
@@ -625,7 +625,7 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
         <div className="grid md:grid-cols-2 gap-10 items-center">
           {/* Left: description */}
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>Multi-Year Giving Program</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>Multi-Year Giving Program</span>
             <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2.1rem)", fontWeight: 700, color: CREAM, lineHeight: 1.1, marginTop: "10px" }}>
               Patrons of the Park
             </h3>
@@ -652,7 +652,7 @@ export function HomepageGiftSections({ hideSteward }: { hideSteward?: boolean } 
           {/* Right: CTA card */}
           <div className="flex flex-col gap-5">
             <div className="p-8 text-center" style={{ background: CARD, border: `1px solid rgba(201,168,76,0.35)`, borderRadius: "10px", boxShadow: "0 4px 32px rgba(0,0,0,0.25)" }}>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "12px" }}>Annual Commitment</div>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "12px" }}>Annual Commitment</div>
               <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "52px", fontWeight: 700, color: GOLD, lineHeight: 1 }}>$5,000</div>
               <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: MUTED, marginTop: "6px", marginBottom: "24px" }}>Per year · 3, 4, or 5-year options</div>
               <div className="flex flex-col gap-2.5 mb-8 text-left">

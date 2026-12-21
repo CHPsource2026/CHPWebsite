@@ -9,7 +9,7 @@ const satpLogoWhite = "https://cms.carolinahorsepark.com/wp-content/uploads/2026
 const ACCENT = "#4a7c59";
 const BG = "#f0ece0";
 const HEADING = "#1a2b1f";
-const BODY = "rgba(26,43,31,0.65)";
+const BODY = "rgba(26,43,31,0.78)";
 const CARD = "#ffffff";
 const BORDER = `${ACCENT}35`;
 
@@ -115,7 +115,7 @@ export function SedgefieldPage() {
         {/* Logo + intro */}
         <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
               Carolina Horse Park · Raeford, NC
             </span>
             <h2 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.15 }}>
@@ -173,7 +173,7 @@ export function SedgefieldPage() {
         {/* Classes + daily schedule */}
         <div className="grid md:grid-cols-2 gap-12 mb-20 items-start">
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Divisions</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Divisions</span>
             <h2 className="mt-2 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 700, color: HEADING }}>Class Offerings</h2>
             <div className="flex flex-col gap-5">
               {classCategories.map((cat) => (
@@ -195,7 +195,7 @@ export function SedgefieldPage() {
           <div>
             {/* Video testimonial */}
             <div className="mb-8">
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Competitors</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Competitors</span>
               <h2 className="mt-2 mb-4" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 700, color: HEADING }}>What Our Competitors Are Saying</h2>
               <div className="overflow-hidden" style={{ borderRadius: "8px", border: `1px solid ${BORDER}`, aspectRatio: "16/9", position: "relative" }}>
                 <iframe
@@ -222,7 +222,7 @@ export function SedgefieldPage() {
         <div className="mb-20">
           <div className="flex items-end justify-between mb-6">
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Gallery</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Gallery</span>
               <h2 className="mt-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 700, color: HEADING }}>At the Show</h2>
             </div>
             <a
@@ -240,8 +240,8 @@ export function SedgefieldPage() {
                 style={{ height: "72px", width: "auto", objectFit: "contain", mixBlendMode: "multiply" }}
               />
               <div className="flex items-center gap-3">
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Official Photography</span>
-                <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: ACCENT, letterSpacing: "0.04em" }}>View full gallery →</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Official Photography</span>
+                <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: ACCENT, letterSpacing: "0.04em" }}>View full gallery →</span>
               </div>
             </a>
           </div>
@@ -283,7 +283,7 @@ export function SedgefieldPage() {
         {/* Contact + CTA */}
         <div className="grid md:grid-cols-2 gap-6 mb-20">
           <div className="p-8" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Get In Touch</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Get In Touch</span>
             <h3 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 600, color: HEADING }}>Contact the Show Office</h3>
             <div className="flex flex-col gap-4">
               <a href="mailto:shows@sedgefieldatthepark.com" className="flex items-center gap-3" style={{ textDecoration: "none" }}>
@@ -318,7 +318,7 @@ export function SedgefieldPage() {
 
           <div className="p-8 flex flex-col justify-between" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Documents</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Documents</span>
               <h3 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 600, color: HEADING }}>Helpful Resources</h3>
               <div className="flex flex-col gap-3">
                 {[
@@ -346,7 +346,7 @@ export function SedgefieldPage() {
           <h2 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2 }}>
             Ready to Compete in 2027?
           </h2>
-          <p className="mb-8 max-w-xl mx-auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.65)", lineHeight: 1.8 }}>
+          <p className="mb-8 max-w-xl mx-auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8 }}>
             Entries for the SATP Kickoff open soon. Visit the official Sedgefield at the Park website to enter, reserve stabling, and download the prize list.
           </p>
           <div className="flex items-center justify-center gap-4 flex-wrap">

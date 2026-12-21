@@ -8,7 +8,7 @@ const BG2   = "#091407";
 const CARD  = "#142019";
 const GOLD  = "#c9a84c";
 const CREAM = "#f0ece0";
-const MUTED = "rgba(240,235,224,0.45)";
+const MUTED = "rgba(240,235,224,0.78)";
 const BORDER = "rgba(201,168,76,0.15)";
 
 const honorIdeas = [
@@ -46,7 +46,7 @@ export function BuyABrickPage() {
               initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65 }} viewport={{ once: true }}
             >
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>
                 Lasting Tribute Program
               </span>
               <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 2.8vw, 2.4rem)", fontWeight: 700, color: CREAM, lineHeight: 1.1, marginTop: "10px" }}>
@@ -80,7 +80,7 @@ export function BuyABrickPage() {
             >
               {/* Honor ideas card */}
               <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "32px" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "16px" }}>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "16px" }}>
                   Ways to Personalize Your Brick
                 </div>
                 <div className="flex flex-col gap-3">
@@ -145,7 +145,7 @@ export function BuyABrickPage() {
                 >
                   Order Your Brick <ExternalLink size={14} />
                 </a>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.1em", textAlign: "center" }}>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.1em", textAlign: "center" }}>
                   polarengraving.com/carolinahorsepark
                 </div>
               </div>
@@ -173,7 +173,7 @@ export function BuyABrickPage() {
                 </p>
               </div>
               <div style={{ background: "rgba(201,168,76,0.06)", border: `1px solid rgba(201,168,76,0.2)`, borderRadius: "8px", padding: "28px" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "12px" }}>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "12px" }}>
                   Questions?
                 </div>
                 <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: MUTED, lineHeight: 1.75, marginBottom: "20px" }}>

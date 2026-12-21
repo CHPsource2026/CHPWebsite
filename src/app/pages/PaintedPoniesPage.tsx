@@ -11,8 +11,8 @@ const IVORY   = "#f0ece0";
 const DARK    = "#130818";
 const DARK2   = "#0e0514";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
-const MUTED   = "rgba(26,43,31,0.40)";
+const BODY    = "rgba(26,43,31,0.78)";
+const MUTED   = "rgba(26,43,31,0.78)";
 const ACCENT  = "#7C3D72";
 const GOLD    = "#c9a84c";
 const BORDER  = "rgba(26,43,31,0.09)";
@@ -21,7 +21,7 @@ const BORDER  = "rgba(26,43,31,0.09)";
 
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? "rgba(220,180,255,0.6)" : MUTED }}>
+    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? "rgba(220,180,255,0.6)" : MUTED }}>
       {children}
     </span>
   );
@@ -126,10 +126,10 @@ export function PaintedPoniesPage() {
                 <div className="w-10 h-10 flex items-center justify-center mb-5" style={{ background: "rgba(255,255,255,0.06)", borderRadius: "8px" }}>
                   {ev.icon}
                 </div>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(240,235,224,0.4)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "6px" }}>{ev.label}</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(240,235,224,0.78)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "6px" }}>{ev.label}</div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "19px", fontWeight: 700, color: "#f0ece0", marginBottom: "10px", lineHeight: 1.25 }}>{ev.title}</h3>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,235,224,0.55)", lineHeight: 1.78, flexGrow: 1, marginBottom: "14px" }}>{ev.detail}</p>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: GOLD, letterSpacing: "0.15em", textTransform: "uppercase", background: `${GOLD}14`, border: `1px solid ${GOLD}30`, padding: "4px 9px", borderRadius: "4px", alignSelf: "flex-start", marginBottom: ev.cta ? "14px" : "0" }}>{ev.tag}</span>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,235,224,0.82)", lineHeight: 1.78, flexGrow: 1, marginBottom: "14px" }}>{ev.detail}</p>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.15em", textTransform: "uppercase", background: `${GOLD}14`, border: `1px solid ${GOLD}30`, padding: "4px 9px", borderRadius: "4px", alignSelf: "flex-start", marginBottom: ev.cta ? "14px" : "0" }}>{ev.tag}</span>
                 {ev.cta && (
                   <a href={ev.cta.href} target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 mt-2"
@@ -149,20 +149,20 @@ export function PaintedPoniesPage() {
               <MapPin size={16} color={GOLD} style={{ flexShrink: 0, marginTop: "2px" }} />
               <div>
                 <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "#f0ece0", fontWeight: 600 }}>Art Walk: Broad Street, Downtown Southern Pines</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,235,224,0.45)", marginTop: "2px" }}>Maps available at the Southern Pines Welcome Center (Train Station)</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,235,224,0.78)", marginTop: "2px" }}>Maps available at the Southern Pines Welcome Center (Train Station)</div>
               </div>
             </div>
             <div className="flex items-start gap-3 flex-1">
               <MapPin size={16} color={GOLD} style={{ flexShrink: 0, marginTop: "2px" }} />
               <div>
                 <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "#f0ece0", fontWeight: 600 }}>Live Auction: BHAWK American Whiskey Co., Southern Pines</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,235,224,0.45)", marginTop: "2px" }}>Doors open 3:00 PM · Auction 4:00–6:00 PM ET</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,235,224,0.78)", marginTop: "2px" }}>Doors open 3:00 PM · Auction 4:00–6:00 PM ET</div>
               </div>
             </div>
             <div className="flex gap-3 flex-shrink-0">
               <a href="https://www.google.com/maps/d/u/3/edit?mid=1KsikLAcz12kGW074RbXzAu9dPOiqXio" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-1"
-                style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.09em", textTransform: "uppercase", color: GOLD, textDecoration: "none", border: `1px solid ${GOLD}35`, padding: "8px 14px", borderRadius: "5px", whiteSpace: "nowrap" }}>
+                style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.09em", textTransform: "uppercase", color: GOLD, textDecoration: "none", border: `1px solid ${GOLD}35`, padding: "8px 14px", borderRadius: "5px", whiteSpace: "nowrap" }}>
                 View Map <ExternalLink size={10} />
               </a>
             </div>
@@ -229,7 +229,7 @@ export function PaintedPoniesPage() {
                   </div>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: "#f0ece0" }}>{item.title}</h3>
                 </div>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,235,224,0.55)", lineHeight: 1.75, flexGrow: 1, marginBottom: item.cta ? "16px" : "0" }}>{item.body}</p>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,235,224,0.82)", lineHeight: 1.75, flexGrow: 1, marginBottom: item.cta ? "16px" : "0" }}>{item.body}</p>
                 {item.cta && (
                   <button
                     onClick={() => toast("Coming Soon", { description: (item.cta as { label: string; msg: string }).msg })}
@@ -244,7 +244,7 @@ export function PaintedPoniesPage() {
 
           {/* Hashtag callout */}
           <motion.div className="text-center" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
-            <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 2.5vw, 2rem)", color: "rgba(240,235,224,0.18)", fontWeight: 700, letterSpacing: "0.04em" }}>
+            <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 2.5vw, 2rem)", color: "rgba(240,235,224,0.82)", fontWeight: 700, letterSpacing: "0.04em" }}>
               #CHPPaintedPonies
             </span>
           </motion.div>

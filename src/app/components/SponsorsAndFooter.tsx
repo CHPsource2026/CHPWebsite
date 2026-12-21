@@ -36,20 +36,20 @@ const sponsorLogos = [
 ];
 
 const FOOTER_THEMES: Record<string, { bg: string; accent: string; text: string; muted: string; border: string; inputBg: string }> = {
-  "/":            { bg: "#080f09",        accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(240,235,224,0.42)", border: "rgba(201,168,76,0.12)",  inputBg: "rgba(255,255,255,0.06)" },
-  "/events":      { bg: "#071209",        accent: "#4a7c59", text: "rgba(210,238,220,0.88)", muted: "rgba(140,190,160,0.50)", border: "rgba(74,124,89,0.15)",    inputBg: "rgba(74,124,89,0.08)"   },
-  "/competitors": { bg: "#080e1c",        accent: "#688EB4", text: "rgba(215,230,248,0.88)", muted: "rgba(160,192,228,0.50)", border: "rgba(104,142,180,0.15)",  inputBg: "rgba(104,142,180,0.08)" },
-  "/visit":                    { bg: "#1e0404", accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.55)", border: "rgba(201,168,76,0.20)", inputBg: "rgba(201,168,76,0.10)" },
-  "/visit/grounds":            { bg: "#1e0404", accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.55)", border: "rgba(201,168,76,0.20)", inputBg: "rgba(201,168,76,0.10)" },
-  "/visit/directions-lodging": { bg: "#1e0404", accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.55)", border: "rgba(201,168,76,0.20)", inputBg: "rgba(201,168,76,0.10)" },
-  "/support":     { bg: "#100804",        accent: "#C4956A", text: "rgba(245,230,210,0.88)", muted: "rgba(196,149,106,0.50)", border: "rgba(196,149,106,0.15)",  inputBg: "rgba(196,149,106,0.08)" },
-  "/about":       { bg: "#0a1a0b",        accent: "#aecf8a", text: "rgba(235,248,228,0.88)", muted: "rgba(195,225,175,0.55)", border: "rgba(174,207,138,0.18)",  inputBg: "rgba(174,207,138,0.08)" },
-  "/vendors":     { bg: "#1E0404",        accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.55)",  border: "rgba(201,168,76,0.20)",   inputBg: "rgba(201,168,76,0.10)"  },
-  "/contact":               { bg: "#0a1a0b", accent: "#aecf8a", text: "rgba(235,248,228,0.88)", muted: "rgba(195,225,175,0.55)", border: "rgba(174,207,138,0.18)",  inputBg: "rgba(174,207,138,0.08)" },
-  "/events/non-equestrian":       { bg: "#071209", accent: "#4a7c59", text: "rgba(210,238,220,0.88)", muted: "rgba(140,190,160,0.50)", border: "rgba(74,124,89,0.15)",    inputBg: "rgba(74,124,89,0.08)"   },
-  "/support/corporate-sponsorship": { bg: "#071209", accent: "#4a7c59",  text: "rgba(210,238,220,0.88)", muted: "rgba(140,190,160,0.50)", border: "rgba(74,124,89,0.15)",    inputBg: "rgba(74,124,89,0.08)"  },
-  "/support/donor":                 { bg: "#091407", accent: "#c9a84c",  text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.50)",  border: "rgba(201,168,76,0.18)",   inputBg: "rgba(201,168,76,0.06)" },
-  "/support/painted-ponies":        { bg: "#0e0514", accent: "#c9a84c",  text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.50)",  border: "rgba(201,168,76,0.18)",   inputBg: "rgba(201,168,76,0.06)" },
+  "/":            { bg: "#080f09",        accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(240,235,224,0.78)", border: "rgba(201,168,76,0.12)",  inputBg: "rgba(255,255,255,0.06)" },
+  "/events":      { bg: "#071209",        accent: "#4a7c59", text: "rgba(210,238,220,0.88)", muted: "rgba(140,190,160,0.82)", border: "rgba(74,124,89,0.15)",    inputBg: "rgba(74,124,89,0.08)"   },
+  "/competitors": { bg: "#080e1c",        accent: "#688EB4", text: "rgba(215,230,248,0.88)", muted: "rgba(160,192,228,0.82)", border: "rgba(104,142,180,0.15)",  inputBg: "rgba(104,142,180,0.08)" },
+  "/visit":                    { bg: "#1e0404", accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.92)", border: "rgba(201,168,76,0.20)", inputBg: "rgba(201,168,76,0.10)" },
+  "/visit/grounds":            { bg: "#1e0404", accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.92)", border: "rgba(201,168,76,0.20)", inputBg: "rgba(201,168,76,0.10)" },
+  "/visit/directions-lodging": { bg: "#1e0404", accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.92)", border: "rgba(201,168,76,0.20)", inputBg: "rgba(201,168,76,0.10)" },
+  "/support":     { bg: "#100804",        accent: "#C4956A", text: "rgba(245,230,210,0.88)", muted: "rgba(196,149,106,0.82)", border: "rgba(196,149,106,0.15)",  inputBg: "rgba(196,149,106,0.08)" },
+  "/about":       { bg: "#0a1a0b",        accent: "#aecf8a", text: "rgba(235,248,228,0.88)", muted: "rgba(195,225,175,0.82)", border: "rgba(174,207,138,0.18)",  inputBg: "rgba(174,207,138,0.08)" },
+  "/vendors":     { bg: "#1E0404",        accent: "#c9a84c", text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.92)",  border: "rgba(201,168,76,0.20)",   inputBg: "rgba(201,168,76,0.10)"  },
+  "/contact":               { bg: "#0a1a0b", accent: "#aecf8a", text: "rgba(235,248,228,0.88)", muted: "rgba(195,225,175,0.82)", border: "rgba(174,207,138,0.18)",  inputBg: "rgba(174,207,138,0.08)" },
+  "/events/non-equestrian":       { bg: "#071209", accent: "#4a7c59", text: "rgba(210,238,220,0.88)", muted: "rgba(140,190,160,0.82)", border: "rgba(74,124,89,0.15)",    inputBg: "rgba(74,124,89,0.08)"   },
+  "/support/corporate-sponsorship": { bg: "#071209", accent: "#4a7c59",  text: "rgba(210,238,220,0.88)", muted: "rgba(140,190,160,0.82)", border: "rgba(74,124,89,0.15)",    inputBg: "rgba(74,124,89,0.08)"  },
+  "/support/donor":                 { bg: "#091407", accent: "#c9a84c",  text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.92)",  border: "rgba(201,168,76,0.18)",   inputBg: "rgba(201,168,76,0.06)" },
+  "/support/painted-ponies":        { bg: "#0e0514", accent: "#c9a84c",  text: "rgba(240,235,224,0.88)", muted: "rgba(201,168,76,0.92)",  border: "rgba(201,168,76,0.18)",   inputBg: "rgba(201,168,76,0.06)" },
 };
 
 const testimonials = [
@@ -75,11 +75,11 @@ export function AboutSection() {
     bg: "#0c1810",
     card: "#142019",
     heading: "#f0ece0",
-    body: "rgba(240,236,224,0.6)",
+    body: "rgba(240,236,224,0.82)",
     statBg: "rgba(201,168,76,0.08)",
     statBorder: "rgba(201,168,76,0.2)",
     gold: "#c9a84c",
-    muted: "rgba(240,236,224,0.38)",
+    muted: "rgba(240,236,224,0.78)",
   };
 
   return (
@@ -94,7 +94,7 @@ export function AboutSection() {
             <span
               style={{
                 fontFamily: "'Space Mono', monospace",
-                fontSize: "11px",
+                fontSize: "12px",
                 color: A.gold,
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
@@ -167,7 +167,7 @@ export function AboutSection() {
                   <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: A.gold }}>
                     {t.author}
                   </div>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: A.muted }}>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: A.muted }}>
                     {t.role}
                   </div>
                 </div>
@@ -184,13 +184,13 @@ export function SponsorsSection() {
   return (
     <section style={{ background: "#F0ECE0", borderTop: "1px solid rgba(26,43,31,0.08)" }}>
       <div className="max-w-7xl mx-auto px-6 md:px-16 pt-16 pb-4 text-center">
-        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: "#c9a84c", letterSpacing: "0.2em", textTransform: "uppercase" }}>
+        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "#c9a84c", letterSpacing: "0.2em", textTransform: "uppercase" }}>
           Proud Partners
         </span>
         <h2 className="mt-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: "#1a2b1f", lineHeight: 1.15 }}>
           Our Sponsors &amp; Partners
         </h2>
-        <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(26,43,31,0.6)", marginTop: "10px", maxWidth: "480px", margin: "10px auto 0" }}>
+        <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(26,43,31,0.78)", marginTop: "10px", maxWidth: "480px", margin: "10px auto 0" }}>
           We are grateful for the continued support of our generous sponsors who make world-class competition possible.
         </p>
       </div>
@@ -254,7 +254,7 @@ export function Footer() {
             <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "24px", fontWeight: 700, color: T.text, marginBottom: "4px" }}>
               Carolina Horse Park
             </div>
-            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: T.accent, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "16px" }}>
+            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: T.accent, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "16px" }}>
               Raeford, North Carolina · Est. 1998
             </div>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: T.muted, lineHeight: 1.7, maxWidth: "320px" }}>
@@ -284,7 +284,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <div className="mb-5" style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: T.accent, letterSpacing: "0.15em", textTransform: "uppercase" }}>
+            <div className="mb-5" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: T.accent, letterSpacing: "0.15em", textTransform: "uppercase" }}>
               Quick Links
             </div>
             <div className="flex flex-col gap-3">
@@ -313,7 +313,7 @@ export function Footer() {
 
           {/* Contact */}
           <div className="min-w-0">
-            <div className="mb-5" style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: T.accent, letterSpacing: "0.15em", textTransform: "uppercase" }}>
+            <div className="mb-5" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: T.accent, letterSpacing: "0.15em", textTransform: "uppercase" }}>
               Contact
             </div>
             <div className="flex flex-col gap-4">
@@ -338,7 +338,7 @@ export function Footer() {
             </div>
 
             <div className="mt-6 p-4 min-w-0 @container" style={{ position: "relative", background: T.inputBg, border: `1px solid ${T.border}`, borderRadius: "6px" }}>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: T.accent, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "4px" }}>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: T.accent, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "4px" }}>
                 Newsletter
               </div>
               <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: T.muted, marginBottom: "8px" }}>
@@ -380,7 +380,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8" style={{ borderTop: `1px solid ${T.border}` }}>
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: T.muted }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: T.muted }}>
             © 2026 Carolina Horse Park Foundation. All rights reserved. 501(c)(3) nonprofit.
           </span>
         </div>

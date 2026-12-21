@@ -12,7 +12,7 @@ const imgSedgefield = "https://cms.carolinahorsepark.com/wp-content/uploads/2026
 const ACCENT = "#583820";
 const BG = "#f0ece0";
 const HEADING = "#1a2b1f";
-const BODY = "rgba(26,43,31,0.65)";
+const BODY = "rgba(26,43,31,0.78)";
 const CARD = "#ffffff";
 const BORDER = `${ACCENT}30`;
 const GOLD = "#c9a84c";
@@ -80,12 +80,12 @@ export function SupportPage() {
       <section style={{ background: "#1a0d08", padding: "80px 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div className="mb-12" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(201,168,76,0.7)", letterSpacing: "0.26em", textTransform: "uppercase" }}>Event Sponsorship</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(201,168,76,0.78)", letterSpacing: "0.26em", textTransform: "uppercase" }}>Event Sponsorship</span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1, marginTop: "10px", marginBottom: "16px" }}>
               Sponsor a Signature Event
             </h2>
             <div style={{ width: "48px", height: "2px", borderRadius: "2px", background: "#c9a84c", marginBottom: "20px" }} />
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.6)", lineHeight: 1.8, maxWidth: "680px" }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, maxWidth: "680px" }}>
               Put your brand at the center of competition. Event sponsorships offer deep, focused visibility with competitors, families, and spectators over a concentrated multi-day window — often more impactful than year-round placement alone.
             </p>
           </motion.div>
@@ -127,14 +127,14 @@ export function SupportPage() {
                   <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(26,16,10,0.85) 0%, transparent 55%)" }} />
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(201,168,76,0.6)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "8px" }}>{ev.dates}</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(201,168,76,0.92)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "8px" }}>{ev.dates}</div>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: "#f0ece0", marginBottom: "10px" }}>{ev.name}</h3>
-                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13.5px", color: "rgba(240,236,224,0.55)", lineHeight: 1.75, marginBottom: "16px" }}>{ev.desc}</p>
+                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13.5px", color: "rgba(240,236,224,0.82)", lineHeight: 1.75, marginBottom: "16px" }}>{ev.desc}</p>
                   <div className="flex flex-col gap-2 mb-6">
                     {ev.highlights.map((h) => (
                       <div key={h} className="flex items-center gap-2">
                         <div style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#c9a84c", flexShrink: 0 }} />
-                        <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.5)" }}>{h}</span>
+                        <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)" }}>{h}</span>
                       </div>
                     ))}
                   </div>
@@ -160,7 +160,7 @@ export function SupportPage() {
             initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}>
             <div>
               <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 700, color: "#f0ece0", marginBottom: "4px" }}>Interested in sponsoring a specific event?</div>
-              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.55)" }}>Our team will put together a custom package tailored to your brand goals and the event audience.</div>
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)" }}>Our team will put together a custom package tailored to your brand goals and the event audience.</div>
             </div>
             <a href="mailto:sponsorship@carolinahorsepark.org"
               className="inline-flex items-center gap-2 flex-shrink-0 px-6 py-3 transition-all duration-150"

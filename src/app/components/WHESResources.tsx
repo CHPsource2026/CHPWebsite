@@ -22,10 +22,10 @@ export function ResourceLink({ label, href, Icon, live, accent, heading: _headin
         className="flex items-center gap-3 px-4 py-3"
         style={{ background: "rgba(26,43,31,0.18)", border: "1px dashed rgba(26,43,31,0.35)", borderRadius: "8px", cursor: "default" }}
       >
-        <Icon size={14} color="rgba(26,43,31,0.55)" />
+        <Icon size={14} color="rgba(26,43,31,0.78)" />
         <div className="flex-1 min-w-0">
           <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: "rgba(26,43,31,0.75)", lineHeight: 1.3 }}>{label}</div>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(26,43,31,0.5)", letterSpacing: "0.1em", marginTop: "2px", textTransform: "uppercase" }}>Coming Soon</div>
+          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(26,43,31,0.78)", letterSpacing: "0.1em", marginTop: "2px", textTransform: "uppercase" }}>Coming Soon</div>
         </div>
       </div>
     );
@@ -54,7 +54,7 @@ export function ResourceLink({ label, href, Icon, live, accent, heading: _headin
         <Icon size={14} color="#ffffff" />
         <div className="flex-1 min-w-0">
           <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: "#ffffff", lineHeight: 1.3 }}>{label}</div>
-          {live && <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(255,255,255,0.7)", letterSpacing: "0.1em", marginTop: "2px" }}>● Live</div>}
+          {live && <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(255,255,255,0.82)", letterSpacing: "0.1em", marginTop: "2px" }}>● Live</div>}
         </div>
         <ExternalLink size={11} color="rgba(255,255,255,0.45)" style={{ flexShrink: 0 }} />
       </div>
@@ -67,7 +67,7 @@ export function ResourceGroup({ title, eyebrow, children, gridCols = "grid-cols-
   return (
     <div>
       <div className="flex items-baseline gap-3 mb-3">
-        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(26,43,31,0.35)", letterSpacing: "0.2em", textTransform: "uppercase" }}>{eyebrow}</span>
+        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(26,43,31,0.78)", letterSpacing: "0.2em", textTransform: "uppercase" }}>{eyebrow}</span>
         <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: HEADING }}>{title}</span>
       </div>
       <div className={`grid ${gridCols} gap-3`}>

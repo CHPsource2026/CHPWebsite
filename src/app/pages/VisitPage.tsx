@@ -29,8 +29,8 @@ const FOREST2 = "#1a2b1f";          // body text / headings (unchanged site-wide
 const ACCENT  = "#8b3a3a";          // warm burgundy accent — hero tint, top bar
 const SAGE    = "#c9a84c";          // gold — used for all accents on this page
 const GOLD    = "#c9a84c";
-const BODY    = "rgba(26,43,31,0.65)";
-const MUTED   = "rgba(26,43,31,0.38)";
+const BODY    = "rgba(26,43,31,0.78)";
+const MUTED   = "rgba(26,43,31,0.78)";
 // Overlay tints derived solely from #1E0404
 const OV_DARK   = "rgba(30,4,4,0.92)";
 const OV_MED    = "rgba(30,4,4,0.72)";
@@ -50,7 +50,7 @@ const lodgingPartners = [
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
     <span style={{
-      fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.26em",
+      fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.26em",
       textTransform: "uppercase", color: light ? "rgba(240,236,224,0.55)" : MUTED,
     }}>
       {children}
@@ -104,7 +104,7 @@ export function VisitPage() {
             initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
             transition={{ duration: 0.6 }} viewport={{ once: true }}>
             <div style={{ flex: 1, height: "1px", background: `rgba(201,168,76,0.2)` }} />
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: `${GOLD}80`, letterSpacing: "0.35em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.35em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
               At a Glance
             </span>
             <div style={{ flex: 1, height: "1px", background: `rgba(201,168,76,0.2)` }} />
@@ -142,7 +142,7 @@ export function VisitPage() {
                 }}/>
                 <div style={{
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: "9px",
+                  fontSize: "12px",
                   color: `rgba(174,207,138,0.65)`,
                   textTransform: "uppercase",
                   letterSpacing: "0.2em",
@@ -211,7 +211,7 @@ export function VisitPage() {
                 <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", fontStyle: "italic", color: IVORY, lineHeight: 1.7, marginBottom: "12px" }}>
                   "One of the best-run venues on the East Coast."
                 </p>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: `${SAGE}80`, letterSpacing: "0.16em", textTransform: "uppercase" }}>USEF 'A' Competitor</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${SAGE}80`, letterSpacing: "0.16em", textTransform: "uppercase" }}>USEF 'A' Competitor</span>
               </motion.div>
             </motion.div>
           </div>
@@ -263,10 +263,10 @@ export function VisitPage() {
                 <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to top, ${OV_DARK} 0%, ${OV_MED} 50%, ${OV_XLIGHT} 100%)` }} />
                 <div className="absolute inset-0 flex flex-col justify-end p-8">
                   <div className="mb-3 inline-block px-2 py-1" style={{ background: `${SAGE}20`, border: `1px solid ${SAGE}40`, borderRadius: "3px", width: "fit-content" }}>
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: SAGE, letterSpacing: "0.22em", textTransform: "uppercase" }}>{p.label}</span>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: SAGE, letterSpacing: "0.22em", textTransform: "uppercase" }}>{p.label}</span>
                   </div>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 2vw, 1.8rem)", fontWeight: 700, color: IVORY, lineHeight: 1.2, marginBottom: "12px" }}>{p.title}</h3>
-                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.7)", lineHeight: 1.75 }}>{p.body}</p>
+                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.75 }}>{p.body}</p>
                 </div>
               </motion.div>
             ))}
@@ -289,7 +289,7 @@ export function VisitPage() {
                   style={{ objectPosition: "center 30%" }} />
                 {/* Inset badge */}
                 <div className="absolute top-6 left-6 px-4 py-2" style={{ background: FOREST, borderRadius: "3px" }}>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: SAGE, letterSpacing: "0.2em", textTransform: "uppercase" }}>Free Admission · Most Events</span>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: SAGE, letterSpacing: "0.2em", textTransform: "uppercase" }}>Free Admission · Most Events</span>
                 </div>
               </div>
             </motion.div>
@@ -361,7 +361,7 @@ export function VisitPage() {
                 </div>
                 <div>
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 600, color: IVORY, marginBottom: "4px" }}>2814 Montrose Road</div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.6)" }}>Raeford, NC 28376</div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)" }}>Raeford, NC 28376</div>
                   <a
                     href="https://www.google.com/maps/place/Carolina+Horse+Park+Foundation/@35.015723,-79.376194,14z/data=!4m6!3m5!1s0x89ab34a6649ce185:0xf710dac8520d49a3!8m2!3d35.0157096!4d-79.3680272!16s%2Fg%2F1v76_jlx?hl=en-US&entry=ttu"
                     target="_blank" rel="noopener noreferrer"
@@ -384,7 +384,7 @@ export function VisitPage() {
                   <div key={d.from} className="grid grid-cols-3 px-5 py-4"
                     style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(174,207,138,0.08)` : "none" }}>
                     <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: IVORY }}>{d.from}</span>
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${SAGE}60`, letterSpacing: "0.06em", display: "flex", alignItems: "center" }}>{d.via}</span>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${SAGE}60`, letterSpacing: "0.06em", display: "flex", alignItems: "center" }}>{d.via}</span>
                     <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", color: SAGE, textAlign: "right" }}>{d.time}</span>
                   </div>
                 ))}
@@ -408,12 +408,12 @@ export function VisitPage() {
                   <div key={c.text} className="flex items-center gap-2">
                     <span style={{ color: `${SAGE}70` }}>{c.icon}</span>
                     {c.href ? (
-                      <a href={c.href} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.65)", textDecoration: "none" }}
+                      <a href={c.href} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", textDecoration: "none" }}
                         onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = SAGE; }}
                         onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "rgba(240,236,224,0.65)"; }}
                       >{c.text}</a>
                     ) : (
-                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.65)" }}>{c.text}</span>
+                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)" }}>{c.text}</span>
                     )}
                   </div>
                 ))}
@@ -433,13 +433,13 @@ export function VisitPage() {
                 allowFullScreen loading="lazy"
               />
               <div className="flex items-center justify-between px-5 py-4" style={{ background: "rgba(240,236,224,0.04)", borderTop: `1px solid ${SAGE}15` }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: `${SAGE}70`, letterSpacing: "0.18em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${SAGE}70`, letterSpacing: "0.18em", textTransform: "uppercase" }}>
                   Carolina Horse Park · Raeford, NC
                 </span>
                 <a
                   href="https://www.google.com/maps/place/Carolina+Horse+Park+Foundation/@35.015723,-79.376194,14z/data=!4m6!3m5!1s0x89ab34a6649ce185:0xf710dac8520d49a3!8m2!3d35.0157096!4d-79.3680272!16s%2Fg%2F1v76_jlx?hl=en-US&entry=ttu"
                   target="_blank" rel="noopener noreferrer"
-                  style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: SAGE, textDecoration: "none", display: "flex", alignItems: "center", gap: "5px" }}
+                  style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: SAGE, textDecoration: "none", display: "flex", alignItems: "center", gap: "5px" }}
                 >
                   Get Directions <ArrowRight size={11} />
                 </a>
@@ -465,11 +465,11 @@ export function VisitPage() {
                 style={{ objectPosition: "center 40%" }} />
               <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to top, ${OV_DARK} 0%, transparent 55%)` }} />
               <div className="absolute bottom-8 left-8 right-8">
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: `${SAGE}80`, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "10px" }}>The Venue</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${SAGE}80`, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "10px" }}>The Venue</div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 2vw, 2rem)", fontWeight: 700, color: IVORY, lineHeight: 1.25, marginBottom: "10px" }}>
                   192 Permanent Stalls.<br />World-Class Footing.
                 </h3>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.65)", lineHeight: 1.7 }}>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>
                   Your horse's safety, health, and comfort are our priority. Facilities are maintained to the highest standards for every event.
                 </p>
               </div>
@@ -486,7 +486,7 @@ export function VisitPage() {
                   style={{ objectPosition: "center 30%" }} />
                 <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to top, ${OV_MED} 0%, transparent 60%)` }} />
                 <div className="absolute bottom-6 left-6 right-6">
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: `${SAGE}80`, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>The Course</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${SAGE}80`, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>The Course</div>
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 600, color: IVORY }}>Cross-Country · Show Jumping · Dressage</div>
                 </div>
               </motion.div>
@@ -495,7 +495,7 @@ export function VisitPage() {
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.16 }} viewport={{ once: true }}
                 className="p-8" style={{ background: FOREST, borderRadius: "4px", flex: "0 0 auto" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: `${SAGE}70`, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "12px" }}>On the Grounds</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${SAGE}70`, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "12px" }}>On the Grounds</div>
                 <div className="grid grid-cols-2 gap-4">
                   {[
                     "Multiple Competition Arenas",
@@ -507,7 +507,7 @@ export function VisitPage() {
                   ].map((feat) => (
                     <div key={feat} className="flex items-center gap-2">
                       <div style={{ width: "5px", height: "5px", borderRadius: "50%", background: SAGE, flexShrink: 0 }} />
-                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.7)" }}>{feat}</span>
+                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)" }}>{feat}</span>
                     </div>
                   ))}
                 </div>
@@ -556,7 +556,7 @@ export function VisitPage() {
                 className="p-6"
                 style={{ background: "#fff", border: `1px solid ${FOREST2}10`, borderRadius: "6px", boxShadow: "0 2px 16px rgba(26,43,31,0.05)" }}>
                 <div className="flex items-center justify-between mb-4">
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: l.tier === "Luxury" ? GOLD : BODY, letterSpacing: "0.16em", textTransform: "uppercase", background: l.tier === "Luxury" ? `${GOLD}15` : `${FOREST2}08`, padding: "3px 8px", borderRadius: "3px" }}>{l.tier}</span>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: l.tier === "Luxury" ? GOLD : BODY, letterSpacing: "0.16em", textTransform: "uppercase", background: l.tier === "Luxury" ? `${GOLD}15` : `${FOREST2}08`, padding: "3px 8px", borderRadius: "3px" }}>{l.tier}</span>
                   <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 600, color: FOREST2 }}>{l.dist}</span>
                 </div>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 600, color: FOREST2, lineHeight: 1.3, marginBottom: "8px" }}>{l.name}</div>
@@ -594,7 +594,7 @@ export function VisitPage() {
             </p>
             <div className="flex flex-wrap gap-3">
               {["Pinehurst Resort", "Village of Pinehurst", "Aberdeen", "Southern Pines", "Uwharrie National Forest"].map((place) => (
-                <span key={place} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", border: `1px solid rgba(174,207,138,0.25)`, borderRadius: "20px", padding: "5px 14px" }}>{place}</span>
+                <span key={place} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", border: `1px solid rgba(174,207,138,0.25)`, borderRadius: "20px", padding: "5px 14px" }}>{place}</span>
               ))}
             </div>
           </motion.div>
@@ -608,7 +608,7 @@ export function VisitPage() {
             className="text-center mb-14"
             initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }} viewport={{ once: true }}>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GOLD, letterSpacing: "0.26em", textTransform: "uppercase", display: "block", marginBottom: "14px" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.26em", textTransform: "uppercase", display: "block", marginBottom: "14px" }}>
               Our Valued
             </span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.9rem, 3.5vw, 2.75rem)", fontWeight: 700, color: FOREST, lineHeight: 1.1, marginBottom: "20px" }}>
@@ -655,7 +655,7 @@ export function VisitPage() {
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.9rem, 3.2vw, 2.8rem)", fontWeight: 700, color: IVORY, lineHeight: 1.1, marginTop: "16px", marginBottom: "20px" }}>
               Plan Your Perfect Day
             </h2>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.65)", lineHeight: 1.8, maxWidth: "560px", margin: "0 auto 40px" }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, maxWidth: "560px", margin: "0 auto 40px" }}>
               Browse the full events calendar to find your next visit. Most events are free to attend — just show up, explore the grounds, and experience the magic of Carolina Horse Park.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

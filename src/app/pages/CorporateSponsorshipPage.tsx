@@ -20,15 +20,15 @@ const IVORY   = "#f0ece0";
 const IVORY2  = "#e8e4d6";
 const DARK    = "#071209";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
-const MUTED   = "rgba(26,43,31,0.40)";
+const BODY    = "rgba(26,43,31,0.78)";
+const MUTED   = "rgba(26,43,31,0.78)";
 const ACCENT  = "#4a7c59";
 const GOLD    = "#c9a84c";
 const BORDER  = "rgba(26,43,31,0.09)";
 
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? "rgba(174,207,138,0.7)" : MUTED }}>
+    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? "rgba(174,207,138,0.7)" : MUTED }}>
       {children}
     </span>
   );
@@ -276,7 +276,7 @@ export function CorporateSponsorshipPage() {
                 className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${GOLD}40`, borderTop: `3px solid ${GOLD}`, borderRadius: "10px" }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
                 <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: GOLD, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.sub}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", marginTop: "7px", lineHeight: 1.55 }}>{stat.sub}</div>
               </motion.div>
             ))}
           </div>
@@ -300,7 +300,7 @@ export function CorporateSponsorshipPage() {
                 className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${ACCENT}50`, borderTop: `3px solid ${ACCENT}`, borderRadius: "10px" }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
                 <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: ACCENT, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
-                {stat.desc && <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.desc}</div>}
+                {stat.desc && <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", marginTop: "7px", lineHeight: 1.55 }}>{stat.desc}</div>}
               </motion.div>
             ))}
           </div>

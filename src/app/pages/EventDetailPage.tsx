@@ -29,7 +29,7 @@ function renderWithLinks(text: string, accent: string) {
 
 const BG = "#f0ece0";
 const HEADING = "#1a2b1f";
-const BODY = "rgba(26,43,31,0.65)";
+const BODY = "rgba(26,43,31,0.78)";
 const CARD = "#ffffff";
 
 // ── Calendar link helpers ─────────────────────────────────────────────────────
@@ -152,7 +152,7 @@ export function EventDetailPage() {
 
   const sideLabel: React.CSSProperties = {
     fontFamily: "'Space Mono', monospace",
-    fontSize: "9px",
+    fontSize: "12px",
     color: ACCENT,
     letterSpacing: "0.22em",
     textTransform: "uppercase",
@@ -199,7 +199,7 @@ export function EventDetailPage() {
 
             {/* Series + Name */}
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.24em", textTransform: "uppercase", display: "block", marginBottom: "10px" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.24em", textTransform: "uppercase", display: "block", marginBottom: "10px" }}>
                 {event.series}
               </span>
               <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginBottom: "0" }}>
@@ -212,7 +212,7 @@ export function EventDetailPage() {
               <div className="flex items-center gap-3 px-4 py-3" style={{ background: `${ACCENT}0c`, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
                 <Calendar size={13} color={ACCENT} />
                 <div>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>Start Date</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>Start Date</div>
                   <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.startDate ?? event.date.split("–")[0].trim()}</div>
                 </div>
               </div>
@@ -220,7 +220,7 @@ export function EventDetailPage() {
               <div className="flex items-center gap-3 px-4 py-3" style={{ background: `${ACCENT}0c`, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
                 <Calendar size={13} color={ACCENT} />
                 <div>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>End Date</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>End Date</div>
                   <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.endDate ?? event.date.split("–")[1]?.trim() ?? "—"}</div>
                 </div>
               </div>
@@ -230,7 +230,7 @@ export function EventDetailPage() {
                   <div className="flex items-center gap-3 px-4 py-3" style={{ background: `${ACCENT}0c`, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
                     <Clock size={13} color={ACCENT} />
                     <div>
-                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>Registration Closes</div>
+                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>Registration Closes</div>
                       <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.entryCloseDate}</div>
                     </div>
                   </div>
@@ -318,7 +318,7 @@ export function EventDetailPage() {
                   <HeartHandshake size={22} aria-hidden="true" />
                 </div>
                 <div>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", fontWeight: 700, color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", fontWeight: 700, color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                     Community Giving
                   </span>
                   <h2 className="mt-1 mb-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: HEADING }}>
@@ -334,7 +334,7 @@ export function EventDetailPage() {
             {/* WHES Primary Buttons + Resource Links */}
             {isWarHorse && (
               <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "24px 28px" }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
                   Resources
                 </span>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: HEADING, marginBottom: "20px" }}>
@@ -359,13 +359,13 @@ export function EventDetailPage() {
                       <div style={{ display: "flex", gap: "1px", border: `1px solid ${ACCENT}40`, borderRadius: "8px", overflow: "hidden", background: `${ACCENT}08` }}>
                         {event.entryOpenDate && (
                           <div style={{ padding: "10px 18px", borderRight: event.entryCloseDate ? `1px solid ${ACCENT}30` : "none" }}>
-                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Open</div>
+                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Open</div>
                             <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.entryOpenDate}</div>
                           </div>
                         )}
                         {event.entryCloseDate && (
                           <div style={{ padding: "10px 18px" }}>
-                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Close</div>
+                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Close</div>
                             <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.entryCloseDate}</div>
                           </div>
                         )}
@@ -457,7 +457,7 @@ export function EventDetailPage() {
             {event.seriesSponsors && event.seriesSponsors.length > 0 && (
               <div style={{ background: "#ffffff", borderRadius: "10px", padding: "24px 28px" }}>
                 <div className="mb-6">
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
                     Thank You To Our
                   </span>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: HEADING, margin: 0 }}>
@@ -515,7 +515,7 @@ export function EventDetailPage() {
             {/* Category + Tags */}
             <div className="flex flex-wrap gap-2">
               <span style={{
-                fontFamily: "'Outfit', sans-serif", fontSize: "11px", fontWeight: 600,
+                fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 600,
                 color: "#fff", background: ACCENT, borderRadius: "5px",
                 padding: "4px 12px", letterSpacing: "0.06em", textTransform: "uppercase",
               }}>
@@ -523,7 +523,7 @@ export function EventDetailPage() {
               </span>
               {event.tags?.map((tag) => (
                 <span key={tag} style={{
-                  fontFamily: "'Outfit', sans-serif", fontSize: "11px", fontWeight: 500,
+                  fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 500,
                   color: ACCENT, background: `${ACCENT}12`, border: `1px solid ${ACCENT}30`,
                   borderRadius: "5px", padding: "4px 12px", letterSpacing: "0.06em",
                 }}>
@@ -562,20 +562,20 @@ export function EventDetailPage() {
                   <ImageWithFallback src={heroImg} alt={event.name} className="w-full object-cover" style={{ maxHeight: "220px", height: event.imageFit === "contain" ? "220px" : undefined, objectFit: event.imageFit ?? "cover", objectPosition: "center", background: event.imageFit === "contain" ? "#fff" : undefined, padding: event.imageFit === "contain" ? "16px" : undefined }} />
                 ) : (
                   <div className="flex items-center justify-center" style={{ height: "140px", background: `${ACCENT}08` }}>
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, opacity: 0.5, letterSpacing: "0.15em", textTransform: "uppercase" }}>Photo Coming Soon</span>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, opacity: 0.5, letterSpacing: "0.15em", textTransform: "uppercase" }}>Photo Coming Soon</span>
                   </div>
                 )}
               </div>
 
               {/* Event identity card */}
               <div style={{ background: HEADING, borderRadius: "10px", padding: "20px 22px" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>
                   {event.series}
                 </div>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2, marginBottom: "6px" }}>
                   {event.name}
                 </div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.5)" }}>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)" }}>
                   {event.date}
                 </div>
               </div>
@@ -613,7 +613,7 @@ export function EventDetailPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING, lineHeight: 1.2 }}>{action.label}</div>
-                      <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: BODY, marginTop: "1px" }}>{action.sub}</div>
+                      <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: BODY, marginTop: "1px" }}>{action.sub}</div>
                     </div>
                     <ChevronRight size={13} color={ACCENT} className="flex-shrink-0" />
                   </motion.a>

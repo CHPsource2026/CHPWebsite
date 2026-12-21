@@ -13,8 +13,8 @@ import { contactFaqs as faqs } from "../data/faqs";
 const IVORY   = "#f0ece0";
 const DARK    = "#0d1f10";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
-const MUTED   = "rgba(26,43,31,0.38)";
+const BODY    = "rgba(26,43,31,0.78)";
+const MUTED   = "rgba(26,43,31,0.78)";
 const GOLD    = "#c9a84c";
 const ACCENT  = "#aecf8a";
 const BORDER  = "rgba(26,43,31,0.09)";
@@ -23,7 +23,7 @@ const BORDER  = "rgba(26,43,31,0.09)";
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? `${ACCENT}90` : MUTED }}>
+    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? ACCENT : MUTED }}>
       {children}
     </span>
   );
@@ -64,7 +64,7 @@ function FAQItem({ q, a, cta, hotels, isOpen, onToggle, index }: {
         </span>
         <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.25, ease: "easeInOut" }}
           style={{ flexShrink: 0 }}>
-          <ChevronDown size={18} color={isOpen ? GOLD : "rgba(201,168,76,0.5)"} />
+          <ChevronDown size={18} color={isOpen ? GOLD : "rgba(201,168,76,0.92)"} />
         </motion.div>
       </button>
 
@@ -87,7 +87,7 @@ function FAQItem({ q, a, cta, hotels, isOpen, onToggle, index }: {
                       <div style={{ width: "5px", height: "5px", borderRadius: "50%", background: GOLD, flexShrink: 0, marginTop: "6px" }} />
                       <div>
                         <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: "var(--cream)", lineHeight: 1.3 }}>{h.name}</div>
-                        <a href={`tel:+${h.phone.replace(/\D/g, "")}`} style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "var(--muted-foreground)", marginTop: "2px", display: "block", textDecoration: "none" }}
+                        <a href={`tel:+${h.phone.replace(/\D/g, "")}`} style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--muted-foreground)", marginTop: "2px", display: "block", textDecoration: "none" }}
                           onMouseEnter={(e) => { e.currentTarget.style.color = GOLD; }}
                           onMouseLeave={(e) => { e.currentTarget.style.color = ""; }}>{h.phone}</a>
                       </div>
@@ -156,6 +156,7 @@ export function ContactPage() {
           message: form.message,
           website: form.website,
           turnstileToken,
+          newsletter: addToNewsletter,
         },
         cmsForm.formId,
       );
@@ -231,7 +232,7 @@ export function ContactPage() {
                       {item.icon}
                     </div>
                     <div className="flex-1">
-                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "4px" }}>{item.label}</div>
+                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "4px" }}>{item.label}</div>
                       {item.href ? (
                         item.lines.map((line, j) => (
                           <a key={j} href={item.href} target={item.href!.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
@@ -262,7 +263,7 @@ export function ContactPage() {
               initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}>
               <div style={{ background: "#fff", border: `1px solid ${BORDER}`, borderRadius: "12px", padding: "clamp(28px, 5vw, 48px)", boxShadow: "0 4px 32px rgba(26,43,31,0.07)" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.24em", textTransform: "uppercase", marginBottom: "6px" }}>{cmsForm.formEyebrow}</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.24em", textTransform: "uppercase", marginBottom: "6px" }}>{cmsForm.formEyebrow}</div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 2vw, 1.9rem)", fontWeight: 700, color: HEADING, lineHeight: 1.15, marginBottom: "28px" }}>
                   {cmsForm.formTitle}
                 </h3>
@@ -299,7 +300,7 @@ export function ContactPage() {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="contact-first-name" style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>First Name</label>
+                        <label htmlFor="contact-first-name" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>First Name</label>
                         <input
                           id="contact-first-name"
                           type="text" required autoComplete="given-name" placeholder="Jane"
@@ -310,7 +311,7 @@ export function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label htmlFor="contact-last-name" style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Last Name</label>
+                        <label htmlFor="contact-last-name" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Last Name</label>
                         <input
                           id="contact-last-name"
                           type="text" required autoComplete="family-name" placeholder="Smith"
@@ -322,7 +323,7 @@ export function ContactPage() {
                       </div>
                     </div>
                     <div>
-                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Your Email</label>
+                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Your Email</label>
                       <input
                         type="email" required placeholder="jane@example.com"
                         value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -332,7 +333,7 @@ export function ContactPage() {
                       />
                     </div>
                     <div>
-                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Message</label>
+                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Message</label>
                       <textarea
                         required rows={5} placeholder="Tell us how we can help..."
                         value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -418,7 +419,7 @@ export function ContactPage() {
             <motion.div
               initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                 Need Help?
               </span>
               <h2 className="mt-2 mb-8"
@@ -446,7 +447,7 @@ export function ContactPage() {
               <motion.div
                 initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                   Location
                 </span>
                 <h2 className="mt-2 mb-8"
@@ -490,7 +491,7 @@ export function ContactPage() {
             className="flex flex-col md:flex-row items-center justify-between gap-8"
             style={{ background: "#fff", border: `1px solid ${BORDER}`, borderRadius: "12px", padding: "clamp(28px, 4vw, 48px)", boxShadow: "0 2px 20px rgba(26,43,31,0.06)" }}>
             <div>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "8px" }}>Still Have Questions?</div>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "8px" }}>Still Have Questions?</div>
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 2vw, 1.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.2 }}>
                 We're Here to Help
               </h3>

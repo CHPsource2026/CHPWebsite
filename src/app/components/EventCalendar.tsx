@@ -146,7 +146,7 @@ const blue = {
   filterActiveBg: "#688EB4",
   filterActiveColor: "#ffffff",
   filterIdleBorder: "rgba(104,142,180,0.25)",
-  filterIdleColor: "rgba(240,235,224,0.5)",
+  filterIdleColor: "rgba(240,235,224,0.82)",
   cardBg: "#0f1e30",
   cardBorderIdle: "rgba(104,142,180,0.15)",
   cardBorderHover: "rgba(104,142,180,0.45)",
@@ -154,8 +154,8 @@ const blue = {
   categoryLabel: "#688EB4",
   cardHeading: "var(--cream)",
   icon: "#688EB4",
-  meta: "rgba(240,235,224,0.5)",
-  entriesLabel: "rgba(240,235,224,0.4)",
+  meta: "rgba(240,235,224,0.82)",
+  entriesLabel: "rgba(240,235,224,0.78)",
   entriesHot: "#e57373",
   entriesNormal: "#688EB4",
   barTrack: "rgba(104,142,180,0.15)",
@@ -192,8 +192,8 @@ const light = {
   categoryLabel: "#4a7c59",
   cardHeading: "#1a2b1f",
   icon: "#4a7c59",
-  meta: "rgba(26,43,31,0.65)",
-  entriesLabel: "rgba(26,43,31,0.55)",
+  meta: "rgba(26,43,31,0.78)",
+  entriesLabel: "rgba(26,43,31,0.78)",
   entriesHot: "#C46F36",
   entriesNormal: "#4a7c59",
   barTrack: "rgba(74,124,89,0.15)",
@@ -358,19 +358,19 @@ export function EventCalendar({
         <div className="flex items-center gap-2 mb-4">
           <Link
             to="/"
-            style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: t.meta, letterSpacing: "0.12em", textTransform: "uppercase", textDecoration: "none", opacity: 0.7 }}
+            style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: t.meta, letterSpacing: "0.12em", textTransform: "uppercase", textDecoration: "none", opacity: 0.7 }}
           >
             Home
           </Link>
           <ChevronRight size={10} style={{ opacity: 0.4, color: t.meta }} />
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: barColor, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: barColor, letterSpacing: "0.12em", textTransform: "uppercase" }}>
             {breadcrumb}
           </span>
         </div>
       )}
       {/* Get Involved title */}
       <div className="mb-6">
-        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: barColor, letterSpacing: "0.22em", textTransform: "uppercase", opacity: 0.8 }}>Join Our Community</span>
+        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: barColor, letterSpacing: "0.22em", textTransform: "uppercase", opacity: 0.8 }}>Join Our Community</span>
         <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: t.heading, lineHeight: 1.1, marginTop: "8px" }}>Get Involved</h2>
       </div>
 
@@ -400,7 +400,7 @@ export function EventCalendar({
               />
               {/* Text */}
               <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "18px 20px" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(255,255,255,0.55)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "5px" }}>{sub}</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(255,255,255,0.82)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "5px" }}>{sub}</div>
                 <div className="flex items-end justify-between gap-2">
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(15px, 1.6vw, 18px)", fontWeight: 700, color: "#ffffff", lineHeight: 1.2 }}>{label}</div>
                   <motion.div
@@ -458,7 +458,7 @@ export function EventCalendar({
             {/* Modal header */}
             <div className="sticky top-0 z-10 flex items-center justify-between px-8 py-5" style={{ background: "#0f1a13", borderBottom: "1px solid rgba(201,168,76,0.15)" }}>
               <div>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>
                   Tentative
                 </div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", fontWeight: 700, color: "var(--cream)", lineHeight: 1.1 }}>
@@ -479,7 +479,7 @@ export function EventCalendar({
               {schedule2027.map(({ month, events }) => (
                 <div key={month}>
                   <div className="flex items-center gap-4 mb-4">
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: "var(--gold)", letterSpacing: "0.18em", textTransform: "uppercase", flexShrink: 0 }}>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.18em", textTransform: "uppercase", flexShrink: 0 }}>
                       {month}
                     </span>
                     <div className="flex-1 h-px" style={{ background: "rgba(201,168,76,0.15)" }} />
@@ -491,7 +491,7 @@ export function EventCalendar({
                         className="flex items-start gap-4 py-3 px-4"
                         style={{ borderRadius: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(201,168,76,0.08)" }}
                       >
-                        <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: "var(--gold)", flexShrink: 0, paddingTop: "2px", minWidth: "72px" }}>
+                        <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", flexShrink: 0, paddingTop: "2px", minWidth: "72px" }}>
                           {ev.date}
                         </div>
                         <div className="flex-1">
@@ -499,11 +499,11 @@ export function EventCalendar({
                             {ev.name}
                           </div>
                           <div className="flex flex-wrap items-center gap-2 mt-1">
-                            <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: "rgba(240,235,224,0.45)", letterSpacing: "0.05em" }}>
+                            <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,235,224,0.78)", letterSpacing: "0.05em" }}>
                               {ev.type}
                             </span>
                             {ev.note && (
-                              <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: "rgba(201,168,76,0.6)", fontStyle: "italic" }}>
+                              <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(201,168,76,0.92)", fontStyle: "italic" }}>
                                 — {ev.note}
                               </span>
                             )}
@@ -514,7 +514,7 @@ export function EventCalendar({
                   </div>
                 </div>
               ))}
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,235,224,0.35)", textAlign: "center", paddingTop: "8px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,235,224,0.78)", textAlign: "center", paddingTop: "8px" }}>
                 Schedule is tentative and subject to change. {schedule2027.reduce((total, { events }) => total + events.length, 0)} events listed.
               </p>
             </div>
@@ -537,7 +537,7 @@ export function EventCalendar({
       {compact && (
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: t.label, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: t.label, letterSpacing: "0.2em", textTransform: "uppercase" }}>
               2027 Season
             </span>
             <h2 className="mt-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, color: t.heading, lineHeight: 1.1 }}>
@@ -576,7 +576,7 @@ export function EventCalendar({
       {!compact && showHeader && (
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: t.label, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: t.label, letterSpacing: "0.2em", textTransform: "uppercase" }}>
               2027 Season
             </span>
             <h2 className="mt-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, color: t.heading, lineHeight: 1.1 }}>
@@ -668,12 +668,12 @@ export function EventCalendar({
                         style={{ filter: "grayscale(1)", opacity: 0.4 }}
                       />
                     )}
-                    <div className="absolute top-3 left-3 px-2 py-1" style={{ background: "#999", fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "#fff", letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px" }}>
+                    <div className="absolute top-3 left-3 px-2 py-1" style={{ background: "#999", fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "#fff", letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px" }}>
                       Cancelled
                     </div>
                   </div>
                   <div className="p-5">
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: t.cancelledText, letterSpacing: "0.12em", textTransform: "uppercase" }}>{event.category}</span>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: t.cancelledText, letterSpacing: "0.12em", textTransform: "uppercase" }}>{event.category}</span>
                     <h3 className="mt-1" style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 600, color: t.cancelledText, lineHeight: 1.3, textDecoration: "line-through" }}>{event.name}</h3>
                     <p className="mt-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: t.cancelledText }}>{event.date}</p>
                   </div>
@@ -714,7 +714,7 @@ export function EventCalendar({
                       style={{
                         background: t.featuredBg,
                         fontFamily: "'Space Mono', monospace",
-                        fontSize: "10px",
+                        fontSize: "12px",
                         color: t.featuredColor,
                         letterSpacing: "0.1em",
                         textTransform: "uppercase",
@@ -731,7 +731,7 @@ export function EventCalendar({
                   <span
                     style={{
                       fontFamily: "'Space Mono', monospace",
-                      fontSize: "10px",
+                      fontSize: "12px",
                       color: t.categoryLabel,
                       letterSpacing: "0.12em",
                       textTransform: "uppercase",
@@ -832,12 +832,12 @@ export function EventCalendar({
                       <div className="w-full h-full" style={{ background: event.accentColor + "22" }} />
                     )}
                     <div className="absolute inset-0" style={{ background: t.overlay }} />
-                    <div className="absolute top-3 left-3 px-2 py-1" style={{ background: "rgba(0,0,0,0.45)", fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(255,255,255,0.75)", letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px" }}>
+                    <div className="absolute top-3 left-3 px-2 py-1" style={{ background: "rgba(0,0,0,0.45)", fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(255,255,255,0.75)", letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px" }}>
                       Past Event
                     </div>
                   </div>
                   <div className="p-5">
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: t.categoryLabel, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: t.categoryLabel, letterSpacing: "0.12em", textTransform: "uppercase" }}>
                       {event.series}
                     </span>
                     <h3 className="mt-1 mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 600, color: t.cardHeading, lineHeight: 1.3 }}>
