@@ -4,7 +4,7 @@ import { MapPin, Phone, Mail, Clock, ChevronDown, ArrowRight } from "lucide-reac
 import { Link, useLocation } from "react-router";
 import { SubPageHero } from "../components/SubPageHero";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
-import { useWPContactPage } from "../hooks/useWPContactPage";
+import { submitWPContactForm, useWPContactPage } from "../hooks/useWPContactPage";
 
 // ── Design tokens ──────────────────────────────────────────────────────────────
 const IVORY   = "#f0ece0";
@@ -162,12 +162,10 @@ function FAQItem({ q, a, cta, hotels, isOpen, onToggle, index }: {
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
-const WP_CONTACT_ENDPOINT = "https://cms.carolinahorsepark.com/contact-form.php";
-
 export function ContactPage() {
   const { form: cmsForm } = useWPContactPage();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -187,16 +185,19 @@ export function ContactPage() {
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch(WP_CONTACT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.email, message: form.message }),
-      });
-      const data = await res.json();
-      if (res.ok && data?.success) {
+      const result = await submitWPContactForm(
+        {
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          website: form.website,
+        },
+        cmsForm.formId,
+      );
+      if (result.success) {
         setSent(true);
       } else {
-        setError(data?.message ?? "Something went wrong. Please try again.");
+        setError(result.message);
       }
     } catch {
       setError("Network error. Please check your connection and try again.");
@@ -305,7 +306,20 @@ export function ContactPage() {
                     <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY }}>{cmsForm.successMessage}</p>
                   </motion.div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                  <form onSubmit={handleSubmit} className="flex flex-col gap-5" style={{ position: "relative" }}>
+                    <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}>
+                      <label htmlFor="contact-website">Website</label>
+                      <input
+                        id="contact-website"
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        value={form.website}
+                        onChange={(e) => setForm({ ...form, website: e.target.value })}
+                      />
+                    </div>
                     <div>
                       <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Your Name</label>
                       <input
