@@ -103,7 +103,7 @@ const pipeOpenerEntryDetails = {
   contact: {
     name: "Rachel Livermore",
     phone: "(703) 501-6712",
-    email: "rachaelivermore@gmail.com",
+    email: "secretary@carolinahorsepark.com",
   },
   description: "Start the season with a schooling day at Carolina Horse Park. Ride a Combined Test ($110), which pairs dressage with show jumping and offers divisions from Green as Grass through Advanced, or enter a standalone Dressage Test of Choice ($60). Request additional unjudged jumper rounds on the entry form for $25 per round. Start times will be posted the Wednesday before the event, and ASTM-approved helmets are required.",
   additionalInfo: "Use one form per horse and select the date you’re entering. Include payment, a Carolina Horse Park release, and a current negative Coggins test (within 12 months). Complete entries are accepted first come, first served and must reach the secretary by closing day. For entry questions, contact secretary@carolinahorsepark.com.",
