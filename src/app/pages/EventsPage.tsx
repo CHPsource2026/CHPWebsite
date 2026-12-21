@@ -17,7 +17,7 @@ export function EventsPage() {
         videoId="1214006933"
         hideBreadcrumb
       />
-      <EventCalendar theme="light" showHeader={false} breadcrumb="Events" accentColor="#4a7c59" initialSlugFilter={slugFilter} showPastEvents />
+      <EventCalendar theme="light" showHeader={false} breadcrumb="Events" accentColor="#4a7c59" initialSlugFilter={slugFilter} showPastEvents includeUnlisted />
     </div>
   );
 }

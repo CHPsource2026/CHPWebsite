@@ -22,6 +22,7 @@ export const eventImages: Record<string, string> = {
   // Temporary existing dressage artwork until a March Madness logo is supplied.
   "march-madness-dressage-show-2027": dressageAtThePark,
   "carolina-international-2027": "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CCI4_Logo.webp",
+  "satp-early-spring-show-2027":   sedgefieldNew,
   "sedgefield-c-aug":              sedgefieldNew,
   "sedgefield-c-sep":              sedgefieldNew,
   "sedgefield-a":                  sedgefieldNew,

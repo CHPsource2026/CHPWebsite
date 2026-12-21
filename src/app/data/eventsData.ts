@@ -73,6 +73,7 @@ export interface CompetitorEvent {
   charitableFeature?: EventCharitableFeature;
   detailsComingSoon?: boolean;
   imageFit?: "cover" | "contain";
+  unlisted?: boolean;
 }
 
 // Local publishing only: these records do not depend on the untested CRM feed.
@@ -210,6 +211,21 @@ export const competitorEvents: CompetitorEvent[] = [
     category: "Eventing",
     tags: ["International Eventing"],
     eventWebsite: "/events/carolina-international",
+  },
+  {
+    ...upcoming2027Defaults,
+    id: 29,
+    slug: "satp-early-spring-show-2027",
+    series: "Sedgefield at the Park",
+    name: "SATP Early Spring Show",
+    date: "March 26–27, 2027",
+    startDate: "March 26, 2027",
+    endDate: "March 27, 2027",
+    description: "Join us at Carolina Horse Park for SATP Early Spring Show on March 26–27, 2027. Event Details Coming Soon.",
+    accentColor: "#4a7c59",
+    category: "Hunter/Jumper",
+    tags: ["Hunter/Jumper", "Sedgefield at the Park"],
+    unlisted: true,
   },
   {
     id: 4,
@@ -750,6 +766,8 @@ export const competitorEvents: CompetitorEvent[] = [
     additionalInfo: "For full details, prize lists, and schedules, visit the official Sedgefield at the Park website. Entries are processed via HorseShowsOnline.com.",
   },
 ];
+
+export const listedCompetitorEvents = competitorEvents.filter((event) => !event.unlisted);
 
 export function getEventBySlug(slug: string): CompetitorEvent | undefined {
   return competitorEvents.find((e) => e.slug === slug);
