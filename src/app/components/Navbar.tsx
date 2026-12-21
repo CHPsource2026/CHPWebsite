@@ -132,6 +132,7 @@ const ALL_PAGES = NAV.flatMap((section) =>
 function SearchOverlay({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -149,10 +150,21 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
       )
     : [];
 
-  const scrollToEl = (href: string) => {
+  const goTo = (href: string) => {
     onClose();
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    navigate(href);
+    const hash = href.split("#")[1];
+    if (!hash) return;
+    let attempts = 0;
+    const poll = window.setInterval(() => {
+      const el = document.getElementById(hash);
+      if (el) {
+        window.clearInterval(poll);
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (attempts++ > 30) {
+        window.clearInterval(poll);
+      }
+    }, 100);
   };
 
   return (
@@ -228,7 +240,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
               {results.map((r, i) => (
                 <button
                   key={i}
-                  onClick={() => scrollToEl(r.href)}
+                  onClick={() => goTo(r.href)}
                   className="w-full flex items-center gap-4 px-5 py-3.5 text-left transition-colors duration-100"
                   style={{ borderBottom: i < results.length - 1 ? "1px solid rgba(201,168,76,0.08)" : "none" }}
                   onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(201,168,76,0.07)")}
@@ -281,12 +293,16 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
               Quick Links
             </div>
             <div className="flex flex-wrap gap-2">
-              {["Full Calendar", "Donate", "Directions & Lodging", "Results"].map((label) => {
-                const page = ALL_PAGES.find((p) => p.label === label);
+              {[
+                { label: "Full Calendar", href: "/events" },
+                { label: "Donate", href: "/support/donor" },
+                { label: "Directions & Lodging", href: "/visit/directions-lodging" },
+                { label: "Competitors", href: "/competitors" },
+              ].map(({ label, href }) => {
                 return (
                   <button
                     key={label}
-                    onClick={() => page && scrollToEl(page.href)}
+                    onClick={() => goTo(href)}
                     className="px-3 py-1.5 transition-colors duration-150"
                     style={{
                       fontFamily: "'Outfit', sans-serif",
