@@ -33,6 +33,12 @@ export interface EventCharitableFeature {
   description: string;
 }
 
+export interface EventSpectatorOffer {
+  name?: string;
+  price: number;
+  url?: string;
+}
+
 export interface CompetitorEvent {
   id: number;
   slug: string;
@@ -74,6 +80,7 @@ export interface CompetitorEvent {
   detailsComingSoon?: boolean;
   imageFit?: "cover" | "contain";
   unlisted?: boolean;
+  spectatorOffers?: EventSpectatorOffer[];
 }
 
 // Local publishing only: these records do not depend on the untested CRM feed.
@@ -516,6 +523,10 @@ export const competitorEvents: CompetitorEvent[] = [
       phone: "910-875-2074",
     },
     additionalInfo: "Session A: 10:00 AM – 12:00 PM · Session B: 1:00 PM – 3:00 PM. $35 per person · $25 children under 12. Max 25 participants per session. Ages 6 and up. Door sales available. Bring your own lunch. Questions? helen@carolinahorsepark.com",
+    spectatorOffers: [
+      { name: "Adult", price: 35, url: "https://pci.jotform.com/form/262654119490157" },
+      { name: "Child under 12", price: 25, url: "https://pci.jotform.com/form/262654119490157" },
+    ],
   },
   {
     id: 20,
