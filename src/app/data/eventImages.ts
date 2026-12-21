@@ -18,7 +18,7 @@ export const eventImages: Record<string, string> = {
   "pipe-opener-2-2027": "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/Carolina-Horse-Park-Pipe-Opener-Logo.jpg",
   "moore-county-kennel-club-dog-show-2027": "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/cropped-MCKC-logo-temp-redesign-transparent-copy.png",
   "southern-pines-horse-trials-2027": "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/Gemini_Generated_Image_beaokrbeaokrbeao-scaled.png",
-  "chili-cookoff-5k-2027": "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/Screenshot-2026-01-15-at-12.43.12-PM.png",
+  "chili-cookoff-5k-2027": "/assets/5k-fun-run.svg",
   // Temporary existing dressage artwork until a March Madness logo is supplied.
   "march-madness-dressage-show-2027": dressageAtThePark,
   "carolina-international-2027": "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CCI4_Logo.webp",
