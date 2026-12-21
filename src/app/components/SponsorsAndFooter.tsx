@@ -295,6 +295,7 @@ export function Footer() {
                 { label: "Sponsors", href: "/support" },
                 { label: "Board of Directors", href: "/about" },
                 { label: "Press & Media", href: "/about" },
+                { label: "Contact", href: "/contact" },
               ].map((link) => (
                 <a
                   key={link.label}
