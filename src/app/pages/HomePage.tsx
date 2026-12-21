@@ -285,7 +285,7 @@ export function HomePage() {
       <OurLegacyTopSection />
       <GetInvolvedSection />
       <SectionDivider label="Support the Park" />
-      <DonorPortal homepageLayout />
+      <DonorPortal homepageLayout hideSteward />
       <SectionDivider label="Our Legacy" />
       <OurLegacyFullSection />
       <SectionDivider label="Our Story" />
