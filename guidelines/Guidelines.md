@@ -88,3 +88,23 @@ Once you have merged and pushed to main, this should be the last message you sho
 "Changes have been pushed to MAIN: https://carolinahorsepark.com"
 
 -->
+
+# Deployment
+
+Work on `develop`. Make and keep changes there until the user is ready to ship.
+
+When the user asks to ship, deploy, or merge:
+
+1. Move every changed file onto a feature branch.
+2. Merge that feature branch into `develop`. Never skip `develop`.
+3. If the user said "ship to staging" or "ship to main", merge `develop` into `staging` and push `staging`. Never skip `staging`.
+4. If the user said "ship to main", merge `staging` into `main` and push `main`.
+
+Do not ship a branch past the one the user named. "Ship to staging" stops after `staging`. "Ship to main" always goes `develop`, then `staging`, then `main`.
+
+Once `staging` has been merged and pushed, the last message should be:
+"Changes have been pushed to STAGING: https://staging.carolinahorsepark.com"
+
+Once `main` has been merged and pushed, the last message should be:
+"Changes have been pushed to MAIN: https://carolinahorsepark.com"
+
