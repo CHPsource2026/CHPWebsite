@@ -247,7 +247,7 @@ export function Footer() {
       style={{ background: T.bg, borderTop: `1px solid ${T.border}`, transition: "background 0.4s ease" }}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 mb-14">
 
           {/* Brand */}
           <div className="md:col-span-2">
@@ -311,7 +311,7 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="min-w-0">
             <div className="mb-5" style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: T.accent, letterSpacing: "0.15em", textTransform: "uppercase" }}>
               Contact
             </div>
@@ -336,7 +336,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="mt-6 p-4" style={{ position: "relative", background: T.inputBg, border: `1px solid ${T.border}`, borderRadius: "6px" }}>
+            <div className="mt-6 p-4 min-w-0 @container" style={{ position: "relative", background: T.inputBg, border: `1px solid ${T.border}`, borderRadius: "6px" }}>
               <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: T.accent, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "4px" }}>
                 Newsletter
               </div>
@@ -348,7 +348,7 @@ export function Footer() {
                 method="post"
                 target="_blank"
               >
-                <div className="flex gap-2">
+                <div className="flex flex-col gap-2 @min-[200px]:flex-row">
                   <input
                     id="mce-EMAIL"
                     type="email"
@@ -357,13 +357,13 @@ export function Footer() {
                     placeholder="your@email.com"
                     autoComplete="email"
                     aria-label="Email address"
-                    className="flex-1 px-3 py-2"
-                    style={{ background: T.inputBg, border: `1px solid ${T.border}`, color: T.text, fontFamily: "'Outfit', sans-serif", fontSize: "12px", borderRadius: "6px", outline: "none" }}
+                    className="w-full min-w-0 flex-1 px-3 py-2"
+                    style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.12)", color: "#1a2b1f", fontFamily: "'Outfit', sans-serif", fontSize: "12px", borderRadius: "6px", outline: "none" }}
                   />
                   <button
                     type="submit"
                     name="subscribe"
-                    className="px-3 py-2"
+                    className="px-3 py-2 shrink-0"
                     style={{ background: T.accent, color: "#fff", fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 600, borderRadius: "6px" }}
                   >
                     Go
