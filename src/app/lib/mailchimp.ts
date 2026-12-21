@@ -13,19 +13,13 @@ function isAlreadySubscribed(message: string) {
   return /already subscribed/i.test(message.replace(/<[^>]+>/g, " "));
 }
 
-function splitName(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  const firstName = parts[0] ?? "";
-  const lastName = parts.slice(1).join(" ") || firstName;
-  return { firstName, lastName };
-}
-
-export function subscribeToMailchimp(email: string, name = ""): Promise<void> {
+export function subscribeToMailchimp(email: string, firstName: string, lastName: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const callbackName = `chpMailchimp_${Date.now()}_${Math.random().toString(36).slice(2)}`;
     const script = document.createElement("script");
     const callbacks = window as unknown as Record<string, ((data: MailchimpResponse) => void) | undefined>;
-    const { firstName, lastName } = splitName(name);
+    const fname = firstName.trim();
+    const lname = lastName.trim();
 
     const cleanup = () => {
       window.clearTimeout(timeoutId);
@@ -52,8 +46,8 @@ export function subscribeToMailchimp(email: string, name = ""): Promise<void> {
       id: MAILCHIMP_ID,
       f_id: MAILCHIMP_F_ID,
       EMAIL: email,
-      FNAME: firstName,
-      LNAME: lastName,
+      FNAME: fname,
+      LNAME: lname,
       [MAILCHIMP_HONEYPOT]: "",
       c: callbackName,
     });

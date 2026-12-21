@@ -114,7 +114,7 @@ function FAQItem({ q, a, cta, hotels, isOpen, onToggle, index }: {
 export function ContactPage() {
   const { form: cmsForm } = useWPContactPage();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", message: "", website: "" });
   const [addToNewsletter, setAddToNewsletter] = useState(true);
   const [sent, setSent] = useState(false);
   const [newsletterWarning, setNewsletterWarning] = useState<string | null>(null);
@@ -135,6 +135,10 @@ export function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!form.firstName.trim() || !form.lastName.trim()) {
+      setError("Please enter your first and last name.");
+      return;
+    }
     if (!turnstileToken) {
       setError("Please complete the verification check.");
       return;
@@ -143,9 +147,11 @@ export function ContactPage() {
     setError(null);
     setNewsletterWarning(null);
     try {
+      const firstName = form.firstName.trim();
+      const lastName = form.lastName.trim();
       const result = await submitWPContactForm(
         {
-          name: form.name,
+          name: `${firstName} ${lastName}`,
           email: form.email,
           message: form.message,
           website: form.website,
@@ -156,7 +162,7 @@ export function ContactPage() {
       if (result.success) {
         if (addToNewsletter) {
           try {
-            await subscribeToMailchimp(form.email, form.name);
+            await subscribeToMailchimp(form.email, firstName, lastName);
           } catch {
             setNewsletterWarning("Your message was sent, but the newsletter signup did not go through.");
           }
@@ -291,15 +297,29 @@ export function ContactPage() {
                         onChange={(e) => setForm({ ...form, website: e.target.value })}
                       />
                     </div>
-                    <div>
-                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Your Name</label>
-                      <input
-                        type="text" required placeholder="Jane Smith"
-                        value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        style={inputStyle}
-                        onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; }}
-                        onBlur={(e) => { e.currentTarget.style.borderColor = BORDER; }}
-                      />
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="contact-first-name" style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>First Name</label>
+                        <input
+                          id="contact-first-name"
+                          type="text" required autoComplete="given-name" placeholder="Jane"
+                          value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })}
+                          style={inputStyle}
+                          onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; }}
+                          onBlur={(e) => { e.currentTarget.style.borderColor = BORDER; }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="contact-last-name" style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Last Name</label>
+                        <input
+                          id="contact-last-name"
+                          type="text" required autoComplete="family-name" placeholder="Smith"
+                          value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+                          style={inputStyle}
+                          onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; }}
+                          onBlur={(e) => { e.currentTarget.style.borderColor = BORDER; }}
+                        />
+                      </div>
                     </div>
                     <div>
                       <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Your Email</label>
@@ -326,10 +346,27 @@ export function ContactPage() {
                         type="checkbox"
                         checked={addToNewsletter}
                         onChange={(e) => setAddToNewsletter(e.target.checked)}
-                        style={{ marginTop: "3px", width: "16px", height: "16px", accentColor: GOLD, flexShrink: 0 }}
+                        style={{
+                          marginTop: "3px",
+                          width: "16px",
+                          height: "16px",
+                          flexShrink: 0,
+                          appearance: "none",
+                          WebkitAppearance: "none",
+                          colorScheme: "light",
+                          borderRadius: "3px",
+                          border: `1px solid ${addToNewsletter ? GOLD : "rgba(26,43,31,0.35)"}`,
+                          backgroundColor: addToNewsletter ? GOLD : "#fff",
+                          backgroundImage: addToNewsletter
+                            ? "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%231a2b1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E\")"
+                            : "none",
+                          backgroundRepeat: "no-repeat",
+                          backgroundPosition: "center",
+                          backgroundSize: "12px 12px",
+                        }}
                       />
                       <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.5 }}>
-                        Add me to the newsletter
+                        Add me to the newsletter!
                       </span>
                     </label>
                     <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileResetKey} />
