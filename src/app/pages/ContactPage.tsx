@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router";
 import { SubPageHero } from "../components/SubPageHero";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
 import { submitWPContactForm, useWPContactPage } from "../hooks/useWPContactPage";
+import { TurnstileWidget } from "../components/TurnstileWidget";
 
 // ── Design tokens ──────────────────────────────────────────────────────────────
 const IVORY   = "#f0ece0";
@@ -169,6 +170,8 @@ export function ContactPage() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const location = useLocation();
 
   useEffect(() => {
@@ -182,6 +185,10 @@ export function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!turnstileToken) {
+      setError("Please complete the verification check.");
+      return;
+    }
     setSubmitting(true);
     setError(null);
     try {
@@ -191,6 +198,7 @@ export function ContactPage() {
           email: form.email,
           message: form.message,
           website: form.website,
+          turnstileToken,
         },
         cmsForm.formId,
       );
@@ -198,9 +206,11 @@ export function ContactPage() {
         setSent(true);
       } else {
         setError(result.message);
+        setTurnstileResetKey((key) => key + 1);
       }
     } catch {
       setError("Network error. Please check your connection and try again.");
+      setTurnstileResetKey((key) => key + 1);
     } finally {
       setSubmitting(false);
     }
@@ -350,6 +360,7 @@ export function ContactPage() {
                         onBlur={(e) => { e.currentTarget.style.borderColor = BORDER; }}
                       />
                     </div>
+                    <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileResetKey} />
                     <button type="submit" disabled={submitting}
                       className="w-full flex items-center justify-center gap-2 mt-1"
                       style={{ background: submitting ? "#b5922e" : GOLD, color: HEADING, fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", padding: "15px 32px", borderRadius: "6px", border: "none", cursor: submitting ? "not-allowed" : "pointer", transition: "background 0.2s", opacity: submitting ? 0.8 : 1 }}
