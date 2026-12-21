@@ -212,7 +212,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
             className="px-2 py-1 hidden sm:block"
             style={{
               fontFamily: "'Space Mono', monospace",
-              fontSize: "10px",
+              fontSize: "12px",
               color: "var(--muted-foreground)",
               border: "1px solid rgba(201,168,76,0.2)",
               borderRadius: "6px",
@@ -259,7 +259,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
                     className="flex-shrink-0"
                     style={{
                       fontFamily: "'Space Mono', monospace",
-                      fontSize: "10px",
+                      fontSize: "12px",
                       color: r.accent,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
@@ -289,7 +289,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
         {/* Quick links when empty */}
         {query.trim().length <= 1 && (
           <div className="mt-5 px-1">
-            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(201,168,76,0.5)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "10px" }}>
+            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(201,168,76,0.92)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "10px" }}>
               Quick Links
             </div>
             <div className="flex flex-wrap gap-2">
@@ -418,7 +418,7 @@ export function Navbar() {
           >
             {isHome ? (
               <>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "var(--gold)", letterSpacing: "0.28em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.28em", textTransform: "uppercase" }}>
                   Est. 1998 · Raeford, NC
                 </span>
                 <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "19px", fontWeight: 700, color: "var(--cream)", lineHeight: 1.2, marginTop: "3px" }}>
@@ -498,7 +498,7 @@ export function Navbar() {
               }}
               title="Search (⌘K)"
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "rgba(201,168,76,0.45)";
+                e.currentTarget.style.borderColor = "rgba(201,168,76,0.5)";
                 e.currentTarget.style.color = "var(--cream)";
               }}
               onMouseLeave={(e) => {
@@ -508,7 +508,7 @@ export function Navbar() {
             >
               <Search size={15} />
               <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", letterSpacing: "0.03em" }}>Search</span>
-              <kbd style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(201,168,76,0.45)", marginLeft: "2px" }}>⌘K</kbd>
+              <kbd style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(201,168,76,0.92)", marginLeft: "2px" }}>⌘K</kbd>
             </button>
 
 
@@ -573,7 +573,7 @@ export function Navbar() {
                         alt="Carolina Horse Park"
                         style={{ width: "130px", height: "auto", marginBottom: "20px", opacity: 0.92 }}
                       />
-                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: activeSection.accent, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "10px" }}>
+                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: activeSection.accent, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "10px" }}>
                         {activeSection.label}
                       </div>
                       <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "19px", fontStyle: "italic", color: activeSection.linkText, lineHeight: 1.5, maxWidth: "200px" }}>
@@ -638,7 +638,7 @@ export function Navbar() {
               <div className="flex flex-col items-start leading-none">
                 {isHome ? (
                   <>
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: "var(--gold)", letterSpacing: "0.22em", textTransform: "uppercase" }}>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.22em", textTransform: "uppercase" }}>
                       Est. 1998 · Raeford, NC
                     </span>
                     <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: "var(--cream)", lineHeight: 1.2, marginTop: "3px" }}>

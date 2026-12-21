@@ -62,10 +62,10 @@ function ReportRow({ year, href, isLast }: { year: string; href: string; isLast:
         <motion.span
           variants={{
             hovered: { color: `${ACCENT}99`, x: 2 },
-            rest: { color: "rgba(240,236,224,0.4)", x: 0 },
+            rest: { color: "rgba(240,236,224,0.82)", x: 0 },
           }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase" }}
+          style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.15em", textTransform: "uppercase" }}
         >
           Form 990
         </motion.span>
@@ -79,17 +79,17 @@ function ReportRow({ year, href, isLast }: { year: string; href: string; isLast:
         <motion.span
           variants={{
             hovered: { color: ACCENT, opacity: 1 },
-            rest: { color: "rgba(240,236,224,0.35)", opacity: 0.7 },
+            rest: { color: "rgba(240,236,224,0.82)", opacity: 0.7 },
           }}
           transition={{ duration: 0.3 }}
-          style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase" }}
+          style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.15em", textTransform: "uppercase" }}
         >
           View Report
         </motion.span>
         <motion.span
           variants={{
             hovered: { color: ACCENT, x: 4 },
-            rest: { color: "rgba(240,236,224,0.35)", x: 0 },
+            rest: { color: "rgba(240,236,224,0.82)", x: 0 },
           }}
           transition={{ type: "spring", stiffness: 400, damping: 18 }}
           style={{ fontSize: "14px", display: "inline-block" }}
@@ -109,11 +109,11 @@ export function FinancialTransparencySection() {
       <div className="relative max-w-7xl mx-auto px-6 md:px-16">
         <div className="grid md:grid-cols-5 gap-12 md:gap-20 items-start">
           <div className="md:col-span-2">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.25em", textTransform: "uppercase" }}>Transparency</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.25em", textTransform: "uppercase" }}>Transparency</span>
             <h2 className="mt-4 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 3.5vw, 3rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.05 }}>
               Financial<br />Transparency
             </h2>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.65)", lineHeight: 1.85, marginBottom: "28px" }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85, marginBottom: "28px" }}>
               As a 501(c)(3) charitable nonprofit, Carolina Horse Park is committed to financial transparency. Public Form 990 filings are available for review.
             </p>
             <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "14px", fontStyle: "italic", color: `${ACCENT}cc`, lineHeight: 1.7 }}>
@@ -139,9 +139,9 @@ export function FinancialTransparencySection() {
           <div className="md:col-span-3">
             <div style={{ background: "rgba(240,236,224,0.04)", border: `1px solid ${ACCENT}20`, borderRadius: "12px", padding: "32px" }}>
               <div style={{ borderBottom: `1px solid ${ACCENT}18`, paddingBottom: "18px", marginBottom: "20px" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}90`, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>Public Records</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>Public Records</div>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: "#f0ece0" }}>Public Financial Reports</div>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.5)", marginTop: "8px", lineHeight: 1.6 }}>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", marginTop: "8px", lineHeight: 1.6 }}>
                   Review Carolina Horse Park's publicly available Form 990 filings.
                 </p>
               </div>

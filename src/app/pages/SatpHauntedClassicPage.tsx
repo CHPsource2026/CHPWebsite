@@ -16,7 +16,7 @@ const img7         = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/
 const ACCENT  = "#4a7c59";
 const BG      = "#f0ece0";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
+const BODY    = "rgba(26,43,31,0.78)";
 const CARD    = "#ffffff";
 const BORDER  = `${ACCENT}35`;
 const DARK    = "#0d1f10";
@@ -96,7 +96,7 @@ export function SatpHauntedClassicPage() {
 
         {/* About text — full width */}
         <div className="max-w-3xl mb-12">
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: HARVEST, letterSpacing: "0.2em", textTransform: "uppercase" }}>About the Event</span>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: HARVEST, letterSpacing: "0.2em", textTransform: "uppercase" }}>About the Event</span>
           <h2 className="mt-2 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
             The Haunted Classic
           </h2>
@@ -128,7 +128,7 @@ export function SatpHauntedClassicPage() {
           <div className="grid md:grid-cols-3 gap-8">
 
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${HARVEST}cc`, letterSpacing: "0.22em", textTransform: "uppercase" }}>Event Details</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${HARVEST}cc`, letterSpacing: "0.22em", textTransform: "uppercase" }}>Event Details</span>
               <h3 className="mt-2 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: "#f0ece0" }}>Dates & Location</h3>
               {[
                 { label: "Dates",         value: "October 23–25, 2026" },
@@ -138,14 +138,14 @@ export function SatpHauntedClassicPage() {
                 { label: "Costume Theme", value: "Halloween – all welcome!" },
               ].map((item) => (
                 <div key={item.label} className="flex gap-3 mb-3">
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${HARVEST}80`, letterSpacing: "0.1em", textTransform: "uppercase", minWidth: "90px", paddingTop: "2px" }}>{item.label}</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${HARVEST}80`, letterSpacing: "0.1em", textTransform: "uppercase", minWidth: "90px", paddingTop: "2px" }}>{item.label}</div>
                   <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.85)", lineHeight: 1.5 }}>{item.value}</div>
                 </div>
               ))}
             </div>
 
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}cc`, letterSpacing: "0.22em", textTransform: "uppercase" }}>Organizer</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${ACCENT}cc`, letterSpacing: "0.22em", textTransform: "uppercase" }}>Organizer</span>
               <h3 className="mt-2 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: "#f0ece0" }}>Sedgefield at the Park</h3>
               <div className="flex flex-col gap-3">
                 <a href="mailto:shows@sedgefieldatthepark.com" className="flex items-center gap-3"
@@ -160,7 +160,7 @@ export function SatpHauntedClassicPage() {
             </div>
 
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}cc`, letterSpacing: "0.22em", textTransform: "uppercase" }}>Quick Links</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${ACCENT}cc`, letterSpacing: "0.22em", textTransform: "uppercase" }}>Quick Links</span>
               <h3 className="mt-2 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: "#f0ece0" }}>Get Started</h3>
               <div className="flex flex-col gap-3">
                 <a href="https://horseshowsonline.com" target="_blank" rel="noopener noreferrer"
@@ -192,7 +192,7 @@ export function SatpHauntedClassicPage() {
           <h2 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2 }}>
             Ready to Compete in 2026?
           </h2>
-          <p className="mb-8 max-w-xl mx-auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.65)", lineHeight: 1.8 }}>
+          <p className="mb-8 max-w-xl mx-auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8 }}>
             Entries for the SATP Haunted Classic are open now. Visit the official Sedgefield at the Park website to enter, reserve stabling, and download the prize list.
           </p>
           <div className="flex items-center justify-center gap-4 flex-wrap">

@@ -18,7 +18,7 @@ const FOREST  = "#1E0404";   // deep maroon — Visit page dark sections
 const HEADING = "#1a2b1f";   // heading text on light backgrounds
 const ACCENT  = "#8b3a3a";
 const GOLD    = "#c9a84c";
-const BODY    = "rgba(26,43,31,0.65)";
+const BODY    = "rgba(26,43,31,0.78)";
 const CARD    = "#ffffff";
 const BORDER  = "rgba(26,43,31,0.10)";
 const CREAM   = "#faf8f3";
@@ -27,10 +27,10 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
   return (
     <span style={{
       fontFamily: "'Space Mono', monospace",
-      fontSize: "10px",
+      fontSize: "12px",
       letterSpacing: "0.22em",
       textTransform: "uppercase" as const,
-      color: light ? "rgba(240,236,224,0.6)" : GOLD,
+      color: light ? "rgba(240,236,224,0.82)" : GOLD,
       display: "block",
       marginBottom: "10px",
     }}>{children}</span>
@@ -98,7 +98,7 @@ export function VersatileGroundsPage() {
             ].map((s) => (
               <div key={s.label} className="text-center">
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem,3vw,2.6rem)", fontWeight: 700, color: GOLD, lineHeight: 1 }}>{s.value}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.55)", letterSpacing: "0.12em", textTransform: "uppercase", marginTop: "6px" }}>{s.label}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", letterSpacing: "0.12em", textTransform: "uppercase", marginTop: "6px" }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -142,7 +142,7 @@ export function VersatileGroundsPage() {
               style={{ width: "100%", height: "440px", objectFit: "cover", objectPosition: "center 30%", display: "block" }} />
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(26,43,31,0.7) 0%, rgba(26,43,31,0.1) 60%, transparent 100%)" }} />
             <div style={{ position: "absolute", bottom: "40px", left: "0", right: "0", textAlign: "center" }}>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "10px" }}>317 Acres</div>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "10px" }}>317 Acres</div>
               <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem,3vw,2.4rem)", fontWeight: 700, color: "#fff" }}>
                 The Sandhills' Most Beautiful Grounds
               </div>
@@ -208,7 +208,7 @@ export function VersatileGroundsPage() {
               </p>
               <ul className="flex flex-col gap-2">
                 {weddingHighlights.slice(0, 4).map((h) => (
-                  <li key={h} className="flex items-start gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.7)" }}>
+                  <li key={h} className="flex items-start gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)" }}>
                     <Check size={14} color={GOLD} style={{ marginTop: "3px", flexShrink: 0 }} /> {h}
                   </li>
                 ))}
@@ -242,7 +242,7 @@ export function VersatileGroundsPage() {
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 40%", display: "block" }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(26,43,31,0.6) 0%, transparent 60%)" }} />
               <div style={{ position: "absolute", bottom: "16px", left: "20px" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>Ceremony Pavilion</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>Ceremony Pavilion</div>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: "#fff" }}>Lizzie's Leap</div>
               </div>
             </div>
@@ -254,7 +254,7 @@ export function VersatileGroundsPage() {
               </p>
               <div className="flex flex-wrap gap-2">
                 {["Waterside setting", "Up to 250 guests", "Natural shade", "All-season"].map(tag => (
-                  <span key={tag} style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, background: `${ACCENT}10`, border: `1px solid ${ACCENT}25`, borderRadius: "4px", padding: "3px 9px", letterSpacing: "0.08em" }}>{tag}</span>
+                  <span key={tag} style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, background: `${ACCENT}10`, border: `1px solid ${ACCENT}25`, borderRadius: "4px", padding: "3px 9px", letterSpacing: "0.08em" }}>{tag}</span>
                 ))}
               </div>
             </div>
@@ -268,7 +268,7 @@ export function VersatileGroundsPage() {
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 35%", display: "block" }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(26,43,31,0.6) 0%, transparent 60%)" }} />
               <div style={{ position: "absolute", bottom: "16px", left: "20px" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>Rustic Reception Venue</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>Rustic Reception Venue</div>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: "#fff" }}>The Christy Gavin Tobacco Barn</div>
               </div>
             </div>
@@ -280,7 +280,7 @@ export function VersatileGroundsPage() {
               </p>
               <div className="flex flex-wrap gap-2">
                 {["Open-air barn", "Up to 300 guests", "Pastoral views", "String light ready"].map(tag => (
-                  <span key={tag} style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, background: `${ACCENT}10`, border: `1px solid ${ACCENT}25`, borderRadius: "4px", padding: "3px 9px", letterSpacing: "0.08em" }}>{tag}</span>
+                  <span key={tag} style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, background: `${ACCENT}10`, border: `1px solid ${ACCENT}25`, borderRadius: "4px", padding: "3px 9px", letterSpacing: "0.08em" }}>{tag}</span>
                 ))}
               </div>
             </div>
@@ -295,7 +295,7 @@ export function VersatileGroundsPage() {
               style={{ width: "100%", height: "600px", objectFit: "cover", objectPosition: "center 20%", display: "block" }} />
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(26,43,31,0.55) 0%, transparent 50%)" }} />
             <div style={{ position: "absolute", bottom: "24px", left: "24px" }}>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>Real Weddings</div>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>Real Weddings</div>
               <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.2rem,2vw,1.7rem)", fontWeight: 700, color: "#fff", lineHeight: 1.2 }}>
                 Where Every Detail<br />Becomes a Memory
               </div>
@@ -327,7 +327,7 @@ export function VersatileGroundsPage() {
               </div>
               <div style={{ background: "rgba(240,236,224,0.06)", border: "1px solid rgba(240,236,224,0.12)", borderRadius: "10px", padding: "20px 22px" }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 600, color: IVORY, marginBottom: "8px" }}>Ready to Start Planning?</div>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.65)", lineHeight: 1.65, marginBottom: "16px" }}>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", lineHeight: 1.65, marginBottom: "16px" }}>
                   Contact our events team to check availability, discuss your vision, and receive a custom quote for your event.
                 </p>
                 <div className="flex flex-col gap-2">
@@ -351,7 +351,7 @@ export function VersatileGroundsPage() {
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem,3vw,2.6rem)", fontWeight: 700, color: IVORY, marginBottom: "16px" }}>
             Start Planning Your Event
           </h2>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.65)", lineHeight: 1.75, marginBottom: "36px" }}>
+          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.75, marginBottom: "36px" }}>
             Whether you're planning an intimate wedding ceremony, a large-scale sporting event, or a community festival, our team is ready to help you bring your vision to life at Carolina Horse Park.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">

@@ -7,7 +7,7 @@ const BG = "#f0ece0";
 const PAPER = "#faf8f2";
 const DARK = "#0d1f10";
 const INK = "#1a2b1f";
-const BODY = "rgba(26,43,31,0.68)";
+const BODY = "rgba(26,43,31,0.78)";
 const GREEN = "#aecf8a";
 const GOLD = "#c9a84c";
 
@@ -169,7 +169,7 @@ function PartnerCard({ partner, color, index }: { partner: Partner; color: strin
             className="inline-flex items-center gap-2 mt-6"
             style={{
               fontFamily: "'Space Mono', monospace",
-              fontSize: "10px",
+              fontSize: "12px",
               fontWeight: 700,
               color,
               letterSpacing: "0.12em",
@@ -204,7 +204,7 @@ export function FoundationImpactPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-20 items-start">
             <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "#52733d", letterSpacing: "0.22em", textTransform: "uppercase" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "#52733d", letterSpacing: "0.22em", textTransform: "uppercase" }}>
                 Our charitable mission
               </span>
               <h2
@@ -221,7 +221,7 @@ export function FoundationImpactPage() {
               <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.25rem, 2vw, 1.6rem)", color: "#f0ece0", fontStyle: "italic", lineHeight: 1.65 }}>
                 “Deliver an exceptional experience for equestrian sport, creating a sustainable legacy for horses, our community, and the land.”
               </p>
-              <p className="mt-5" style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: GREEN, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+              <p className="mt-5" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GREEN, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                 Carolina Horse Park mission
               </p>
             </div>
@@ -235,7 +235,7 @@ export function FoundationImpactPage() {
             {impactStats.map((stat) => (
               <div key={stat.label} className="text-center px-3 py-7" style={{ background: DARK }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.7rem, 3vw, 2.35rem)", fontWeight: 700, color: GREEN }}>{stat.value}</div>
-                <div className="mt-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "10px", color: "rgba(240,236,224,0.58)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{stat.label}</div>
+                <div className="mt-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{stat.label}</div>
               </div>
             ))}
           </div>
@@ -253,7 +253,7 @@ export function FoundationImpactPage() {
               <div>
                 <div className="flex items-center gap-3 mb-5" style={{ color: group.color }}>
                   <span className="flex items-center justify-center" style={{ width: "38px", height: "38px", border: `1px solid ${group.color}50`, borderRadius: "50%" }}>{group.icon}</span>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", letterSpacing: "0.19em", textTransform: "uppercase" }}>{group.eyebrow}</span>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.19em", textTransform: "uppercase" }}>{group.eyebrow}</span>
                 </div>
                 <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3.25rem)", color: INK, fontWeight: 700, lineHeight: 1.08 }}>{group.title}</h2>
               </div>
@@ -271,11 +271,11 @@ export function FoundationImpactPage() {
       <section className="relative overflow-hidden" style={{ background: DARK, padding: "92px 0" }}>
         <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 80% 30%, ${GREEN}1c, transparent 45%)` }} />
         <div className="relative max-w-4xl mx-auto px-6 md:px-16 text-center">
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GREEN, letterSpacing: "0.22em", textTransform: "uppercase" }}>Help deepen our impact</span>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GREEN, letterSpacing: "0.22em", textTransform: "uppercase" }}>Help deepen our impact</span>
           <h2 className="mt-4 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3.25rem)", color: "#f0ece0", fontWeight: 700, lineHeight: 1.08 }}>
             Stronger together, right here at home.
           </h2>
-          <p className="mx-auto mb-8" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.65)", lineHeight: 1.8, maxWidth: "650px" }}>
+          <p className="mx-auto mb-8" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, maxWidth: "650px" }}>
             Your support helps Carolina Horse Park sustain world-class sport, protect the land, and invest in organizations serving Hoke County and the greater Sandhills.
           </p>
           <a

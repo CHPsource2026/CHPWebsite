@@ -70,7 +70,7 @@ export function BoardCarousel() {
           className="flex items-end justify-between mb-14 flex-wrap gap-6"
         >
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45 }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45 }}>
               Leadership
             </span>
             <h2 className="mt-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
@@ -143,7 +143,7 @@ export function BoardCarousel() {
                   transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
                   style={{ display: "inline-block", background: "rgba(13,31,16,0.78)", backdropFilter: "blur(12px)", borderRadius: "8px", padding: "10px 14px", border: `1px solid ${ACCENT}30` }}
                 >
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "4px", display: "block" }}>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "4px", display: "block" }}>
                     {member.title}
                   </span>
                   <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 600, color: "#f0ece0", letterSpacing: "0.01em", lineHeight: 1.3, display: "block" }}>
@@ -182,7 +182,7 @@ export function BoardCarousel() {
                 {/* Bio */}
                 {member.bio ? (
                   <motion.p custom={3} variants={textBlockVariants} initial="enter" animate="center" exit="exit"
-                    style={{ fontFamily: "'Outfit', sans-serif", fontSize: "clamp(14px, 1.5vw, 16px)", color: "rgba(240,236,224,0.65)", lineHeight: 1.85, maxWidth: "600px", marginBottom: "24px" }}>
+                    style={{ fontFamily: "'Outfit', sans-serif", fontSize: "clamp(14px, 1.5vw, 16px)", color: "rgba(240,236,224,0.82)", lineHeight: 1.85, maxWidth: "600px", marginBottom: "24px" }}>
                     {member.bio}
                   </motion.p>
                 ) : null}

@@ -18,8 +18,8 @@ const FOREST  = "#1E0404";
 const FOREST2 = "#1a2b1f";
 const SAGE    = "#c9a84c";
 const GOLD    = "#c9a84c";
-const BODY    = "rgba(26,43,31,0.65)";
-const MUTED   = "rgba(26,43,31,0.38)";
+const BODY    = "rgba(26,43,31,0.78)";
+const MUTED   = "rgba(26,43,31,0.78)";
 
 const lodgingPartners = [
   { name: "Hampton by Hilton",          img: lodgingLogo1, href: "https://www.hilton.com/en/hotels/snpnchx-hampton-suites-southern-pines-pinehurst/" },
@@ -33,7 +33,7 @@ const lodgingPartners = [
 const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boolean }) => (
   <span style={{
     fontFamily: "'Space Mono', monospace",
-    fontSize: "10px",
+    fontSize: "12px",
     letterSpacing: "0.26em",
     textTransform: "uppercase" as const,
     color: light ? `${SAGE}cc` : GOLD,
@@ -81,7 +81,7 @@ export default function DirectionsLodgingPage() {
                 </div>
                 <div>
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 600, color: IVORY, marginBottom: "4px" }}>2814 Montrose Road</div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.6)" }}>Raeford, NC 28376</div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)" }}>Raeford, NC 28376</div>
                   <a
                     href="https://www.google.com/maps/place/Carolina+Horse+Park+Foundation/@35.015723,-79.376194,14z/data=!4m6!3m5!1s0x89ab34a6649ce185:0xf710dac8520d49a3!8m2!3d35.0157096!4d-79.3680272!16s%2Fg%2F1v76_jlx?hl=en-US&entry=ttu"
                     target="_blank" rel="noopener noreferrer"
@@ -104,7 +104,7 @@ export default function DirectionsLodgingPage() {
                   <div key={d.from} className="grid grid-cols-3 px-5 py-4"
                     style={{ borderBottom: i < arr.length - 1 ? `1px solid rgba(174,207,138,0.08)` : "none" }}>
                     <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: IVORY }}>{d.from}</span>
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${SAGE}60`, letterSpacing: "0.06em", display: "flex", alignItems: "center" }}>{d.via}</span>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${SAGE}60`, letterSpacing: "0.06em", display: "flex", alignItems: "center" }}>{d.via}</span>
                     <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", color: SAGE, textAlign: "right" }}>{d.time}</span>
                   </div>
                 ))}
@@ -128,12 +128,12 @@ export default function DirectionsLodgingPage() {
                   <div key={c.text} className="flex items-center gap-2">
                     <span style={{ color: `${SAGE}70` }}>{c.icon}</span>
                     {c.href ? (
-                      <a href={c.href} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.65)", textDecoration: "none" }}
+                      <a href={c.href} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", textDecoration: "none" }}
                         onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = SAGE; }}
                         onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "rgba(240,236,224,0.65)"; }}
                       >{c.text}</a>
                     ) : (
-                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.65)" }}>{c.text}</span>
+                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)" }}>{c.text}</span>
                     )}
                   </div>
                 ))}
@@ -153,13 +153,13 @@ export default function DirectionsLodgingPage() {
                 allowFullScreen loading="lazy"
               />
               <div className="flex items-center justify-between px-5 py-4" style={{ background: "rgba(240,236,224,0.04)", borderTop: `1px solid ${SAGE}15` }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: `${SAGE}70`, letterSpacing: "0.18em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: `${SAGE}70`, letterSpacing: "0.18em", textTransform: "uppercase" }}>
                   Carolina Horse Park · Raeford, NC
                 </span>
                 <a
                   href="https://www.google.com/maps/place/Carolina+Horse+Park+Foundation/@35.015723,-79.376194,14z/data=!4m6!3m5!1s0x89ab34a6649ce185:0xf710dac8520d49a3!8m2!3d35.0157096!4d-79.3680272!16s%2Fg%2F1v76_jlx?hl=en-US&entry=ttu"
                   target="_blank" rel="noopener noreferrer"
-                  style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: SAGE, textDecoration: "none", display: "flex", alignItems: "center", gap: "5px" }}
+                  style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: SAGE, textDecoration: "none", display: "flex", alignItems: "center", gap: "5px" }}
                 >
                   Get Directions <ArrowRight size={11} />
                 </a>
@@ -216,12 +216,12 @@ export default function DirectionsLodgingPage() {
                 onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "0 2px 16px rgba(26,43,31,0.05)"; e.currentTarget.style.borderColor = `${FOREST2}10`; e.currentTarget.style.transform = "translateY(0)"; }}
               >
                 <div className="flex items-center justify-between mb-4">
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: l.tier === "Luxury" ? GOLD : BODY, letterSpacing: "0.16em", textTransform: "uppercase", background: l.tier === "Luxury" ? `${GOLD}15` : `${FOREST2}08`, padding: "3px 8px", borderRadius: "3px" }}>{l.tier}</span>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: l.tier === "Luxury" ? GOLD : BODY, letterSpacing: "0.16em", textTransform: "uppercase", background: l.tier === "Luxury" ? `${GOLD}15` : `${FOREST2}08`, padding: "3px 8px", borderRadius: "3px" }}>{l.tier}</span>
                   <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 600, color: FOREST2 }}>{l.dist}</span>
                 </div>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 600, color: FOREST2, lineHeight: 1.3, marginBottom: "8px" }}>{l.name}</div>
                 <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.6 }}>{l.note}</div>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "14px", fontFamily: "'Outfit', sans-serif", fontSize: "11px", fontWeight: 700, color: GOLD, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "14px", fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700, color: GOLD, letterSpacing: "0.08em", textTransform: "uppercase" }}>
                   Reservations &amp; details <ArrowRight size={11} />
                 </span>
               </motion.a>
@@ -241,7 +241,7 @@ export default function DirectionsLodgingPage() {
             className="text-center mb-14"
             initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }} viewport={{ once: true }}>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GOLD, letterSpacing: "0.26em", textTransform: "uppercase", display: "block", marginBottom: "14px" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.26em", textTransform: "uppercase", display: "block", marginBottom: "14px" }}>
               Our Valued
             </span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.9rem, 3.5vw, 2.75rem)", fontWeight: 700, color: FOREST2, lineHeight: 1.1, marginBottom: "20px" }}>
@@ -269,7 +269,7 @@ export default function DirectionsLodgingPage() {
               >
                 <img src={partner.img} alt={partner.name}
                   style={{ width: "100%", height: "90px", objectFit: "contain", objectPosition: "center", userSelect: "none", pointerEvents: "none" }} />
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontFamily: "'Outfit', sans-serif", fontSize: "10px", fontWeight: 700, color: GOLD, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700, color: GOLD, letterSpacing: "0.08em", textTransform: "uppercase" }}>
                   Reservations &amp; details <ArrowRight size={10} />
                 </span>
               </motion.a>

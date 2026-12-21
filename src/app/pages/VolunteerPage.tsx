@@ -24,12 +24,12 @@ const BG      = "#f0ece0";
 const BG2     = "#e8e4d6";
 const DARK    = "#0d1f10";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
+const BODY    = "rgba(26,43,31,0.78)";
 const CARD    = "#ffffff";
 const BORDER  = `${ACCENT}30`;
 const GOLD    = "#c9a84c";
 const GOLD_LT = "#d4b567";
-const MUTED   = "rgba(26,43,31,0.40)";
+const MUTED   = "rgba(26,43,31,0.78)";
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
@@ -174,7 +174,7 @@ export function VolunteerPage() {
           <div className="grid md:grid-cols-2 gap-14 items-stretch">
 
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase" }}>Why Volunteer</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase" }}>Why Volunteer</span>
               <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginTop: "12px", marginBottom: "20px" }}>
                 Be the Heart of Every Event
               </h2>
@@ -197,7 +197,7 @@ export function VolunteerPage() {
                     {s.icon}
                     <div>
                       <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: HEADING, lineHeight: 1 }}>{s.value}</div>
-                      <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: MUTED, marginTop: "2px" }}>{s.label}</div>
+                      <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: MUTED, marginTop: "2px" }}>{s.label}</div>
                     </div>
                   </div>
                 ))}
@@ -269,15 +269,15 @@ export function VolunteerPage() {
             </motion.div>
 
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} viewport={{ once: true }}>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${GOLD}99`, letterSpacing: "0.28em", textTransform: "uppercase" }}>Volunteer Benefits</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.28em", textTransform: "uppercase" }}>Volunteer Benefits</span>
               <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.8rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1, marginTop: "14px", marginBottom: "18px" }}>
                 Perks of Being a Volunteer
               </h2>
               <div style={{ width: "48px", height: "2px", background: GOLD, borderRadius: "2px", marginBottom: "20px" }} />
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.6)", lineHeight: 1.8, marginBottom: "20px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, marginBottom: "20px" }}>
                 Your time matters. We show our gratitude with real rewards — credits you can spend at the park and annual recognition that celebrates your commitment to the sport.
               </p>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.6)", lineHeight: 1.8 }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8 }}>
                 Top volunteers are celebrated every year at the War Horse Event Series Championships, where we hand out awards across ten categories — from Top Junior to Volunteer Hall of Fame inductees.
               </p>
             </motion.div>
@@ -292,9 +292,9 @@ export function VolunteerPage() {
                 <div className="w-11 h-11 flex items-center justify-center mb-5" style={{ background: "rgba(255,255,255,0.06)", borderRadius: "10px" }}>
                   {p.icon}
                 </div>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: i < 2 ? GOLD : `${ACCENT}cc`, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "6px" }}>{p.value}</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: i < 2 ? GOLD : `${ACCENT}cc`, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "6px" }}>{p.value}</div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 700, color: "#f0ece0", marginBottom: "12px", lineHeight: 1.3 }}>{p.title}</h3>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.55)", lineHeight: 1.78 }}>{p.body}</p>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.78 }}>{p.body}</p>
               </motion.div>
             ))}
           </div>
@@ -304,7 +304,7 @@ export function VolunteerPage() {
             initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.5 }} viewport={{ once: true }}
             style={{ background: `${GOLD}10`, border: `1px solid ${GOLD}30`, borderRadius: "10px" }}>
             <Shield size={16} color={GOLD} style={{ flexShrink: 0, marginTop: "2px" }} />
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.65)", lineHeight: 1.7, margin: 0 }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7, margin: 0 }}>
               <strong style={{ color: GOLD }}>Important:</strong> Park Points vouchers are valid for one year from the date issued. Redeem toward entry fees, Friends of the Park membership, cross-country or driving schooling, and more.
             </p>
           </motion.div>
@@ -329,7 +329,7 @@ export function VolunteerPage() {
 
             {/* Tabs + cards */}
             <motion.div className="md:col-span-3" initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} viewport={{ once: true }}>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase" }}>Roles Available</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase" }}>Roles Available</span>
               <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginTop: "12px", marginBottom: "8px" }}>
                 Volunteer Positions
               </h2>
@@ -355,7 +355,7 @@ export function VolunteerPage() {
                       <ChevronRight size={13} color={positionCategories[activeCategory].color} style={{ flexShrink: 0, marginTop: "3px" }} />
                       <div>
                         <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 700, color: HEADING, marginBottom: "2px" }}>{pos.name}</div>
-                        <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: MUTED, lineHeight: 1.5 }}>{pos.note}</div>
+                        <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: MUTED, lineHeight: 1.5 }}>{pos.note}</div>
                       </div>
                     </div>
                   ))}
@@ -375,7 +375,7 @@ export function VolunteerPage() {
             {/* FAQ column */}
             <div className="md:col-span-3">
               <motion.div className="mb-10" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase" }}>Common Questions</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase" }}>Common Questions</span>
                 <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginTop: "12px" }}>
                   Volunteer FAQ
                 </h2>
@@ -427,7 +427,7 @@ export function VolunteerPage() {
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.05, marginBottom: "18px" }}>
               Ready to Join the Team?
             </h2>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.7)", lineHeight: 1.8, marginBottom: "32px" }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, marginBottom: "32px" }}>
               Register on eventingvolunteers.com to browse open shifts and sign up for upcoming events at Carolina Horse Park.
             </p>
             <div className="flex flex-wrap gap-4">

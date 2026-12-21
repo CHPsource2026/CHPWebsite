@@ -9,7 +9,7 @@ const ACCENT  = "#aecf8a";
 const BG      = "#f0ece0";
 const DARK    = "#0d1f10";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
+const BODY    = "rgba(26,43,31,0.78)";
 const ACCENT2 = "#688EB4";
 const EYEBROW = "#0D1F10";
 const BORDER  = `${ACCENT}40`;
@@ -59,7 +59,7 @@ export function MissionVisionPage() {
 
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}
             className="flex items-center gap-6 mb-20">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}90`, letterSpacing: "0.3em", textTransform: "uppercase", flexShrink: 0 }}>What Drives Us</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.3em", textTransform: "uppercase", flexShrink: 0 }}>What Drives Us</span>
             <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${ACCENT}40, transparent)` }} />
           </motion.div>
 
@@ -74,14 +74,14 @@ export function MissionVisionPage() {
 
               <div className="mb-6 flex items-center gap-3">
                 <div style={{ width: "28px", height: "2px", background: ACCENT, borderRadius: "2px" }} />
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.25em", textTransform: "uppercase" }}>Our Mission</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.25em", textTransform: "uppercase" }}>Our Mission</span>
               </div>
 
               <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 2.2vw, 1.75rem)", fontStyle: "italic", color: "#f0ece0", lineHeight: 1.65, marginBottom: "32px" }}>
                 "Deliver an exceptional experience for equestrian sport, creating a sustainable legacy for horses, our community, and the land."
               </p>
 
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.45)", lineHeight: 1.8, maxWidth: "440px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, maxWidth: "440px" }}>
                 Every competition, clinic, and community event at Carolina Horse Park is guided by this commitment — to excellence in sport, stewardship of the land, and meaningful engagement with the people we serve.
               </p>
             </motion.div>
@@ -98,14 +98,14 @@ export function MissionVisionPage() {
 
               <div className="mb-6 flex items-center gap-3">
                 <div style={{ width: "28px", height: "2px", background: ACCENT2, borderRadius: "2px" }} />
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT2, letterSpacing: "0.25em", textTransform: "uppercase" }}>Our Vision</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT2, letterSpacing: "0.25em", textTransform: "uppercase" }}>Our Vision</span>
               </div>
 
               <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 2.2vw, 1.75rem)", fontStyle: "italic", color: "#f0ece0", lineHeight: 1.65, marginBottom: "32px" }}>
                 "A world-class destination that celebrates horses, sport, community engagement, and land conservation."
               </p>
 
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.45)", lineHeight: 1.8, maxWidth: "440px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, maxWidth: "440px" }}>
                 Carolina Horse Park stands today as both a vibrant equestrian destination and a lasting investment in the land, the sport, and the community it was built to serve.
               </p>
             </motion.div>
@@ -122,7 +122,7 @@ export function MissionVisionPage() {
       <section style={{ background: BG, padding: "96px 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="max-w-2xl mb-14">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>How We Live It</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>How We Live It</span>
             <h2 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>Mission in Practice</h2>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: BODY, lineHeight: 1.8 }}>
               Our mission and vision are not aspirational statements — they shape every decision we make about how we run events, care for the land, and invest in the community.
@@ -139,7 +139,7 @@ export function MissionVisionPage() {
               >
                 <div className="text-3xl mb-4">{p.icon}</div>
                 <div className="mb-3">
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: EYEBROW, letterSpacing: "0.18em", textTransform: "uppercase" }}>{p.label}</span>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: EYEBROW, letterSpacing: "0.18em", textTransform: "uppercase" }}>{p.label}</span>
                   <h3 className="mt-1" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: HEADING, lineHeight: 1.25 }}>{p.title}</h3>
                 </div>
                 <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.8 }}>{p.body}</p>
@@ -154,7 +154,7 @@ export function MissionVisionPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>Est. 1998 · Raeford, North Carolina</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>Est. 1998 · Raeford, North Carolina</span>
               <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>Rooted in Purpose</h2>
               <p className="mb-5" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: BODY, lineHeight: 1.85 }}>
                 Founded in 1998 by a group of equestrian enthusiasts who shared a passion for horses, open space, and community, Carolina Horse Park was built on the belief that a great equestrian venue must also be a great neighbor.
@@ -187,7 +187,7 @@ export function MissionVisionPage() {
             <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 2.5vw, 2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2 }}>
               Be Part of What We Stand For
             </h3>
-            <p className="mt-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.6)", lineHeight: 1.6 }}>
+            <p className="mt-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.6 }}>
               Support the mission through a donation, volunteer your time, or attend one of our events.
             </p>
           </div>
