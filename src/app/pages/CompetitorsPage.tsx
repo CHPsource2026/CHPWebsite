@@ -6,6 +6,7 @@ import { SubPageHero } from "../components/SubPageHero";
 import { EventCalendar, schedule2027 } from "../components/EventCalendar";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
+import { competitorFaqs as faqs } from "../data/faqs";
 
 const facilityMapPdf = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf";
 
@@ -20,14 +21,6 @@ const BORDER = `${ACCENT}40`;
 
 const stablingImg = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/IMG_9514-scaled.webp";
 const healthImg   = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/656826614_1674840767081169_3769776342373172943_n.webp";
-
-const faqs = [
-  { q: "When does stabling open for reservations?", a: "Stabling reservations open 8 weeks before each event. You'll receive an email notification when booking opens for events you're entered in." },
-  { q: "What documents do I need to compete?", a: "All horses must have a current Coggins (within 12 months). Riders must hold a current USEF or USEA membership for rated competitions." },
-  { q: "Is there hook-up available for living quarters trailers?", a: "Yes — electric hook-up is available for LQ trailers at an additional nightly fee. Water is available throughout the grounds." },
-  { q: "Where do horse trailers enter the property?", a: "All horse trailers must use the Calloway Road entrance. Please do not use the Montrose Road main entrance with trailers." },
-];
-
 
 export function CompetitorsPage() {
   const [openFaq, setOpenFaq] = useState<number>(0);
