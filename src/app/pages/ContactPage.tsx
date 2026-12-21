@@ -6,6 +6,7 @@ import { SubPageHero } from "../components/SubPageHero";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
 import { submitWPContactForm, useWPContactPage } from "../hooks/useWPContactPage";
 import { TurnstileWidget } from "../components/TurnstileWidget";
+import { subscribeToMailchimp } from "../lib/mailchimp";
 import { contactFaqs as faqs } from "../data/faqs";
 
 // ── Design tokens ──────────────────────────────────────────────────────────────
@@ -114,6 +115,7 @@ export function ContactPage() {
   const { form: cmsForm } = useWPContactPage();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
+  const [addToNewsletter, setAddToNewsletter] = useState(true);
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -150,6 +152,13 @@ export function ContactPage() {
         cmsForm.formId,
       );
       if (result.success) {
+        if (addToNewsletter) {
+          try {
+            await subscribeToMailchimp(form.email);
+          } catch {
+            // The contact message already landed; newsletter signup is secondary.
+          }
+        }
         setSent(true);
       } else {
         setError(result.message);
@@ -307,6 +316,17 @@ export function ContactPage() {
                         onBlur={(e) => { e.currentTarget.style.borderColor = BORDER; }}
                       />
                     </div>
+                    <label className="flex items-start gap-3" style={{ cursor: "pointer" }}>
+                      <input
+                        type="checkbox"
+                        checked={addToNewsletter}
+                        onChange={(e) => setAddToNewsletter(e.target.checked)}
+                        style={{ marginTop: "3px", width: "16px", height: "16px", accentColor: GOLD, flexShrink: 0 }}
+                      />
+                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.5 }}>
+                        Add me to the newsletter
+                      </span>
+                    </label>
                     <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileResetKey} />
                     <button type="submit" disabled={submitting}
                       className="w-full flex items-center justify-center gap-2 mt-1"
