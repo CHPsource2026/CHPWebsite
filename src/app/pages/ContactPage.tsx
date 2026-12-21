@@ -117,6 +117,7 @@ export function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [addToNewsletter, setAddToNewsletter] = useState(true);
   const [sent, setSent] = useState(false);
+  const [newsletterWarning, setNewsletterWarning] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -140,6 +141,7 @@ export function ContactPage() {
     }
     setSubmitting(true);
     setError(null);
+    setNewsletterWarning(null);
     try {
       const result = await submitWPContactForm(
         {
@@ -154,9 +156,9 @@ export function ContactPage() {
       if (result.success) {
         if (addToNewsletter) {
           try {
-            await subscribeToMailchimp(form.email);
+            await subscribeToMailchimp(form.email, form.name);
           } catch {
-            // The contact message already landed; newsletter signup is secondary.
+            setNewsletterWarning("Your message was sent, but the newsletter signup did not go through.");
           }
         }
         setSent(true);
@@ -270,6 +272,9 @@ export function ContactPage() {
                     </div>
                     <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 600, color: HEADING, marginBottom: "8px" }}>Message Sent!</h4>
                     <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY }}>{cmsForm.successMessage}</p>
+                    {newsletterWarning && (
+                      <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "#c0392b", marginTop: "12px" }}>{newsletterWarning}</p>
+                    )}
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="flex flex-col gap-5" style={{ position: "relative" }}>
