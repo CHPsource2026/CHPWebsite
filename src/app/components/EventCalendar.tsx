@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Calendar, MapPin, Trophy, GraduationCap, ChevronRight, ArrowRight, X } from "lucide-react";
 import { Link } from "react-router";
-import { competitorEvents } from "../data/eventsData";
+import { competitorEvents, listedCompetitorEvents } from "../data/eventsData";
 import { eventImages } from "../data/eventImages";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
@@ -89,7 +89,7 @@ function getNextEvents(n: number) {
   const now = new Date();
   now.setHours(0, 0, 0, 0);
   const fourDaysAgo = new Date(now); fourDaysAgo.setDate(now.getDate() - 4);
-  return competitorEvents
+  return listedCompetitorEvents
     .filter((e) => {
       if (e.cancelled || e.slug === "trooper-trot") return false;
       // Use the explicit endDate so a multi-day event isn't shown after it's fully over
@@ -223,6 +223,7 @@ interface EventCalendarProps {
   accentColor?: string;
   initialSlugFilter?: string;
   showPastEvents?: boolean;
+  includeUnlisted?: boolean;
 }
 
 export const schedule2027: { month: string; events: { date: string; name: string; type: string; note?: string }[] }[] = [
@@ -238,7 +239,7 @@ export const schedule2027: { month: string; events: { date: string; name: string
     { date: "Mar 13",    name: "Chili Cookoff & 5K Run/Walk",     type: "Community Event" },
     { date: "Mar 13–14", name: "March Madness Dressage Show",   type: "Equine Competition" },
     { date: "Mar 18–21", name: "Carolina International",         type: "Equine Competition" },
-    { date: "Mar 27–28", name: 'Sedgefield "C" Show',            type: "Equine Competition" },
+    { date: "Mar 26–27", name: "SATP Early Spring Show",         type: "Equine Competition" },
   ]},
   { month: "April 2027", events: [
     { date: "Apr 10–11", name: "Longleaf Horse Trials",               type: "Equine Competition" },
@@ -296,7 +297,9 @@ export function EventCalendar({
   accentColor,
   initialSlugFilter,
   showPastEvents = false,
+  includeUnlisted = false,
 }: EventCalendarProps) {
+  const calendarEvents = includeUnlisted ? competitorEvents : listedCompetitorEvents;
   const [activeCategory, setActiveCategory] = useState("All");
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [showScheduleModal, setShowScheduleModal] = useState(false);
@@ -316,8 +319,8 @@ export function EventCalendar({
   }
 
   const baseEvents = (initialSlugFilter
-    ? competitorEvents.filter((e) => e.slug.startsWith(initialSlugFilter))
-    : competitorEvents
+    ? calendarEvents.filter((e) => e.slug.startsWith(initialSlugFilter))
+    : calendarEvents
   ).filter(isVisible);
 
   function getEventStartMs(e: typeof competitorEvents[number]): number {
@@ -334,8 +337,8 @@ export function EventCalendar({
     ).sort((a, b) => getEventStartMs(a) - getEventStartMs(b));
 
   const allBaseEvents = (initialSlugFilter
-    ? competitorEvents.filter((e) => e.slug.startsWith(initialSlugFilter))
-    : competitorEvents
+    ? calendarEvents.filter((e) => e.slug.startsWith(initialSlugFilter))
+    : calendarEvents
   );
 
   const pastEvents = showPastEvents
