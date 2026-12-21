@@ -17,7 +17,7 @@ const BG      = "#f0ece0";
 const BG2     = "#e8e4d6";
 const DARK    = "#0d1f10";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
+const BODY    = "rgba(26,43,31,0.78)";
 const CARD    = "#ffffff";
 const BORDER  = `${ACCENT}40`;
 const GOLD    = "#c9a84c";
@@ -28,7 +28,7 @@ function SectionDivider({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-6 max-w-7xl mx-auto px-6 md:px-16 py-2">
       <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, transparent, ${EYEBROW}40)` }} />
-      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase", flexShrink: 0 }}>{label}</span>
+      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase", flexShrink: 0 }}>{label}</span>
       <div className="flex-1 h-px" style={{ background: `linear-gradient(to left, transparent, ${EYEBROW}40)` }} />
     </div>
   );
@@ -68,7 +68,7 @@ export function AboutPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-center mb-16">
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>Est. 1998 · Raeford, North Carolina</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>Est. 1998 · Raeford, North Carolina</span>
               <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>Our Story</h2>
               <p className="mb-5" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: BODY, lineHeight: 1.85 }}>
                 Founded in 1998 by a group of equestrian enthusiasts who shared a passion for horses, open space, and community, Carolina Horse Park has grown into a vibrant equestrian venue and gathering place in the Sandhills of North Carolina.
@@ -82,7 +82,7 @@ export function AboutPage() {
                 <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontStyle: "italic", color: HEADING, lineHeight: 1.7 }}>
                   "A world-class destination that celebrates horses, sport, community engagement, and land conservation."
                 </p>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: BODY, letterSpacing: "0.1em" }}>— CHP Vision Statement</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.1em" }}>— CHP Vision Statement</span>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 {[
@@ -93,7 +93,7 @@ export function AboutPage() {
                 ].map((s) => (
                   <div key={s.label} className="p-5 text-center" style={{ background: `${ACCENT}12`, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
                     <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "26px", fontWeight: 700, color: EYEBROW, lineHeight: 1 }}>{s.value}</div>
-                    <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: BODY, marginTop: "6px", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
+                    <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: BODY, marginTop: "6px", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -114,7 +114,7 @@ export function AboutPage() {
           {/* Top label row */}
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}
             className="flex items-center gap-6 mb-20">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}90`, letterSpacing: "0.3em", textTransform: "uppercase", flexShrink: 0 }}>What Drives Us</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.3em", textTransform: "uppercase", flexShrink: 0 }}>What Drives Us</span>
             <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${ACCENT}40, transparent)` }} />
           </motion.div>
 
@@ -132,14 +132,14 @@ export function AboutPage() {
 
               <div className="mb-6 flex items-center gap-3">
                 <div style={{ width: "28px", height: "2px", background: ACCENT, borderRadius: "2px" }} />
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.25em", textTransform: "uppercase" }}>Our Mission</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.25em", textTransform: "uppercase" }}>Our Mission</span>
               </div>
 
               <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 2.2vw, 1.75rem)", fontStyle: "italic", color: "#f0ece0", lineHeight: 1.65, marginBottom: "32px" }}>
                 "Deliver an exceptional experience for equestrian sport, creating a sustainable legacy for horses, our community, and the land."
               </p>
 
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.45)", lineHeight: 1.8, maxWidth: "440px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, maxWidth: "440px" }}>
                 Every competition, clinic, and community event at Carolina Horse Park is guided by this commitment — to excellence in sport, stewardship of the land, and meaningful engagement with the people we serve.
               </p>
 
@@ -157,14 +157,14 @@ export function AboutPage() {
 
               <div className="mb-6 flex items-center gap-3">
                 <div style={{ width: "28px", height: "2px", background: ACCENT2, borderRadius: "2px" }} />
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT2, letterSpacing: "0.25em", textTransform: "uppercase" }}>Our Vision</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT2, letterSpacing: "0.25em", textTransform: "uppercase" }}>Our Vision</span>
               </div>
 
               <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 2.2vw, 1.75rem)", fontStyle: "italic", color: "#f0ece0", lineHeight: 1.65, marginBottom: "32px" }}>
                 "A world-class destination that celebrates horses, sport, community engagement, and land conservation."
               </p>
 
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.45)", lineHeight: 1.8, maxWidth: "440px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, maxWidth: "440px" }}>
                 Carolina Horse Park stands today as both a vibrant equestrian destination and a lasting investment in the land, the sport, and the community it was built to serve.
               </p>
             </motion.div>
@@ -184,7 +184,7 @@ export function AboutPage() {
       <section id="impact" style={{ background: BG, padding: "96px 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="max-w-2xl mb-14">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>Our Programs</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>Our Programs</span>
             <h2 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>What We Do</h2>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: BODY, lineHeight: 1.8 }}>
               The Park hosts nationally recognized horse trials, schooling shows, clinics, and special events that draw riders and spectators from across the country. We are committed to education, youth programming, volunteer opportunities, and community engagement.
@@ -201,7 +201,7 @@ export function AboutPage() {
                 <div className="relative overflow-hidden" style={{ height: "210px" }}>
                   <img src={p.img} alt={p.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" style={{ objectPosition: (p as any).objectPosition ?? "center" }} />
                   <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(13,31,16,0.55) 0%, transparent 60%)" }} />
-                  <div className="absolute bottom-3 left-4 px-2 py-0.5" style={{ background: ACCENT, fontFamily: "'Space Mono', monospace", fontSize: "10px", color: HEADING, letterSpacing: "0.12em", textTransform: "uppercase", borderRadius: "4px" }}>{p.label}</div>
+                  <div className="absolute bottom-3 left-4 px-2 py-0.5" style={{ background: ACCENT, fontFamily: "'Space Mono', monospace", fontSize: "12px", color: HEADING, letterSpacing: "0.12em", textTransform: "uppercase", borderRadius: "4px" }}>{p.label}</div>
                 </div>
                 <div className="p-6">
                   <h3 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 600, color: HEADING, lineHeight: 1.3 }}>{p.title}</h3>
@@ -219,12 +219,12 @@ export function AboutPage() {
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Conservation</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Conservation</span>
             <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>Land Stewardship & Conservation</h2>
-            <p className="mb-5" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.7)", lineHeight: 1.85 }}>
+            <p className="mb-5" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85 }}>
               Land stewardship is central to our identity. Through thoughtful management and sustainable practices, we care for 317 protected acres of rolling Sandhills terrain — ensuring it remains a thriving space for horses, wildlife, and future generations.
             </p>
-            <p className="mb-8" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.7)", lineHeight: 1.85 }}>
+            <p className="mb-8" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85 }}>
               Beginning in 2020, CHP launched an active longleaf pine restoration program on 37.5 acres — bringing back one of North America's most endangered ecosystems to the land.
             </p>
             <a href="/about/land-conservation"
@@ -252,7 +252,7 @@ export function AboutPage() {
             ].map((s) => (
               <div key={s.label} className="p-6 text-center" style={{ background: "rgba(174,207,138,0.07)", border: `1px solid ${ACCENT}25`, borderRadius: "8px" }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "28px", fontWeight: 700, color: ACCENT, lineHeight: 1 }}>{s.value}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: "rgba(240,236,224,0.5)", marginTop: "6px", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", marginTop: "6px", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -266,7 +266,7 @@ export function AboutPage() {
       <section id="news" style={{ background: BG, padding: "96px 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="max-w-xl mb-12">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>From Our Competitors</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>From Our Competitors</span>
             <h2 className="mt-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>See What Our Competitors Have To Say</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
@@ -281,7 +281,7 @@ export function AboutPage() {
                 <p className="mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontStyle: "italic", color: HEADING, lineHeight: 1.7 }}>"{t.quote}"</p>
                 <div>
                   <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: ACCENT }}>{t.author}</div>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: BODY, marginTop: "3px" }}>{t.role}</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, marginTop: "3px" }}>{t.role}</div>
                 </div>
               </motion.div>
             ))}
@@ -300,7 +300,7 @@ export function AboutPage() {
             <div className="relative h-48 overflow-hidden">
               <img src={imgStabling} alt="Stabling at Carolina Horse Park" className="w-full h-full object-cover" style={{ objectPosition: "center 10%" }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(13,31,16,0.6) 0%, transparent 60%)" }} />
-              <div className="absolute bottom-3 left-5 px-2 py-0.5" style={{ background: ACCENT, fontFamily: "'Space Mono', monospace", fontSize: "10px", color: HEADING, letterSpacing: "0.12em", textTransform: "uppercase", borderRadius: "4px" }}>Stabling & Venue</div>
+              <div className="absolute bottom-3 left-5 px-2 py-0.5" style={{ background: ACCENT, fontFamily: "'Space Mono', monospace", fontSize: "12px", color: HEADING, letterSpacing: "0.12em", textTransform: "uppercase", borderRadius: "4px" }}>Stabling & Venue</div>
             </div>
             <div className="p-7">
               <h3 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: HEADING }}>Your Horse's Safety, Health and Comfort Are Our Priority</h3>
@@ -321,7 +321,7 @@ export function AboutPage() {
             <div className="relative h-48 overflow-hidden">
               <img src={imgCommunity} alt="Community at Carolina Horse Park" className="w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(13,31,16,0.6) 0%, transparent 60%)" }} />
-              <div className="absolute bottom-3 left-5 px-2 py-0.5" style={{ background: ACCENT2, fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "#fff", letterSpacing: "0.12em", textTransform: "uppercase", borderRadius: "4px" }}>Employment</div>
+              <div className="absolute bottom-3 left-5 px-2 py-0.5" style={{ background: ACCENT2, fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "#fff", letterSpacing: "0.12em", textTransform: "uppercase", borderRadius: "4px" }}>Employment</div>
             </div>
             <div className="p-7">
               <h3 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: HEADING }}>Be Part of a Community Focused on Education, Conservation, and Competition</h3>
@@ -393,7 +393,7 @@ export function AboutPage() {
                     {item.icon}
                   </div>
                   <div className="flex-1">
-                    <div className="mb-1" style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: `${ACCENT}80`, letterSpacing: "0.22em", textTransform: "uppercase" }}>{item.label}</div>
+                    <div className="mb-1" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" }}>{item.label}</div>
                     {item.href ? (
                       item.lines.map((line, j) => (
                         <a key={j} href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"

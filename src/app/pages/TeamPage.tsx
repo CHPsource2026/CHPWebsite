@@ -9,7 +9,7 @@ const BG      = "#f0ece0";
 const BG2     = "#e8e4d6";
 const DARK    = "#1e3d28";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.62)";
+const BODY    = "rgba(26,43,31,0.78)";
 const GOLD    = "#c9a84c";
 const CARD    = "#ffffff";
 // All team member data comes from WordPress through useWPTeamMembers.
@@ -76,7 +76,7 @@ function FeaturedCard({ member, index }: { member: TeamMember; index: number }) 
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(30,61,40,0.6) 0%, transparent 55%)", pointerEvents: "none" }} />
         {member.role && (
           <div className="absolute bottom-5 left-5 right-5">
-            <span style={{ display: "inline-block", background: "rgba(30,61,40,0.80)", backdropFilter: "blur(12px)", borderRadius: "6px", padding: "7px 12px", fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+            <span style={{ display: "inline-block", background: "rgba(30,61,40,0.80)", backdropFilter: "blur(12px)", borderRadius: "6px", padding: "7px 12px", fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
               {member.role}
             </span>
           </div>
@@ -160,7 +160,7 @@ function CompetitionCard({ member, index }: { member: TeamMember; index: number 
       {/* Content */}
       <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "10px" }}>
         {member.role && (
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: DARK, letterSpacing: "0.16em", textTransform: "uppercase", opacity: 0.7 }}>
+          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.16em", textTransform: "uppercase", opacity: 0.7 }}>
             {member.role}
           </div>
         )}
@@ -213,8 +213,8 @@ export function TeamPage() {
                 className="flex flex-col"
               >
                 <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2.2rem, 4vw, 3rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.num}</span>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase", margin: "10px 0 10px" }}>{stat.label}</span>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.5)", lineHeight: 1.7 }}>{stat.desc}</p>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase", margin: "10px 0 10px" }}>{stat.label}</span>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>{stat.desc}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -227,7 +227,7 @@ export function TeamPage() {
 
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-16">
             <div className="flex items-center gap-6 mb-6">
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45, flexShrink: 0 }}>Leadership</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45, flexShrink: 0 }}>Leadership</span>
               <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${ACCENT}50, transparent)` }} />
             </div>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
@@ -251,7 +251,7 @@ export function TeamPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-16">
             <div className="flex items-center gap-6 mb-6">
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45, flexShrink: 0 }}>Park Staff</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45, flexShrink: 0 }}>Park Staff</span>
               <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${GOLD}50, transparent)` }} />
             </div>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
@@ -276,7 +276,7 @@ export function TeamPage() {
 
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-16">
             <div className="flex items-center gap-6 mb-6">
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45, flexShrink: 0 }}>Competition</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45, flexShrink: 0 }}>Competition</span>
               <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${GOLD}60, transparent)` }} />
             </div>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
@@ -306,7 +306,7 @@ export function TeamPage() {
             {/* Left */}
             <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}>
               <div className="flex items-center gap-6 mb-8">
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}80`, letterSpacing: "0.28em", textTransform: "uppercase", flexShrink: 0 }}>Join Us</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.28em", textTransform: "uppercase", flexShrink: 0 }}>Join Us</span>
                 <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${ACCENT}40, transparent)` }} />
               </div>
 
@@ -316,10 +316,10 @@ export function TeamPage() {
 
               <div style={{ width: "48px", height: "2px", background: GOLD, borderRadius: "2px", marginBottom: "28px" }} />
 
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.65)", lineHeight: 1.85, marginBottom: "20px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85, marginBottom: "20px" }}>
                 Be part of a community focused on education, preservation, and world-class equestrian sport. At Carolina Horse Park, we foster a vibrant and supportive environment for equestrian enthusiasts, community members, and our dedicated team.
               </p>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.65)", lineHeight: 1.85, marginBottom: "36px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85, marginBottom: "36px" }}>
                 Working at CHP means joining a mission-driven organization committed to preserving open spaces, hosting internationally recognized events, and promoting equestrian sports across the Carolinas and beyond.
               </p>
 
@@ -327,8 +327,8 @@ export function TeamPage() {
               <div className="flex items-start gap-4 p-5" style={{ background: `${ACCENT}10`, border: `1px solid ${ACCENT}25`, borderLeft: `3px solid ${ACCENT}`, borderRadius: "0 8px 8px 0" }}>
                 <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: ACCENT, flexShrink: 0, marginTop: "6px" }} />
                 <div>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>Current Status</span>
-                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.6)", lineHeight: 1.7 }}>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>Current Status</span>
+                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>
                     We do not currently have open positions, but we encourage you to check back regularly. When roles become available they will be posted here with full application details.
                   </p>
                 </div>
@@ -351,7 +351,7 @@ export function TeamPage() {
                 >
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: "#f0ece0", marginBottom: "8px" }}>{item.title}</div>
                   {item.isContact ? (
-                    <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.5)", lineHeight: 1.7 }}>
+                    <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>
                       Reach out to our team directly at{" "}
                       <a href="mailto:info@carolinahorsepark.com" style={{ color: ACCENT, textDecoration: "none" }}
                         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.textDecoration = "underline"; }}
@@ -360,7 +360,7 @@ export function TeamPage() {
                       </a>{" "}— we'd love to hear from you.
                     </p>
                   ) : (
-                    <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.5)", lineHeight: 1.7 }}>{item.body}</p>
+                    <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>{item.body}</p>
                   )}
                 </motion.div>
               ))}

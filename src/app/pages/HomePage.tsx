@@ -20,7 +20,7 @@ function SectionDivider({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-6 max-w-7xl mx-auto px-6 md:px-16 py-2">
       <div className="flex-1 h-px" style={{ background: "linear-gradient(to right, transparent, rgba(201,168,76,0.3))" }} />
-      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(201,168,76,0.5)", letterSpacing: "0.2em", textTransform: "uppercase", flexShrink: 0 }}>
+      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(201,168,76,0.92)", letterSpacing: "0.2em", textTransform: "uppercase", flexShrink: 0 }}>
         {label}
       </span>
       <div className="flex-1 h-px" style={{ background: "linear-gradient(to left, transparent, rgba(201,168,76,0.3))" }} />
@@ -77,7 +77,7 @@ function GetInvolvedSection() {
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
         >
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Join Our Community
           </span>
           <h2
@@ -114,7 +114,7 @@ function GetInvolvedSection() {
                 }}
               />
               <div className="absolute bottom-0 left-0 right-0 p-5">
-                <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: GOLD, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "6px", opacity: 0.85 }}>
+                <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "6px", opacity: 0.85 }}>
                   {card.eyebrow}
                 </p>
                 <div className="flex items-end justify-between gap-2">
@@ -156,7 +156,7 @@ function NewsDeskSection() {
             style={{ background: "#e8e4d6" }}
           />
           <div className="px-6 pb-8 md:px-2 md:py-10 md:pr-12">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
               December 17, 2026
             </span>
             <h2
@@ -169,7 +169,7 @@ function NewsDeskSection() {
             <p className="mt-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.25rem, 2vw, 1.6rem)", fontWeight: 600, color: "#f0ece0", lineHeight: 1.3 }}>
               Carolina Horse Park Unveils Faith Caldwell Memorial Dedication plus Announcement of 2027 Charitable Partners
             </p>
-            <p className="mt-4 max-w-2xl" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.72)", lineHeight: 1.7 }}>
+            <p className="mt-4 max-w-2xl" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>
               The Carolina Horse Park Foundation announced a landmark milestone in its mission of stewardship and community impact honoring the late equestrian visionary Faith Caldwell alongside seven new official Charitable Partners for 2027.
             </p>
             <span className="mt-6 inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>
@@ -189,7 +189,7 @@ function OurLegacyTopSection() {
     { img: communityPhoto, pos: "center 40%", label: "Community", title: "A Place for Everyone", body: "Beyond competition, the park is a community hub — welcoming spectators, school field trips, volunteers, and families. Free admission to most events." },
     { img: stewardshipPhoto, pos: "center 60%", label: "Land", title: "Stewardship in the Sandhills", body: "Our 317 acres in the North Carolina Sandhills are managed with conservation at the core — sustainable footing, wildlife habitat, and land stewardship for generations." },
   ];
-  const BG = "#dcdbc0"; const HEADING = "#1a2b1f"; const BODY = "rgba(26,43,31,0.65)"; const GOLD = "#c9a84c"; const CARD = "rgba(255,255,255,0.55)"; const BORDER = "rgba(201,168,76,0.3)";
+  const BG = "#dcdbc0"; const HEADING = "#1a2b1f"; const BODY = "rgba(26,43,31,0.78)"; const GOLD = "#c9a84c"; const CARD = "rgba(255,255,255,0.55)"; const BORDER = "rgba(201,168,76,0.3)";
   return (
     <section id="our-legacy" className="py-28 px-6 md:px-16" style={{ background: BG }}>
       <div className="max-w-7xl mx-auto">
@@ -210,7 +210,7 @@ function OurLegacyTopSection() {
               <div className="relative h-52 overflow-hidden">
                 <img src={p.img} alt={p.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" style={{ objectPosition: p.pos }} />
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(26,43,31,0.45) 0%, transparent 60%)" }} />
-                <div className="absolute bottom-3 left-4 px-2 py-0.5" style={{ background: GOLD, fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "#fff", letterSpacing: "0.12em", textTransform: "uppercase", borderRadius: "4px" }}>{p.label}</div>
+                <div className="absolute bottom-3 left-4 px-2 py-0.5" style={{ background: GOLD, fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "#fff", letterSpacing: "0.12em", textTransform: "uppercase", borderRadius: "4px" }}>{p.label}</div>
               </div>
               <div className="p-6">
                 <h3 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "19px", fontWeight: 600, color: HEADING, lineHeight: 1.3 }}>{p.title}</h3>
@@ -231,18 +231,18 @@ function OurLegacyTopSection() {
 
 // ── Second "Our Legacy" — intro, stats & building image ───────────────────────
 function OurLegacyFullSection() {
-  const BG = "#dcdbc0"; const HEADING = "#1a2b1f"; const BODY = "rgba(26,43,31,0.65)"; const GOLD = "#c9a84c"; const STAT_BG = "rgba(255,255,255,0.4)"; const BORDER = "rgba(201,168,76,0.3)";
+  const BG = "#dcdbc0"; const HEADING = "#1a2b1f"; const BODY = "rgba(26,43,31,0.78)"; const GOLD = "#c9a84c"; const STAT_BG = "rgba(255,255,255,0.4)"; const BORDER = "rgba(201,168,76,0.3)";
   return (
     <section id="our-legacy-2" className="py-28 px-6 md:px-16" style={{ background: BG }}>
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-stretch mb-16">
           <div className="flex flex-col">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>Est. 1998 · Raeford, North Carolina</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>Est. 1998 · Raeford, North Carolina</span>
             <h2 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>Our Legacy</h2>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "17px", color: BODY, lineHeight: 1.8 }}>Founded by equestrian enthusiasts in 1998, Carolina Horse Park has grown into one of the premier venues in the southeastern United States — delivering on a mission to create a sustainable legacy for horses, our community, and the land.</p>
             <div className="mt-8 p-5" style={{ borderLeft: `3px solid ${GOLD}`, background: STAT_BG, borderRadius: "0 6px 6px 0" }}>
               <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", fontStyle: "italic", color: HEADING, lineHeight: 1.7 }}>"A world-class destination that celebrates horses, sport, community engagement, and land conservation."</p>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: BODY, letterSpacing: "0.1em" }}>— CHP Vision Statement</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.1em" }}>— CHP Vision Statement</span>
             </div>
             <div className="grid grid-cols-2 gap-4 mt-8">
               {[{ value: "1998", label: "Year Founded" }, { value: "192", label: "Permanent Stalls" }, { value: "317", label: "Acres" }, { value: "501(c)(3)", label: "Nonprofit" }].map((s) => (

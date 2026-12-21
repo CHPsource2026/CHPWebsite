@@ -15,7 +15,7 @@ const BG2     = "#091407";
 const CARD    = "#142019";
 const GOLD    = "#c9a84c";
 const CREAM   = "#f0ece0";
-const MUTED   = "rgba(240,235,224,0.45)";
+const MUTED   = "rgba(240,235,224,0.78)";
 const BORDER  = "rgba(201,168,76,0.15)";
 
 // ── Data ───────────────────────────────────────────────────────────────────────
@@ -85,7 +85,7 @@ export function DonorPage() {
           >
             <div className="grid md:grid-cols-2 gap-10 items-start">
               <div>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>
                   Lasting Tribute Program
                 </span>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2.1rem)", fontWeight: 700, color: CREAM, lineHeight: 1.1, marginTop: "10px" }}>
@@ -174,7 +174,7 @@ export function DonorPage() {
       <section style={{ padding: "80px 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div className="mb-12" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>Our Impact</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>Our Impact</span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 2.8vw, 2.4rem)", fontWeight: 700, color: CREAM, lineHeight: 1.1, marginTop: "10px" }}>
               Where Your Gift Goes
             </h2>

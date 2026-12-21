@@ -27,8 +27,8 @@ const IVORY   = "#f0ece0";
 const IVORY2  = "#e8e4d6";
 const DARK    = "#071209";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
-const MUTED   = "rgba(26,43,31,0.40)";
+const BODY    = "rgba(26,43,31,0.78)";
+const MUTED   = "rgba(26,43,31,0.78)";
 const ACCENT  = "#4a7c59";
 const GOLD    = "#c9a84c";
 const BORDER  = "rgba(26,43,31,0.09)";
@@ -36,7 +36,7 @@ const BORDER  = "rgba(26,43,31,0.09)";
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? `rgba(174,207,138,0.75)` : MUTED }}>
+    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? `rgba(174,207,138,0.75)` : MUTED }}>
       {children}
     </span>
   );
@@ -116,14 +116,14 @@ export function NonEquestrianPage() {
                 className="flex flex-col sm:flex-row items-start gap-6 p-6"
                 style={{ background: ev.featured ? `${ACCENT}08` : "#fff", border: `1px solid ${ev.featured ? `${ACCENT}30` : BORDER}`, borderRadius: "10px" }}>
                 <div style={{ flexShrink: 0, minWidth: "140px" }}>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.14em", textTransform: "uppercase", lineHeight: 1.5 }}>{ev.date}</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.14em", textTransform: "uppercase", lineHeight: 1.5 }}>{ev.date}</div>
                 </div>
                 <div className="flex-1">
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "19px", fontWeight: 700, color: HEADING, marginBottom: "8px" }}>{ev.title}</h3>
                   <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.75 }}>{ev.desc}</p>
                   <div className="flex gap-2 mt-3 flex-wrap">
                     {ev.tags.map((t) => (
-                      <span key={t} style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", letterSpacing: "0.15em", textTransform: "uppercase", color: ACCENT, background: `${ACCENT}10`, border: `1px solid ${ACCENT}25`, padding: "3px 9px", borderRadius: "4px" }}>{t}</span>
+                      <span key={t} style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.15em", textTransform: "uppercase", color: ACCENT, background: `${ACCENT}10`, border: `1px solid ${ACCENT}25`, padding: "3px 9px", borderRadius: "4px" }}>{t}</span>
                     ))}
                   </div>
                 </div>
@@ -175,7 +175,7 @@ export function NonEquestrianPage() {
                   <div style={{ fontSize: "28px" }}>{p.icon}</div>
                   <div>
                     <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 600, color: "#f0ece0", lineHeight: 1.3 }}>{p.title}</div>
-                    <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.5)", marginTop: "4px" }}>{p.sub}</div>
+                    <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", marginTop: "4px" }}>{p.sub}</div>
                   </div>
                 </div>
               ))}
@@ -191,7 +191,7 @@ export function NonEquestrianPage() {
           <motion.div className="mb-10"
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }} viewport={{ once: true }}>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase", opacity: 0.8 }}>Join Our Community</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase", opacity: 0.8 }}>Join Our Community</span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginTop: "8px" }}>Get Involved</h2>
           </motion.div>
 
@@ -217,7 +217,7 @@ export function NonEquestrianPage() {
                     style={{ position: "absolute", inset: 0, background: `linear-gradient(to top, ${ACCENT}99 0%, transparent 60%)` }}
                   />
                   <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "18px 20px" }}>
-                    <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(255,255,255,0.55)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "5px" }}>{sub}</div>
+                    <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(255,255,255,0.82)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "5px" }}>{sub}</div>
                     <div className="flex items-end justify-between gap-2">
                       <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(15px, 1.6vw, 18px)", fontWeight: 700, color: "#ffffff", lineHeight: 1.2 }}>{label}</div>
                       <motion.div

@@ -10,7 +10,7 @@ const BG2     = "#e8e4d6";
 const DARK    = "#1c1008";
 const GOLD    = "#c9a84c";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
+const BODY    = "rgba(26,43,31,0.78)";
 
 const img1 = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/621998370_10115977183098998_3911552003246017822_n.jpg";
 const img2 = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Screenshot-2026-09-18-at-6.17.03-AM-scaled.webp";
@@ -152,7 +152,7 @@ function ArtSlideshow({ images, artistName }: { images: string[]; artistName: st
         </button>
 
         <div className="absolute left-5 md:left-7 bottom-5 md:bottom-6" style={{ pointerEvents: "none" }}>
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GOLD, letterSpacing: "0.18em", textTransform: "uppercase", display: "block", marginBottom: "5px" }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.18em", textTransform: "uppercase", display: "block", marginBottom: "5px" }}>
             {artistName}
           </span>
           <span aria-live="polite" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(255,255,255,0.78)" }}>
@@ -214,7 +214,7 @@ export function ArtistsPage() {
               initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }} viewport={{ once: true }}
             >
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.26em", textTransform: "uppercase" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.26em", textTransform: "uppercase" }}>
                 Our Commitment
               </span>
               <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginTop: "10px", marginBottom: "20px" }}>
@@ -253,7 +253,7 @@ export function ArtistsPage() {
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }} viewport={{ once: true }}
           >
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.26em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.26em", textTransform: "uppercase" }}>
               Featured Artists
             </span>
             <div className="grid grid-cols-2 gap-6 mt-6 max-w-xl">
@@ -275,7 +275,7 @@ export function ArtistsPage() {
                       style={{ objectPosition: "top", transform: "scale(2)", transformOrigin: "center 80%", transition: "transform 0.3s ease" }}
                     />
                   </div>
-                  <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "4px" }}>
+                  <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "4px" }}>
                     {artist.medium}
                   </p>
                   <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 600, color: HEADING, marginBottom: "8px" }}>
@@ -304,13 +304,13 @@ export function ArtistsPage() {
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }} viewport={{ once: true }}
           >
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GOLD, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.8 }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.8 }}>
               January 2027 Gala · Live Auction
             </span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 3.5vw, 3rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1, marginTop: "12px" }}>
               The &ldquo;Snowman&rdquo; Auction
             </h2>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.5)", marginTop: "8px", letterSpacing: "0.04em" }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", marginTop: "8px", letterSpacing: "0.04em" }}>
               A metal sculpture by Frederick Schmid · SunMoon Studio
             </p>
             <div style={{ width: "48px", height: "2px", background: GOLD, borderRadius: "2px", margin: "18px auto 0" }} />
@@ -352,13 +352,13 @@ export function ArtistsPage() {
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 2vw, 1.7rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2, marginBottom: "18px" }}>
                 The Cinderella Horse
               </h3>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.72)", lineHeight: 1.85, marginBottom: "16px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85, marginBottom: "16px" }}>
                 Snowman (1949–1974) is one of the most beloved underdog stories in equestrian history. Purchased for just $80 from a Pennsylvania auction headed for slaughter, the gray gelding was rescued by Dutch immigrant and riding instructor Harry de Leyer in 1956. What began as a quiet lesson horse quickly revealed something extraordinary — Snowman kept jumping the neighbor's fences to return home, heights that would challenge trained show horses.
               </p>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.72)", lineHeight: 1.85, marginBottom: "16px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85, marginBottom: "16px" }}>
                 Within two years, "The Cinderella Horse" became AHSA Horse of the Year and won the Open Jumper Championship at Madison Square Garden back-to-back — the first horse to do so. He appeared on <em>The Tonight Show</em> with Johnny Carson, became a <em>Life</em> magazine cover subject twice, and had his own national fan club. He was inducted into the Show Jumpers Hall of Fame in 1992.
               </p>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.72)", lineHeight: 1.85 }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85 }}>
                 Local sculptor Frederick Schmid of SunMoon Studio has brought Snowman to life in metal — capturing that legendary spirit of heart over pedigree. The sculpture will be offered at our January 2027 Gala as a live auction piece, with all proceeds supporting the Artists of the Park program and the Carolina Horse Park Foundation.
               </p>
             </motion.div>
@@ -379,15 +379,15 @@ export function ArtistsPage() {
                   <Play size={18} color={DARK} fill={DARK} />
                 </div>
                 <div>
-                  <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>Documentary</p>
+                  <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>Documentary</p>
                   <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 600, color: "#f0ece0", lineHeight: 1.3 }}>Watch: Harry &amp; Snowman</p>
-                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.5)", marginTop: "3px" }}>The full story of the $80 horse who conquered the world</p>
+                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", marginTop: "3px" }}>The full story of the $80 horse who conquered the world</p>
                 </div>
               </a>
 
               <div style={{ background: "rgba(240,236,224,0.05)", border: "1px solid rgba(240,236,224,0.1)", borderRadius: "10px", padding: "24px" }}>
-                <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(201,168,76,0.7)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "10px" }}>About the Artist</p>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.72)", lineHeight: 1.8 }}>
+                <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(201,168,76,0.78)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "10px" }}>About the Artist</p>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8 }}>
                   Frederick Schmid is a metal sculptor based in the Sandhills region, working under his SunMoon Studio imprint. His equestrian pieces are informed by years of direct connection to the horse community at Carolina Horse Park, where the power, grace, and personality of each animal translate directly into form and movement in steel and bronze.
                 </p>
               </div>
@@ -401,7 +401,7 @@ export function ArtistsPage() {
             className="mt-16"
             style={{ background: GOLD, borderRadius: "12px", padding: "48px 40px", textAlign: "center" }}
           >
-            <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.65, marginBottom: "14px" }}>
+            <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.65, marginBottom: "14px" }}>
               January 2027 Gala · Live Auction
             </p>
             <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.4rem)", fontWeight: 700, color: DARK, lineHeight: 1.15, marginBottom: "16px" }}>
@@ -412,7 +412,7 @@ export function ArtistsPage() {
             </p>
             <a
               href="mailto:ShannonH@carolinahorsepark.com"
-              style={{ display: "inline-block", background: DARK, color: GOLD, fontFamily: "'Space Mono', monospace", fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "14px 32px", borderRadius: "6px" }}
+              style={{ display: "inline-block", background: DARK, color: GOLD, fontFamily: "'Space Mono', monospace", fontSize: "12px", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", textDecoration: "none", padding: "14px 32px", borderRadius: "6px" }}
             >
               Inquire Before the Gala
             </a>
@@ -429,7 +429,7 @@ export function ArtistsPage() {
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }} viewport={{ once: true }}
           >
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.26em", textTransform: "uppercase" }}>SunMoon Studio</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.26em", textTransform: "uppercase" }}>SunMoon Studio</span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 2.8vw, 2.2rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginTop: "10px" }}>
               More Work by Frederick Schmid
             </h2>
@@ -450,7 +450,7 @@ export function ArtistsPage() {
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }} viewport={{ once: true }}
           >
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.28em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.28em", textTransform: "uppercase" }}>
               Featured Artist
             </span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 3.5vw, 3rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginTop: "12px" }}>
@@ -473,7 +473,7 @@ export function ArtistsPage() {
               </div>
               <div className="flex flex-wrap gap-2">
                 {["Watercolor", "Event Prints", "Equestrian Art", "Board Member"].map((tag) => (
-                  <span key={tag} style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.14em", textTransform: "uppercase", background: `${ACCENT}10`, padding: "4px 10px", borderRadius: "4px" }}>
+                  <span key={tag} style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.14em", textTransform: "uppercase", background: `${ACCENT}10`, padding: "4px 10px", borderRadius: "4px" }}>
                     {tag}
                   </span>
                 ))}
@@ -495,7 +495,7 @@ export function ArtistsPage() {
                 Her event poster prints are a fixture at Carolina Horse Park competitions — collectible, witty, and deeply connected to the spirit of each event. Riders and spectators regularly seek them out as a way to bring home something more than a ribbon. If you have seen her work at one of our events and want to learn more, her prints and originals are available through Clever Beast Studio.
               </p>
               <div style={{ background: `${ACCENT}08`, border: `1px solid ${ACCENT}20`, borderRadius: "10px", padding: "20px 24px" }}>
-                <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "8px" }}>Connect</p>
+                <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "8px" }}>Connect</p>
                 <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.75 }}>
                   Interested in commissioning a piece or purchasing event prints?{" "}
                   <a href="mailto:ShannonH@carolinahorsepark.com" style={{ color: ACCENT, fontWeight: 600, textDecoration: "none" }}>
@@ -517,7 +517,7 @@ export function ArtistsPage() {
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }} viewport={{ once: true }}
           >
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.26em", textTransform: "uppercase" }}>Clever Beast Studio</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.26em", textTransform: "uppercase" }}>Clever Beast Studio</span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 2.8vw, 2.2rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginTop: "10px" }}>
               Work by Cassidy Oeltjen
             </h2>

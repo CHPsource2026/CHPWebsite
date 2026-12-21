@@ -7,7 +7,7 @@ import { visitFaqs } from "../data/faqs";
 const IVORY = "#f0ece0";
 const IVORY2 = "#e8e4d6";
 const FOREST = "#1E0404";
-const BODY = "rgba(26,43,31,0.68)";
+const BODY = "rgba(26,43,31,0.78)";
 const GOLD = "#c9a84c";
 
 export { visitFaqs };
@@ -28,7 +28,7 @@ export function VisitFaqSection({ expanded = false }: { expanded?: boolean }) {
           <span
             style={{
               fontFamily: "'Space Mono', monospace",
-              fontSize: "10px",
+              fontSize: "12px",
               color: GOLD,
               letterSpacing: "0.25em",
               textTransform: "uppercase",
@@ -92,7 +92,7 @@ export function VisitFaqSection({ expanded = false }: { expanded?: boolean }) {
                         aria-hidden="true"
                         style={{
                           fontFamily: "'Space Mono', monospace",
-                          fontSize: "10px",
+                          fontSize: "12px",
                           color: GOLD,
                           letterSpacing: "0.12em",
                           paddingTop: "5px",

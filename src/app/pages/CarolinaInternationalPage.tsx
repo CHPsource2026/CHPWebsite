@@ -19,7 +19,7 @@ const BG      = "#f0ece0";
 const BG2     = "#e8e4d6";
 const DARK    = "#0d1f10";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
+const BODY    = "rgba(26,43,31,0.78)";
 const CARD    = "#ffffff";
 const BORDER  = `${ACCENT}35`;
 const GOLD    = "#c9a84c";
@@ -75,7 +75,7 @@ function applyBtnActive(el: HTMLElement) {
 function SectionHeading({ eyebrow, title, body }: { eyebrow: string; title: string; body?: string }) {
   return (
     <div className="mb-10">
-      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: DARK, letterSpacing: "0.2em", textTransform: "uppercase" }}>{eyebrow}</span>
+      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.2em", textTransform: "uppercase" }}>{eyebrow}</span>
       <h2 className="mt-2 mb-4" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>{title}</h2>
       {body && <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: BODY, lineHeight: 1.85, maxWidth: "640px" }}>{body}</p>}
     </div>
@@ -198,7 +198,7 @@ function GallerySection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.24em", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.24em", textTransform: "uppercase" }}>
             CCI4*-L · CCI4*-S · CCI3*-L
           </span>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.8rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1, marginTop: "10px" }}>
@@ -264,7 +264,7 @@ function GallerySection() {
             </button>
 
             <div className="absolute left-5 md:left-7 bottom-5 md:bottom-6" style={{ pointerEvents: "none" }}>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GOLD, letterSpacing: "0.18em", textTransform: "uppercase", display: "block", marginBottom: "5px" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.18em", textTransform: "uppercase", display: "block", marginBottom: "5px" }}>
                 Carolina International
               </span>
               <span aria-live="polite" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(255,255,255,0.78)" }}>
@@ -392,13 +392,13 @@ export function CarolinaInternationalPage() {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 py-16 md:py-20">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} style={{ maxWidth: "640px" }}>
             <div className="inline-flex items-center gap-2 mb-5 px-3 py-1.5" style={{ background: `${ACCENT}22`, border: `1px solid ${ACCENT}55`, borderRadius: "6px" }}>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>CCI4* & HT</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>CCI4* & HT</span>
             </div>
             <h1 className="mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2.2rem, 5vw, 4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.05 }}>
               2027 Carolina International<br />
               CCI4<img src={imgStar} alt="*" style={{ display: "inline-block", width: "0.6em", height: "0.6em", verticalAlign: "super", position: "relative", top: "20px", objectFit: "contain", marginLeft: "0.04em" }} /> &amp; HT
             </h1>
-            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "clamp(14px, 1.8vw, 18px)", color: "rgba(240,236,224,0.72)", lineHeight: 1.7, maxWidth: "580px" }}>
+            <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "clamp(14px, 1.8vw, 18px)", color: "rgba(240,236,224,0.82)", lineHeight: 1.7, maxWidth: "580px" }}>
               March 18–21, 2027 · Carolina Horse Park, Raeford NC · One of the most prestigious events on the equestrian calendar
             </p>
           </motion.div>
@@ -446,7 +446,7 @@ export function CarolinaInternationalPage() {
       <section className="py-16" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16 grid md:grid-cols-2 gap-16 items-center">
           <div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: DARK, letterSpacing: "0.2em", textTransform: "uppercase" }}>The Premier Event</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.2em", textTransform: "uppercase" }}>The Premier Event</span>
             <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
               Where World Class Eventing Meets the Sandhills.
             </h2>
@@ -622,11 +622,11 @@ export function CarolinaInternationalPage() {
             <div className="relative grid md:grid-cols-2 gap-0">
               {/* Left — VIP info */}
               <div className="p-10 md:p-12" style={{ borderRight: `1px solid ${ACCENT}20` }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}90`, letterSpacing: "0.25em", textTransform: "uppercase" }}>Exclusive Experience</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.25em", textTransform: "uppercase" }}>Exclusive Experience</span>
                 <h3 className="mt-3 mb-4" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>
                   The Carolina Club
                 </h3>
-                <p className="mb-7" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.65)", lineHeight: 1.85 }}>
+                <p className="mb-7" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85 }}>
                   Enjoy southern hospitality, prime ringside viewing, and VIP perks throughout the weekend. The Carolina Club offers the finest way to experience the Carolina International.
                 </p>
                 <div className="flex flex-col gap-4">
@@ -639,8 +639,8 @@ export function CarolinaInternationalPage() {
                     <div key={item.day} className="flex gap-4">
                       <div className="flex-shrink-0 w-1 rounded-full" style={{ background: ACCENT, minHeight: "16px" }} />
                       <div>
-                        <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "3px" }}>{item.day}</div>
-                        <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.6)", lineHeight: 1.65, margin: 0, whiteSpace: "pre-line" }}>{item.desc}</p>
+                        <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "3px" }}>{item.day}</div>
+                        <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", lineHeight: 1.65, margin: 0, whiteSpace: "pre-line" }}>{item.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -650,7 +650,7 @@ export function CarolinaInternationalPage() {
               {/* Right — pricing + atmosphere photo */}
               <div className="p-10 md:p-12 flex flex-col justify-between">
                 <div>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}90`, letterSpacing: "0.25em", textTransform: "uppercase" }}>Membership Options</span>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.25em", textTransform: "uppercase" }}>Membership Options</span>
                   <h4 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: "#f0ece0" }}>Carolina Club Tickets</h4>
 
                   {/* Atmosphere photo */}
@@ -673,7 +673,7 @@ export function CarolinaInternationalPage() {
                           <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", fontWeight: 600, color: "#f0ece0" }}>{t.tier}</div>
                           <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: ACCENT, lineHeight: 1, flexShrink: 0 }}>{t.price}</div>
                         </div>
-                        <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.5)", lineHeight: 1.6, margin: 0 }}>{t.desc}</p>
+                        <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", lineHeight: 1.6, margin: 0 }}>{t.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -791,7 +791,7 @@ export function CarolinaInternationalPage() {
                 <div key={c.name} className="grid md:grid-cols-3 gap-4 items-center px-6 py-4"
                   style={{ background: i % 2 === 0 ? CARD : `${ACCENT}06`, borderBottom: i < contacts.length - 1 ? `1px solid ${BORDER}` : "none" }}>
                   <div>
-                    <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "3px" }}>{c.role}</div>
+                    <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "3px" }}>{c.role}</div>
                     <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 600, color: HEADING }}>{c.name}</div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -846,7 +846,7 @@ export function CarolinaInternationalPage() {
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `radial-gradient(ellipse at 70% 50%, ${ACCENT}10 0%, transparent 60%)` }} />
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
           <div className="text-center mb-10">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" }}>Our Reach</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" }}>Our Reach</span>
             <h2 className="mt-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 2.8vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>
               The Audience You'll Connect With
             </h2>
@@ -863,7 +863,7 @@ export function CarolinaInternationalPage() {
                 className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${GOLD}40`, borderTop: `3px solid ${GOLD}`, borderRadius: "10px" }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
                 <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: GOLD, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.sub}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", marginTop: "7px", lineHeight: 1.55 }}>{stat.sub}</div>
               </motion.div>
             ))}
           </div>
@@ -880,7 +880,7 @@ export function CarolinaInternationalPage() {
                 className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${ACCENT}50`, borderTop: `3px solid ${ACCENT}`, borderRadius: "10px" }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
                 <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: ACCENT, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.desc}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", marginTop: "7px", lineHeight: 1.55 }}>{stat.desc}</div>
               </motion.div>
             ))}
           </div>
@@ -895,11 +895,11 @@ export function CarolinaInternationalPage() {
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-start">
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Partner With Us</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Partner With Us</span>
               <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>
                 Sponsorship Information
               </h2>
-              <p className="mb-6" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.65)", lineHeight: 1.85 }}>
+              <p className="mb-6" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.85 }}>
                 The 2027 Carolina International CCI4* & HT offers an unparalleled opportunity to connect your brand with an engaged, passionate equestrian community — thousands of spectators, competitors, and media from across the country and around the world.
               </p>
 
@@ -941,14 +941,14 @@ export function CarolinaInternationalPage() {
 
             {/* Contact cards */}
             <div className="flex flex-col gap-4">
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}80`, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>
                 Sponsorship Contacts
               </div>
               {[
                 { name: "Shannon Habenicht", phone: "704-779-6502", email: "ShannonH@carolinahorsepark.com", role: "Vendors & Sponsorships" },
               ].map((c) => (
                 <div key={c.name} className="p-6" style={{ background: "rgba(240,236,224,0.04)", border: `1px solid ${ACCENT}25`, borderRadius: "10px" }}>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}80`, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "6px" }}>{c.role}</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "6px" }}>{c.role}</div>
                   <div className="mb-4" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: "#f0ece0" }}>{c.name}</div>
                   <div className="flex flex-col gap-3">
                     <a href={`tel:${c.phone}`} className="flex items-center gap-3 transition-opacity duration-150"
@@ -958,7 +958,7 @@ export function CarolinaInternationalPage() {
                       <div className="w-8 h-8 flex items-center justify-center flex-shrink-0" style={{ background: `${ACCENT}15`, borderRadius: "6px" }}>
                         <Phone size={13} color={ACCENT} />
                       </div>
-                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.7)" }}>{c.phone}</span>
+                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)" }}>{c.phone}</span>
                     </a>
                     <a href={`mailto:${c.email}`} className="flex items-center gap-3 transition-opacity duration-150"
                       style={{ textDecoration: "none" }}
@@ -985,7 +985,7 @@ export function CarolinaInternationalPage() {
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <ChevronRight size={13} color={ACCENT} style={{ flexShrink: 0, marginTop: "4px" }} />
-                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.6)", lineHeight: 1.5 }}>{item}</span>
+                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", lineHeight: 1.5 }}>{item}</span>
                     </li>
                   ))}
                 </ul>

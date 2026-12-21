@@ -15,7 +15,7 @@ const BG = "#f0ece0";
 const BG2 = "#e8e4d6";
 const DARK = "#0d1f10";
 const HEADING = "#1a2b1f";
-const BODY = "rgba(26,43,31,0.68)";
+const BODY = "rgba(26,43,31,0.78)";
 const BORDER = "rgba(26,43,31,0.11)";
 
 const articles = [
@@ -86,7 +86,7 @@ export function NewsMediaPage() {
               <span
                 style={{
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: "10px",
+                  fontSize: "12px",
                   color: ACCENT,
                   letterSpacing: "0.24em",
                   textTransform: "uppercase",
@@ -111,7 +111,7 @@ export function NewsMediaPage() {
               className="inline-flex items-center gap-2"
               style={{
                 fontFamily: "'Space Mono', monospace",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: BODY,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
@@ -157,7 +157,7 @@ export function NewsMediaPage() {
                       borderRadius: "4px",
                       padding: "6px 11px",
                       fontFamily: "'Space Mono', monospace",
-                      fontSize: "9px",
+                      fontSize: "12px",
                       letterSpacing: "0.18em",
                       textTransform: "uppercase",
                     }}
@@ -176,7 +176,7 @@ export function NewsMediaPage() {
                     <span
                       style={{
                         fontFamily: "'Space Mono', monospace",
-                        fontSize: "10px",
+                        fontSize: "12px",
                         fontWeight: 700,
                         color: ACCENT,
                         letterSpacing: "0.15em",
@@ -283,8 +283,8 @@ export function NewsMediaPage() {
                     className="mt-5 break-all"
                     style={{
                       fontFamily: "'Space Mono', monospace",
-                      fontSize: "9px",
-                      color: "rgba(26,43,31,0.42)",
+                      fontSize: "12px",
+                      color: "rgba(26,43,31,0.78)",
                       lineHeight: 1.6,
                       textDecoration: "none",
                     }}
@@ -306,7 +306,7 @@ export function NewsMediaPage() {
               <span
                 style={{
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: "10px",
+                  fontSize: "12px",
                   color: GOLD,
                   letterSpacing: "0.24em",
                   textTransform: "uppercase",
@@ -326,7 +326,7 @@ export function NewsMediaPage() {
               >
                 Covering Carolina Horse Park?
               </h2>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.65)", lineHeight: 1.8, marginTop: "14px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8, marginTop: "14px" }}>
                 Contact our team for background information, interview requests, event details, and approved media resources.
               </p>
             </div>
