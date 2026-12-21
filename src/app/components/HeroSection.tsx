@@ -171,7 +171,7 @@ export function HeroSection({ onScrollDown }: HeroSectionProps) {
               <span
                 style={{
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: "11px",
+                  fontSize: "12px",
                   color: "var(--gold)",
                   letterSpacing: "0.2em",
                   textTransform: "uppercase",
@@ -297,7 +297,7 @@ export function HeroSection({ onScrollDown }: HeroSectionProps) {
               <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: "var(--gold)", lineHeight: 1 }}>
                 {stat.value}
               </div>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(240,235,224,0.5)", letterSpacing: "0.15em", textTransform: "uppercase", marginTop: "4px" }}>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(240,235,224,0.82)", letterSpacing: "0.15em", textTransform: "uppercase", marginTop: "4px" }}>
                 {stat.label}
               </div>
             </div>
@@ -310,7 +310,7 @@ export function HeroSection({ onScrollDown }: HeroSectionProps) {
         onClick={onScrollDown}
         className="absolute bottom-24 right-8 md:right-16 flex flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity"
       >
-        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "var(--cream)", letterSpacing: "0.15em", writingMode: "vertical-rl" }}>
+        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--cream)", letterSpacing: "0.15em", writingMode: "vertical-rl" }}>
           SCROLL
         </span>
         <ChevronDown size={16} color="var(--cream)" />
@@ -334,7 +334,7 @@ export function HeroSection({ onScrollDown }: HeroSectionProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-12 h-0.5 mb-4" style={{ background: "var(--gold)" }} />
-            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "16px" }}>
+            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "16px" }}>
               Carolina Horse Park · Highlight Reel
             </div>
             <div
@@ -353,7 +353,7 @@ export function HeroSection({ onScrollDown }: HeroSectionProps) {
             <button
               onClick={() => setVideoOpen(false)}
               className="absolute -top-12 right-0 flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity"
-              style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: "var(--cream)", letterSpacing: "0.1em", background: "none", border: "none", cursor: "pointer" }}
+              style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--cream)", letterSpacing: "0.1em", background: "none", border: "none", cursor: "pointer" }}
             >
               <X size={16} />
               CLOSE

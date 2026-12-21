@@ -10,8 +10,8 @@ const IVORY   = "#f0ece0";
 const IVORY2  = "#e8e4d6";
 const DARK    = "#1a0506";
 const HEADING = "#2b1010";
-const BODY    = "rgba(43,16,16,0.65)";
-const MUTED   = "rgba(43,16,16,0.40)";
+const BODY    = "rgba(43,16,16,0.78)";
+const MUTED   = "rgba(43,16,16,0.78)";
 const GOLD    = "#c9a84c";
 const ACCENT  = "#8b3a3a";
 
@@ -26,7 +26,7 @@ const parkSponsors = [
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? `${ACCENT}90` : MUTED }}>
+    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? ACCENT : MUTED }}>
       {children}
     </span>
   );
@@ -109,7 +109,7 @@ export function VendorPage() {
                 <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "14px", fontStyle: "italic", color: IVORY, lineHeight: 1.7, marginBottom: "10px" }}>
                   "Part of the Park experience."
                 </p>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: `${ACCENT}80`, letterSpacing: "0.16em", textTransform: "uppercase" }}>Vendor Opportunity</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.16em", textTransform: "uppercase" }}>Vendor Opportunity</span>
               </motion.div>
             </motion.div>
 
@@ -149,7 +149,7 @@ export function VendorPage() {
                   {b.icon}
                 </div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 600, color: IVORY, lineHeight: 1.3, marginBottom: "10px" }}>{b.title}</h3>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.6)", lineHeight: 1.75 }}>{b.body}</p>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.75 }}>{b.body}</p>
               </motion.div>
             ))}
           </div>
@@ -200,10 +200,10 @@ export function VendorPage() {
                 Food Vendor Guidelines
               </h2>
               <div style={{ width: "48px", height: "2px", background: `${ACCENT}60`, borderRadius: "2px", marginTop: "16px", marginBottom: "28px" }} />
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.72)", lineHeight: 1.9, marginBottom: "20px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.9, marginBottom: "20px" }}>
                 Bring your delicious creations to the Park. Carolina Horse Park welcomes food vendors and food trucks to participate in our events and serve the equestrian community.
               </p>
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.72)", lineHeight: 1.9, marginBottom: "32px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.9, marginBottom: "32px" }}>
                 For questions about food vendor opportunities, please contact <strong style={{ color: IVORY }}>Cheryl Davis</strong> directly.
               </p>
               <a href="mailto:Cheryl@carolinahorsepark.com"
@@ -221,22 +221,22 @@ export function VendorPage() {
                 <div style={{ padding: "28px 32px", borderBottom: `1px solid ${ACCENT}15` }}>
                   <div className="flex items-center gap-3 mb-2">
                     <Truck size={18} color={ACCENT} />
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" }}>Food Trucks & Mobile Units</span>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" }}>Food Trucks & Mobile Units</span>
                   </div>
-                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.65)", lineHeight: 1.75 }}>
+                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.75 }}>
                     Food trucks and Mobile Food Units (MFU) are welcome at Carolina Horse Park events. All mobile food units must comply with applicable health and safety standards.
                   </p>
                 </div>
 
                 <div style={{ padding: "28px 32px", borderBottom: `1px solid ${ACCENT}15` }}>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}80`, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "12px" }}>Permit Requirement</div>
-                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.65)", lineHeight: 1.75 }}>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "12px" }}>Permit Requirement</div>
+                  <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.75 }}>
                     Food vendors operating from outside Hoke County are required to notify the <strong style={{ color: IVORY }}>Hoke County Environmental Health Specialist</strong> and obtain any required out-of-county permits prior to operating at the Park.
                   </p>
                 </div>
 
                 <div style={{ padding: "28px 32px" }}>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}80`, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "12px" }}>Vendor Types Welcome</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "12px" }}>Vendor Types Welcome</div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {["Local Artisans", "Equestrian Retailers", "Food Vendors"].map((t) => (
                       <div key={t} className="flex items-center gap-2 px-3 py-2" style={{ background: `${ACCENT}10`, border: `1px solid ${ACCENT}25`, borderRadius: "6px" }}>

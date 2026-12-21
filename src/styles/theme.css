@@ -59,8 +59,8 @@
   --search-bg: rgba(20, 32, 25, 0.98);
   --scrim-bg: rgba(6, 12, 8, 0.92);
   --nav-text: rgba(240, 235, 224, 0.88);
-  --nav-text-muted: rgba(240, 235, 224, 0.42);
-  --nav-text-dim: rgba(240, 235, 224, 0.55);
+  --nav-text-muted: rgba(240, 235, 224, 0.78);
+  --nav-text-dim: rgba(240, 235, 224, 0.78);
 }
 
 .light-theme {
@@ -75,7 +75,7 @@
   --secondary: #e4ede6;
   --secondary-foreground: #1a2b1f;
   --muted: #e2ddd0;
-  --muted-foreground: #5a7a62;
+  --muted-foreground: #3f5c48;
   --accent: #4a7c59;
   --accent-foreground: #f0ece0;
   --destructive: #c0392b;

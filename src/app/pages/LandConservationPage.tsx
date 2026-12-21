@@ -8,7 +8,7 @@ const BG      = "#f0ece0";
 const BG2     = "#e8e4d6";
 const DARK    = "#0d1f10";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
+const BODY    = "rgba(26,43,31,0.78)";
 const GOLD    = "#c9a84c";
 
 const imgHero    = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Screenshot-2026-09-18-at-12.53.46-PM.webp";
@@ -109,7 +109,7 @@ export function LandConservationPage() {
             ].map((s) => (
               <div key={s.label} className="p-6 text-center" style={{ background: "rgba(174,207,138,0.07)", border: `1px solid ${ACCENT}25`, borderRadius: "8px" }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "32px", fontWeight: 700, color: ACCENT, lineHeight: 1 }}>{s.value}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: "rgba(240,236,224,0.5)", marginTop: "8px", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", marginTop: "8px", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -121,7 +121,7 @@ export function LandConservationPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-start">
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: HEADING, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.5 }}>Restoration Project</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: HEADING, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.5 }}>Restoration Project</span>
               <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
                 Longleaf Pine on Carolina Horse Park
               </h2>
@@ -247,7 +247,7 @@ export function LandConservationPage() {
             </div>
 
             {/* Scroll hint — only visible on smaller screens */}
-            <p className="md:hidden mt-3" style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: BODY, opacity: 0.5, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+            <p className="md:hidden mt-3" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, opacity: 0.5, letterSpacing: "0.1em", textTransform: "uppercase" }}>
               ← scroll to explore →
             </p>
           </div>
@@ -262,7 +262,7 @@ export function LandConservationPage() {
               <img src={imgBurn} alt="Prescribed fire management" className="w-full object-cover" style={{ maxHeight: "400px" }} />
             </div>
             <div className="order-1 md:order-2">
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Fire Ecology</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Fire Ecology</span>
               <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>
                 The Role of Fire
               </h2>
@@ -281,7 +281,7 @@ export function LandConservationPage() {
       <section style={{ background: BG2, padding: "96px 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="max-w-2xl mb-14">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: HEADING, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.5 }}>Ecosystem Background</span>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: HEADING, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.5 }}>Ecosystem Background</span>
             <h2 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
               About the Longleaf Pine
             </h2>
@@ -301,7 +301,7 @@ export function LandConservationPage() {
                 className="p-6"
                 style={{ background: BG, borderRadius: "10px", border: `1px solid ${ACCENT}30` }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "34px", fontWeight: 700, color: HEADING, lineHeight: 1 }}>{f.stat}</div>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GOLD, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "4px", marginBottom: "10px" }}>{f.label}</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "4px", marginBottom: "10px" }}>{f.label}</div>
                 <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.65 }}>{f.detail}</p>
               </motion.div>
             ))}
@@ -331,7 +331,7 @@ export function LandConservationPage() {
           <div className="text-center mb-12">
             <Users size={24} color={ACCENT} style={{ margin: "0 auto 12px" }} />
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 700, color: "#f0ece0" }}>Conservation Partners</h2>
-            <p className="mt-3 max-w-xl mx-auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.6)", lineHeight: 1.7 }}>
+            <p className="mt-3 max-w-xl mx-auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>
               This restoration work is made possible through collaboration with organizations that bring expertise, resources, and shared commitment to the Sandhills landscape.
             </p>
           </div>
@@ -349,7 +349,7 @@ export function LandConservationPage() {
                   ) : (
                     <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", fontWeight: 600, color: "#f0ece0" }}>{p.name}</div>
                   )}
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.5)", marginTop: "3px" }}>{p.note}</div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", marginTop: "3px" }}>{p.note}</div>
                 </div>
               </div>
             ))}
@@ -392,7 +392,7 @@ export function LandConservationPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: HEADING, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.5 }}>Conservation Initiative</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: HEADING, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.5 }}>Conservation Initiative</span>
               <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
                 What Is FORCES?
               </h2>

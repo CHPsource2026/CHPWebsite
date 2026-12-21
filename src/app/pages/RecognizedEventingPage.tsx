@@ -51,14 +51,14 @@ function SlideshowHero() {
       <div className="relative max-w-7xl mx-auto px-8 md:px-16 py-14 flex flex-col justify-end" style={{ minHeight: "408px" }}>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
           <div className="inline-flex items-center gap-2 mb-4 px-3 py-1" style={{ background: `${ACCENT}22`, border: `1px solid ${ACCENT}55`, borderRadius: "4px" }}>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "#ffffff", letterSpacing: "0.2em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "#ffffff", letterSpacing: "0.2em", textTransform: "uppercase" }}>
               USEA Recognized Eventing
             </span>
           </div>
           <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 700, color: "#f0ebe0", lineHeight: 1.05, textShadow: "0 2px 20px rgba(0,0,0,0.4)" }}>
             Recognized Eventing
           </h1>
-          <p className="mt-3" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,235,224,0.65)", maxWidth: "520px", lineHeight: 1.6 }}>
+          <p className="mt-3" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,235,224,0.82)", maxWidth: "520px", lineHeight: 1.6 }}>
             Carolina Horse Park proudly hosts four premier USEA recognized events — plus the Carolina International — bringing world-class eventing to the North Carolina Sandhills.
           </p>
         </motion.div>
@@ -78,7 +78,7 @@ function SlideshowHero() {
     </div>
   );
 }
-const BODY = "rgba(26,43,31,0.65)";
+const BODY = "rgba(26,43,31,0.78)";
 const CARD = "#ffffff";
 const BORDER = `${ACCENT}35`;
 
@@ -141,7 +141,7 @@ export function RecognizedEventingPage() {
 
         {/* Intro + events */}
         <div className="mb-20">
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Treehouse Event Series · Carolina Horse Park
           </span>
           <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.15 }}>
@@ -179,7 +179,7 @@ export function RecognizedEventingPage() {
                 )}
                 <div className="flex items-center gap-2">
                   <Calendar size={12} color={ACCENT} />
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.1em", textTransform: "uppercase" }}>{ev.month}</span>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.1em", textTransform: "uppercase" }}>{ev.month}</span>
                 </div>
               </motion.div>
             ))}
@@ -189,7 +189,7 @@ export function RecognizedEventingPage() {
         {/* Winners */}
         <div className="mb-20">
           <div className="p-10 md:p-14" style={{ background: HEADING, borderRadius: "10px" }}>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.8 }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.8 }}>
               2026 Season
             </span>
             <h2 className="mt-3 mb-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2 }}>
@@ -211,8 +211,8 @@ export function RecognizedEventingPage() {
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.4rem", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2, marginBottom: "4px" }}>
                     {award.horse}{award.score && <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.9rem", color: GOLD, marginLeft: "10px" }}>{award.score}</span>}
                   </div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.6)", marginTop: "8px" }}>Rider: <span style={{ color: "rgba(240,236,224,0.85)" }}>{award.rider}</span></div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.6)" }}>Owner: <span style={{ color: "rgba(240,236,224,0.85)" }}>{award.owner}</span></div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)", marginTop: "8px" }}>Rider: <span style={{ color: "rgba(240,236,224,0.85)" }}>{award.rider}</span></div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "rgba(240,236,224,0.82)" }}>Owner: <span style={{ color: "rgba(240,236,224,0.85)" }}>{award.owner}</span></div>
                 </motion.div>
               ))}
             </div>
@@ -251,10 +251,10 @@ export function RecognizedEventingPage() {
                   <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                     {cat.places.map((p) => (
                       <div key={p.place} style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-                        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GOLD, minWidth: "28px", paddingTop: "2px" }}>{p.place}</span>
+                        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, minWidth: "28px", paddingTop: "2px" }}>{p.place}</span>
                         <div>
                           <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", fontWeight: 600, color: "#f0ece0", lineHeight: 1.3 }}>{p.rider}</div>
-                          <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.5)", fontStyle: "italic" }}>{p.horse}</div>
+                          <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)", fontStyle: "italic" }}>{p.horse}</div>
                         </div>
                       </div>
                     ))}
@@ -267,7 +267,7 @@ export function RecognizedEventingPage() {
 
         {/* Sponsors */}
         <div className="mb-16">
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Series Sponsors
           </span>
           <h2 className="mt-2 mb-8" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 700, color: HEADING }}>

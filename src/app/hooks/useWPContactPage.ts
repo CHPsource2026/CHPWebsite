@@ -20,6 +20,7 @@ export interface ContactFormSubmission {
   message: string;
   website?: string;
   turnstileToken: string;
+  newsletter: boolean;
 }
 
 export interface ContactFormSubmitResult {
@@ -153,6 +154,7 @@ export async function submitWPContactForm(
         message: submission.message,
         website: submission.website ?? "",
         turnstileToken: submission.turnstileToken,
+        newsletter: submission.newsletter,
       },
     });
 
