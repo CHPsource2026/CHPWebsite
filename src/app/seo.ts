@@ -1,4 +1,13 @@
 import { competitorEvents, getEventBySlug, type CompetitorEvent, type EventSpectatorOffer } from "./data/eventsData";
+import {
+  competitorFaqs,
+  contactFaqs,
+  pageFaqAnswer,
+  visitFaqs,
+  volunteerFaqs,
+  type PageFaq,
+  type VisitFaq,
+} from "./data/faqs";
 
 export const SITE_ORIGIN = "https://carolinahorsepark.com";
 
@@ -290,9 +299,43 @@ const VENUE_JSON_LD = {
   },
 };
 
+function faqEntities(faqs: Array<VisitFaq | PageFaq>): Record<string, unknown>[] {
+  return faqs.map((faq) => {
+    const question = "question" in faq ? faq.question : faq.q;
+    const answer = "answer" in faq ? faq.answer : pageFaqAnswer(faq);
+    return {
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    };
+  });
+}
+
+function faqJsonLd(pathname: string, faqs: Array<VisitFaq | PageFaq>): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url: canonicalUrl(pathname),
+    mainEntity: faqEntities(faqs),
+  };
+}
+
+const FAQ_JSON_LD: Record<string, Array<VisitFaq | PageFaq>> = {
+  "/visit": visitFaqs,
+  "/visit/faq": visitFaqs,
+  "/contact": contactFaqs,
+  "/competitors": competitorFaqs,
+  "/support/volunteer": volunteerFaqs,
+};
+
 export function jsonLdForPath(pathname: string): Record<string, unknown> | null {
   const path = canonicalPath(pathname);
   if (path === "/") return VENUE_JSON_LD;
+  const faqs = FAQ_JSON_LD[path];
+  if (faqs) return faqJsonLd(path, faqs);
   const slug = path.startsWith("/events/") ? path.slice("/events/".length) : "";
   if (!slug || slug.includes("/")) return null;
   const event = getEventBySlug(slug);
