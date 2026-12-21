@@ -127,9 +127,9 @@ const prominentEventTiles = [
 
 const spectatorHighlights = [
   { title: "Kid's Zone",          desc: "Family-friendly activities and entertainment for young equestrian fans.",          img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/20250315-KidsZone.SettersRunCarolinaInternationalatCarolinaHorseParkon098459.webp", imgAlt: "Kids Zone at the Carolina International",               imgPos: "center 30%" },
-  { title: "Awards Ceremony",     desc: "Celebrate the champions of the CCI4* and HT divisions.",                          img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Awards.webp",                                                                     imgAlt: "Awards Ceremony at the Carolina International CCI4*",   imgPos: "center 30%" },
+  { title: "FEI Awards Ceremony", desc: "Celebrate the Champions of our CCI*1, CCI2*, *CCI3* and CCI4* divisions. FEI Awards Ceremony sponsored by First Citizens Bank.", img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Awards.webp", imgAlt: "Awards Ceremony at the Carolina International CCI4*", imgPos: "center 30%" },
   { title: "Cross Country & Show Jump Sponsorships", desc: "Support the Carolina International through Cross Country and Show Jump sponsorship opportunities.", img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/IMG_3988-2.webp", imgAlt: "Cross Country and Show Jump sponsorships at the Carolina International", imgPos: "center 50%", btnLabel: "View Sponsorship Opportunities", btnHref: "https://pci.jotform.com/form/262384385948170" },
-  { title: "Explore Our Grounds", desc: "Grounds map and schedule available to download — plan your full weekend.",         img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/20250314-DanaCookeridingFEQuattroinCCI4-SCarolinaInternationalatCarolinaHorsePark.16.jpg", imgAlt: "Rider competing at the Carolina International CCI4*", imgPos: "center 30%" },
+  { title: "Explore Our Grounds", desc: "Grounds map and schedule available to download — plan your full weekend.",         img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/20250314-DanaCookeridingFEQuattroinCCI4-SCarolinaInternationalatCarolinaHorsePark.16.jpg", imgAlt: "Rider competing at the Carolina International CCI4*", imgPos: "center 30%", btnLabel: "Interactive Facilities Map", btnHref: "/visit/interactive-facilities-map" },
   { title: "Up-Close Action",     desc: "Dressage, Show Jumping & Cross Country from spectator-friendly vantage points.",  img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Upclose-Action.webp",                                                              imgAlt: "Horse and rider jumping at the Carolina International",  imgPos: "center 20%" },
   { title: "Get Media Credentials", desc: "Apply for media credentials to cover the Carolina International. Application coming soon!", img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Screenshot-2026-09-28-at-1.55.51-PM.webp", imgAlt: "Media camera operator at the Carolina International", imgPos: "center 50%" },
 ];
@@ -577,18 +577,18 @@ export function CarolinaInternationalPage() {
                 </div>
                 <div className="p-5 flex flex-col flex-1">
                   <div className="mb-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: HEADING }}>{h.title}</div>
-                  <p className={(h as any).btnHref ? "mb-4" : ""} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>{h.desc}</p>
-                  {(h as any).btnHref && (
+                  <p className={h.btnHref ? "mb-4" : ""} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>{h.desc}</p>
+                  {h.btnHref && (
                     <a
-                      href={(h as any).btnHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 self-start mt-auto transition-all duration-200"
-                      style={{ ...btnPrimary, padding: "10px 20px", fontSize: "13px", textDecoration: "none" }}
+                      href={h.btnHref}
+                      target={h.btnHref.startsWith("/") ? undefined : "_blank"}
+                      rel={h.btnHref.startsWith("/") ? undefined : "noopener noreferrer"}
+                      className="inline-flex min-h-11 max-w-full items-center gap-2 self-start mt-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f] motion-safe:transition-colors"
+                      style={{ ...btnPrimary, padding: "10px 20px", fontSize: "14px" }}
                       onMouseEnter={(e) => applyBtnHover(e.currentTarget as HTMLElement, true)}
                       onMouseLeave={(e) => applyBtnLeave(e.currentTarget as HTMLElement, true)}
                       onMouseDown={(e) => applyBtnActive(e.currentTarget as HTMLElement)}>
-                      {(h as any).btnLabel} <ExternalLink size={11} />
+                      {h.btnLabel} {h.btnHref.startsWith("/") ? <ChevronRight size={14} className="shrink-0" aria-hidden="true" /> : <ExternalLink size={11} className="shrink-0" aria-hidden="true" />}
                     </a>
                   )}
                 </div>
