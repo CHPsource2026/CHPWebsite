@@ -722,21 +722,20 @@ export function CarolinaInternationalPage() {
               ))}
             </div>
 
-            {/* Course walk photos */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="overflow-hidden" style={{ borderRadius: "8px", height: "220px" }}>
+            {/* Horse and rider photos */}
+            <div className="grid items-start gap-4 sm:grid-cols-[4fr_9fr]">
+              <div className="mx-auto aspect-[2/3] w-full max-w-xs overflow-hidden rounded-lg sm:max-w-none">
                 <ImageWithFallback
                   src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CI6B2340.webp"
-                  alt="Riders walking the show jumping course at the Carolina International"
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 30%" }}
+                  alt="Rider in a navy coat on a chestnut horse at the Carolina International"
+                  className="h-full w-full object-contain"
                 />
               </div>
-              <div className="overflow-hidden" style={{ borderRadius: "8px", height: "220px" }}>
+              <div className="aspect-[3/2] overflow-hidden rounded-lg">
                 <ImageWithFallback
                   src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CIS_4853.webp"
-                  alt="Competitors walking the course with vendor tents in the background"
-                  className="w-full h-full object-cover"
+                  alt="Rider in a wide-brimmed hat on a chestnut horse at the Carolina International"
+                  className="h-full w-full object-contain"
                 />
               </div>
             </div>
