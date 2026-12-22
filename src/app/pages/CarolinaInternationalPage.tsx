@@ -443,7 +443,7 @@ export function CarolinaInternationalPage() {
       </div>
 
       {/* ── Intro ── */}
-      <section className="py-16" style={{ background: BG }}>
+      <section className="pt-16 pb-8" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16 grid md:grid-cols-2 gap-16 items-center">
           <div>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.2em", textTransform: "uppercase" }}>The Premier Event</span>
@@ -492,7 +492,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           01 — SPECTATOR INFORMATION (moved above competitor)
       ══════════════════════════════════════════ */}
-      <section className="pt-20 pb-8" style={{ background: BG2 }}>
+      <section className="py-8" style={{ background: BG2 }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <SectionHeading
             eyebrow="For Spectators"
