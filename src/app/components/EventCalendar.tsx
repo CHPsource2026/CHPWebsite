@@ -228,7 +228,7 @@ interface EventCalendarProps {
 
 export const schedule2027: { month: string; events: { date: string; name: string; type: string; note?: string }[] }[] = [
   { month: "January 2027", events: [
-    { date: "Jan 9",  name: "Pipe Opener I",         type: "Equine Schooling" },
+    { date: "Jan 16", name: "Pipe Opener I",         type: "Equine Schooling" },
   ]},
   { month: "February 2027", events: [
     { date: "Feb 13", name: "Pipe Opener II",                    type: "Equine Schooling" },
