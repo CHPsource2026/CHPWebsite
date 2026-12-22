@@ -238,10 +238,10 @@ export function WarHorsePage() {
       {/* ── Presented-by editorial strip ───────────────────────────────────────── */}
       <PresentedByStrip />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-y-12 px-6 py-10 md:gap-y-16 md:px-16 md:py-12">
 
             {/* Logo + intro */}
-            <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
                 <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                   Presented by Foundation Equine Clinic
@@ -272,8 +272,20 @@ export function WarHorsePage() {
               </motion.div>
             </div>
 
+            {/* Highlights */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
+              {highlights.map((h, i) => (
+                <motion.div key={h.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.07 }} viewport={{ once: true }}
+                  className="min-w-0 p-5 lg:p-3" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px", boxShadow: "0 2px 12px rgba(26,43,31,0.05)" }}>
+                  <div className="w-10 h-10 flex items-center justify-center mb-4" style={{ background: `${ACCENT}15`, borderRadius: "6px" }}>{h.icon}</div>
+                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 600, color: HEADING, marginBottom: "6px" }}>{h.title}</div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.6 }}>{h.desc}</div>
+                </motion.div>
+              ))}
+            </div>
+
             {/* ── 2026 Award Winners ── */}
-            <section className="mb-20" aria-labelledby="whes-award-winners">
+            <section aria-labelledby="whes-award-winners">
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -357,7 +369,7 @@ export function WarHorsePage() {
             </section>
 
             {/* ── WHES Leaderboards ── */}
-            <div className="mb-20">
+            <div>
               <h2 className="mb-8" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING }}>
                 WHES Leaderboards
               </h2>
@@ -425,7 +437,7 @@ export function WarHorsePage() {
             </div>
 
             {/* ── Upcoming War Horse Events ── */}
-            <div className="mb-20">
+            <div>
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>2026 Season</span>
               <h2 className="mt-2 mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING }}>
                 Important Information for War Horse Competitors
@@ -485,20 +497,8 @@ export function WarHorsePage() {
 
             </div>
 
-            {/* Highlights */}
-            <div className="mb-20 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
-              {highlights.map((h, i) => (
-                <motion.div key={h.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.07 }} viewport={{ once: true }}
-                  className="min-w-0 p-5 lg:p-3" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px", boxShadow: "0 2px 12px rgba(26,43,31,0.05)" }}>
-                  <div className="w-10 h-10 flex items-center justify-center mb-4" style={{ background: `${ACCENT}15`, borderRadius: "6px" }}>{h.icon}</div>
-                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 600, color: HEADING, marginBottom: "6px" }}>{h.title}</div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.6 }}>{h.desc}</div>
-                </motion.div>
-              ))}
-            </div>
-
             {/* Contact + Official Media */}
-            <div className="grid md:grid-cols-2 gap-6 mb-20">
+            <div className="grid md:grid-cols-2 gap-6">
               <div className="p-8" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
                 <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Get In Touch</span>
                 <h3 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 600, color: HEADING }}>Contact the Show Office</h3>
@@ -576,7 +576,7 @@ export function WarHorsePage() {
               const logoSponsors = whesSponsors.filter(s => sponsorLogos[s.name]);
               const textSponsors = whesSponsors.filter(s => !sponsorLogos[s.name]);
               return (
-                <div className="mt-8 p-8" style={{ background: CARD, borderRadius: "10px", border: `1px solid ${BORDER}` }}>
+                <div className="p-8" style={{ background: CARD, borderRadius: "10px", border: `1px solid ${BORDER}` }}>
                   <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
                     Thank You To Our
                   </span>
