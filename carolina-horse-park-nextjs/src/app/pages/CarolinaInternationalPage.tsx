@@ -189,7 +189,7 @@ function GallerySection() {
   };
 
   return (
-    <section style={{ background: "#0a1a0e", padding: "96px 0" }}>
+    <section className="pt-8 pb-24" style={{ background: "#0a1a0e" }}>
       <div className="max-w-7xl mx-auto px-6 md:px-16">
         <motion.div
           className="mb-12"
@@ -443,7 +443,7 @@ export function CarolinaInternationalPage() {
       </div>
 
       {/* ── Intro ── */}
-      <section className="py-16" style={{ background: BG }}>
+      <section className="pt-16 pb-8" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16 grid md:grid-cols-2 gap-16 items-center">
           <div>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: DARK, letterSpacing: "0.2em", textTransform: "uppercase" }}>The Premier Event</span>
@@ -454,7 +454,7 @@ export function CarolinaInternationalPage() {
               The 2027 Carolina International CCI4* & HT is one of the most prestigious and highly anticipated events on the equestrian calendar, drawing elite riders from around the world to compete across three disciplines — Dressage, Show Jumping, and Cross Country.
             </p>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: BODY, lineHeight: 1.85 }}>
-              Held annually each March at the Carolina Horse Park in Raeford, North Carolina, the 2027 competition takes place March 18–21 and offers world-class eventing at the CCI4* level alongside national competition for training through advanced levels.
+              Held annually each March at the Carolina Horse Park in Raeford, North Carolina, the 2027 competition takes place March 18–21 and offers world-class eventing from the CCI1* through CCI4* level alongside national competition for training through advanced levels.
             </p>
           </div>
           <div>
@@ -468,19 +468,18 @@ export function CarolinaInternationalPage() {
               </div>
               <div className="overflow-hidden" style={{ borderRadius: "8px", height: "210px" }}>
                 <ImageWithFallback
-                  src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/20250314-code.CarolinaInternationalatCarolinaHorseParkon2025-03-14.094155.webp"
-                  alt="Riders walking the show jumping course at the Carolina International"
+                  src="/assets/carolina-international-water-jump.webp"
+                  alt="A rider in a red helmet and a horse clearing a cross-country water jump"
                   className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 30%" }}
+                  style={{ objectPosition: "60% center" }}
                 />
               </div>
             </div>
-            <div className="overflow-hidden" style={{ borderRadius: "8px", height: "170px" }}>
+            <div className="h-[200px] overflow-hidden" style={{ borderRadius: "8px" }}>
               <ImageWithFallback
                 src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CarolinaInternational-087333.webp"
-                alt="Competition action at the Carolina International"
-                className="w-full h-full object-cover"
-                style={{ objectPosition: "center 30%" }}
+                alt="Two riders walking the course at the Carolina International"
+                className="w-full h-full object-cover object-top"
               />
             </div>
           </div>
@@ -493,7 +492,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           01 — SPECTATOR INFORMATION (moved above competitor)
       ══════════════════════════════════════════ */}
-      <section className="py-20" style={{ background: BG2 }}>
+      <section className="py-8" style={{ background: BG2 }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <SectionHeading
             eyebrow="For Spectators"
@@ -699,7 +698,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           02 — COMPETITOR INFORMATION (moved below spectator)
       ══════════════════════════════════════════ */}
-      <section className="py-20" style={{ background: BG }}>
+      <section className="py-8" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <SectionHeading
             eyebrow="For Competitors"
@@ -714,32 +713,29 @@ export function CarolinaInternationalPage() {
               {healthRequirements.map((req, i) => (
                 <motion.div key={req.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
                   className="p-6" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", borderTop: `3px solid ${ACCENT}` }}>
-                  <div className="w-9 h-9 flex items-center justify-center mb-4" style={{ background: `${ACCENT}15`, borderRadius: "8px" }}>
-                    <Shield size={16} color={ACCENT} />
+                  <div className="mb-3 flex items-center gap-3">
+                    <div className="flex size-9 shrink-0 items-center justify-center" style={{ background: `${ACCENT}15`, borderRadius: "8px" }}>
+                      <Shield size={16} color={ACCENT} aria-hidden="true" />
+                    </div>
+                    <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: HEADING }}>{req.title}</h4>
                   </div>
-                  <div className="mb-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: HEADING }}>{req.title}</div>
                   <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>{req.desc}</p>
                 </motion.div>
               ))}
             </div>
 
-            {/* Course walk photos */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="overflow-hidden" style={{ borderRadius: "8px", height: "220px" }}>
-                <ImageWithFallback
-                  src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CI6B2340.webp"
-                  alt="Riders walking the show jumping course at the Carolina International"
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 30%" }}
-                />
-              </div>
-              <div className="overflow-hidden" style={{ borderRadius: "8px", height: "220px" }}>
-                <ImageWithFallback
-                  src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CIS_4853.webp"
-                  alt="Competitors walking the course with vendor tents in the background"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            {/* Horse and rider photos */}
+            <div className="grid grid-cols-2 items-start gap-3 md:grid-cols-[4fr_9fr_4fr_9fr] md:gap-4">
+              {[
+                { src: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CI6B2340.webp", alt: "Rider in a navy coat on a chestnut horse at the Carolina International", portrait: true },
+                { src: "/assets/carolina-international-show-jump.webp", alt: "Rider in a red coat clearing a show jump on a dark horse", portrait: false },
+                { src: "/assets/carolina-international-water-run.webp", alt: "Horse and rider splashing through water on the cross-country course", portrait: true },
+                { src: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Sara_Schulman.aCIS_6622.webp", alt: "Horse and rider clearing a wooden fence on the Carolina International cross-country course", portrait: false },
+              ].map(({ src, alt, portrait }) => (
+                <div key={src} className={`w-full overflow-hidden rounded-lg ${portrait ? "aspect-[2/3]" : "order-last aspect-[3/2] md:order-none"}`}>
+                  <ImageWithFallback src={src} alt={alt} className="h-full w-full object-contain" />
+                </div>
+              ))}
             </div>
           </div>
 
@@ -754,6 +750,7 @@ export function CarolinaInternationalPage() {
               </div>
               <p className="mb-4" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.8 }}>
                 Carolina Horse Park offers <strong style={{ color: HEADING }}>192 permanent stalls</strong> with ventilation and sturdy construction. Wash racks, water access, and spacious grounds are available close to competition arenas and cross-country courses.
+                {" "}We are proud to offer FEI Stabling options in addition to our permanent stabling.
               </p>
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>
                 Stabling Manager: <strong style={{ color: HEADING }}>To Be Announced.</strong>
@@ -840,57 +837,9 @@ export function CarolinaInternationalPage() {
       </section>
 
       {/* ══════════════════════════════════════════
-          REACH & MEDIA METRICS
-      ══════════════════════════════════════════ */}
-      <section className="py-16" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
-        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `radial-gradient(ellipse at 70% 50%, ${ACCENT}10 0%, transparent 60%)` }} />
-        <div className="relative max-w-7xl mx-auto px-6 md:px-16">
-          <div className="text-center mb-10">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" }}>Our Reach</span>
-            <h2 className="mt-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 2.8vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>
-              The Audience You'll Connect With
-            </h2>
-          </div>
-          {/* Demographics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
-            {[
-              { value: "$215k+", label: "Avg. Competitor Household Income", sub: "vs. national avg ~$60k–$83k" },
-              { value: "3–5 Days", label: "Average On-Site Dwell Time", sub: "competitors, grooms & support teams" },
-              { value: "$460k+", label: "Median Home Value, Primary Visitor Base", sub: "Pinehurst / Southern Pines corridor" },
-              { value: "40+", label: "Weeks of Activity Per Year", sub: "192 permanent stalls, $3.5M annual revenue" },
-            ].map((stat, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
-                className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${GOLD}40`, borderTop: `3px solid ${GOLD}`, borderRadius: "10px" }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: GOLD, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.sub}</div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Media reach */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { value: "94,000", label: "Annual Visits", desc: "~2.7 visitors per competitor, across 42 competition weeks" },
-              { value: "21,000", label: "Social Media Followers", desc: "Our influencers have a reach to millions!" },
-              { value: "6,600", label: "Email Newsletter Subscribers", desc: "Direct inbox access to our most engaged community members" },
-              { value: "72,000", label: "Website Visits", desc: "Interactive brand engagement" },
-            ].map((stat, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
-                className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${ACCENT}50`, borderTop: `3px solid ${ACCENT}`, borderRadius: "10px" }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: ACCENT, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.desc}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
           03 — SPONSORSHIP INFORMATION
       ══════════════════════════════════════════ */}
-      <section className="py-20" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
+      <section className="pt-8 pb-6" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(circle at 30% 60%, ${ACCENT}08 0%, transparent 55%)`, pointerEvents: "none" }} />
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-start">
@@ -904,7 +853,7 @@ export function CarolinaInternationalPage() {
               </p>
 
               {/* Setters' Run Farm sign photo */}
-              <div className="mb-8 overflow-hidden" style={{ borderRadius: "10px", height: "260px" }}>
+              <div className="overflow-hidden" style={{ borderRadius: "10px", height: "260px" }}>
                 <ImageWithFallback
                   src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CarolinaInternational-096421-Copy1.webp"
                   alt="Two attendees pose in front of the Setters' Run Farm Carolina International sign"
@@ -913,30 +862,6 @@ export function CarolinaInternationalPage() {
                 />
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a
-                  href="https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/CHP-Brand-Partnerships-2.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 transition-all duration-200"
-                  style={{ ...btnPrimary, textDecoration: "none" }}
-                  onMouseEnter={(e) => applyBtnHover(e.currentTarget as HTMLElement, true)}
-                  onMouseLeave={(e) => applyBtnLeave(e.currentTarget as HTMLElement, true)}
-                  onMouseDown={(e) => applyBtnActive(e.currentTarget as HTMLElement)}>
-                  CHP Brand Sponsorships <ExternalLink size={11} />
-                </a>
-                <a
-                  href="https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/Carolina-International-Sponsorships-2.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 transition-all duration-200"
-                  style={{ ...btnPrimary, textDecoration: "none" }}
-                  onMouseEnter={(e) => applyBtnHover(e.currentTarget as HTMLElement, true)}
-                  onMouseLeave={(e) => applyBtnLeave(e.currentTarget as HTMLElement, true)}
-                  onMouseDown={(e) => applyBtnActive(e.currentTarget as HTMLElement)}>
-                  2027 CI Sponsorship Opportunities <ExternalLink size={11} />
-                </a>
-              </div>
             </div>
 
             {/* Contact cards */}
@@ -990,7 +915,74 @@ export function CarolinaInternationalPage() {
                   ))}
                 </ul>
               </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: "CHP Brand Sponsorships", href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/CHP-Brand-Partnerships-2.pdf" },
+                  { label: "2027 CI Sponsorship Opportunities", href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/Carolina-International-Sponsorships-2.pdf" },
+                ].map(({ label, href }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 max-w-full items-center gap-2 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:transition-colors"
+                    style={{ ...btnPrimary, fontSize: "14px", letterSpacing: "0.03em" }}
+                    onMouseEnter={(e) => applyBtnHover(e.currentTarget, true)}
+                    onMouseLeave={(e) => applyBtnLeave(e.currentTarget, true)}
+                    onMouseDown={(e) => applyBtnActive(e.currentTarget)}>
+                    {label} <ExternalLink size={11} className="shrink-0" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          REACH & MEDIA METRICS
+      ══════════════════════════════════════════ */}
+      <section className="pt-6 pb-8" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
+        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `radial-gradient(ellipse at 70% 50%, ${ACCENT}10 0%, transparent 60%)` }} />
+        <div className="relative max-w-7xl mx-auto px-6 md:px-16">
+          <div className="text-center mb-10">
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" }}>Our Reach</span>
+            <h2 className="mt-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 2.8vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>
+              The Audience You'll Connect With
+            </h2>
+          </div>
+          {/* Demographics */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+            {[
+              { value: "$215k+", label: "Avg. Competitor Household Income", sub: "vs. national avg ~$60k–$83k" },
+              { value: "3–5 Days", label: "Average On-Site Dwell Time", sub: "competitors, grooms & support teams" },
+              { value: "$460k+", label: "Median Home Value, Primary Visitor Base", sub: "Pinehurst / Southern Pines corridor" },
+              { value: "40+", label: "Weeks of Activity Per Year", sub: "192 permanent stalls, $3.5M annual revenue" },
+            ].map((stat, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
+                className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${GOLD}40`, borderTop: `3px solid ${GOLD}`, borderRadius: "10px" }}>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: GOLD, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.sub}</div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Media reach */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { value: "45,000", label: "Annual Visits", desc: "~2.7 visitors per competitor, across 42 competition weeks" },
+              { value: "21,000", label: "Social Media Followers", desc: "Our influencers have a reach to millions!" },
+              { value: "6,600", label: "Email Newsletter Subscribers", desc: "Direct inbox access to our most engaged community members" },
+              { value: "72,000", label: "Website Visits", desc: "Interactive brand engagement" },
+            ].map((stat, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
+                className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${ACCENT}50`, borderTop: `3px solid ${ACCENT}`, borderRadius: "10px" }}>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: ACCENT, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.desc}</div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
