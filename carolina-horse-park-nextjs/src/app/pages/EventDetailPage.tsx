@@ -320,6 +320,15 @@ export function EventDetailPage() {
                   <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.75, margin: 0 }}>
                     {event.charitableFeature.description}
                   </p>
+                  {event.charitableFeature.detailsLink && (
+                    <a
+                      href={event.charitableFeature.detailsLink.href}
+                      className="mt-2 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+                      style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}
+                    >
+                      {event.charitableFeature.detailsLink.label}
+                    </a>
+                  )}
                 </div>
               </section>
             )}
@@ -687,6 +696,21 @@ export function EventDetailPage() {
                       <Mail size={11} color={ACCENT} /> {event.secretary.email}
                     </a>
                   )}
+                </div>
+              )}
+
+              {event.officialPhotographer && (
+                <div style={sideCard}>
+                  <p className="text-sm" style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>
+                    {event.officialPhotographer.label} -{" "}
+                    <a
+                      href={event.officialPhotographer.website}
+                      className="inline-flex min-h-11 items-center rounded-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+                      style={{ color: HEADING }}
+                    >
+                      {event.officialPhotographer.name}
+                    </a>
+                  </p>
                 </div>
               )}
 
