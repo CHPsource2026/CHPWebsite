@@ -713,10 +713,12 @@ export function CarolinaInternationalPage() {
               {healthRequirements.map((req, i) => (
                 <motion.div key={req.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
                   className="p-6" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", borderTop: `3px solid ${ACCENT}` }}>
-                  <div className="w-9 h-9 flex items-center justify-center mb-4" style={{ background: `${ACCENT}15`, borderRadius: "8px" }}>
-                    <Shield size={16} color={ACCENT} />
+                  <div className="mb-3 flex items-center gap-3">
+                    <div className="flex size-9 shrink-0 items-center justify-center" style={{ background: `${ACCENT}15`, borderRadius: "8px" }}>
+                      <Shield size={16} color={ACCENT} aria-hidden="true" />
+                    </div>
+                    <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: HEADING }}>{req.title}</h4>
                   </div>
-                  <div className="mb-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: HEADING }}>{req.title}</div>
                   <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>{req.desc}</p>
                 </motion.div>
               ))}
