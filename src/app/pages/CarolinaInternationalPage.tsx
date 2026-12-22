@@ -126,7 +126,21 @@ const prominentEventTiles = [
 ];
 
 const spectatorHighlights = [
-  { title: "Kid's Zone",          desc: "Family-friendly activities and entertainment for young equestrian fans.",          img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/20250315-KidsZone.SettersRunCarolinaInternationalatCarolinaHorseParkon098459.webp", imgAlt: "Kids Zone at the Carolina International",               imgPos: "center 30%" },
+  {
+    title: "The Better & Better / J. Michael Plumb Award",
+    desc: "Celebrating Horsemanship, Partnership & Potential",
+    details: [
+      "Presented annually at the Carolina International CCI & Horse Trial",
+      "Inaugural Award | March 18–21, 2027",
+      "Available for 3* and 4* Eventers",
+    ],
+    img: "/assets/j-michael-plumb-award.jpg",
+    imgAlt: "A rider and gray horse clearing a timber cross-country fence",
+    imgPos: "center",
+    containImage: true,
+    btnLabel: "Read the Award Announcement",
+    btnHref: "/about/news-media#plumb-award",
+  },
   { title: "FEI Awards Ceremony", desc: "Celebrate the Champions of our CCI*1, CCI2*, *CCI3* and CCI4* divisions. FEI Awards Ceremony sponsored by First Citizens Bank.", img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Awards.webp", imgAlt: "Awards Ceremony at the Carolina International CCI4*", imgPos: "center 30%" },
   { title: "Cross Country & Show Jump Sponsorships", desc: "Support the Carolina International through Cross Country and Show Jump sponsorship opportunities.", img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/IMG_3988-2.webp", imgAlt: "Cross Country and Show Jump sponsorships at the Carolina International", imgPos: "center 50%", btnLabel: "View Sponsorship Opportunities", btnHref: "https://pci.jotform.com/form/262384385948170" },
   { title: "Explore Our Grounds", desc: "Grounds map and schedule available to download — plan your full weekend.",         img: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/20250314-DanaCookeridingFEQuattroinCCI4-SCarolinaInternationalatCarolinaHorsePark.16.jpg", imgAlt: "Rider competing at the Carolina International CCI4*", imgPos: "center 30%", btnLabel: "Interactive Facilities Map", btnHref: "/visit/interactive-facilities-map" },
@@ -566,17 +580,22 @@ export function CarolinaInternationalPage() {
             {spectatorHighlights.map((h, i) => (
               <motion.div key={h.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.07 }} viewport={{ once: true }}
                 className="overflow-hidden flex flex-col" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px" }}>
-                <div style={{ height: "210px", overflow: "hidden", flexShrink: 0 }}>
+                <div style={{ height: "210px", overflow: "hidden", flexShrink: 0, background: h.containImage ? "#0d1f10" : undefined }}>
                   <ImageWithFallback
                     src={h.img}
                     alt={h.imgAlt}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${h.containImage ? "object-contain" : "object-cover"}`}
                     style={{ objectPosition: h.imgPos }}
                   />
                 </div>
                 <div className="p-5 flex flex-col flex-1">
                   <div className="mb-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: HEADING }}>{h.title}</div>
-                  <p className={h.btnHref ? "mb-4" : ""} style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>{h.desc}</p>
+                  <p className={h.details ? "mb-2 font-semibold" : h.btnHref ? "mb-4" : ""} style={{ fontFamily: "'Outfit', sans-serif", fontSize: h.details ? "14px" : "13px", color: h.details ? HEADING : BODY, lineHeight: 1.7 }}>{h.desc}</p>
+                  {h.details && (
+                    <div className={`space-y-1 text-sm leading-relaxed${h.btnHref ? " mb-4" : ""}`} style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>
+                      {h.details.map(detail => <p key={detail}>{detail}</p>)}
+                    </div>
+                  )}
                   {h.btnHref && (
                     <a
                       href={h.btnHref}

@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { CalendarDays, ExternalLink, Mail, Newspaper } from "lucide-react";
 import { SubPageHero } from "../components/SubPageHero";
 import { PageIntroBlock } from "../components/PageIntroBlock";
+import { PlumbAwardAnnouncement } from "../components/PlumbAwardAnnouncement";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
 
 const ARTICLE_URL = "https://eventingnation.com/tuesday-news-notes-from-kentucky-performance-products-194/";
@@ -53,6 +54,8 @@ export function NewsMediaPage() {
         tagline="Stories from the Park — and from the publications that cover our community"
         accentColor={ACCENT}
       />
+
+      <PlumbAwardAnnouncement />
 
       <section style={{ background: BG, padding: "64px 0 96px" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
