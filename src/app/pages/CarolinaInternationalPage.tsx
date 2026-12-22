@@ -725,13 +725,14 @@ export function CarolinaInternationalPage() {
             </div>
 
             {/* Horse and rider photos */}
-            <div className="mx-auto grid max-w-xs grid-cols-2 items-start gap-3 sm:max-w-[42rem] sm:grid-cols-[4fr_9fr_4fr]">
+            <div className="grid grid-cols-2 items-start gap-3 md:grid-cols-[4fr_9fr_4fr_9fr] md:gap-4">
               {[
                 { src: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CI6B2340.webp", alt: "Rider in a navy coat on a chestnut horse at the Carolina International", portrait: true },
                 { src: "/assets/carolina-international-show-jump.webp", alt: "Rider in a red coat clearing a show jump on a dark horse", portrait: false },
                 { src: "/assets/carolina-international-water-run.webp", alt: "Horse and rider splashing through water on the cross-country course", portrait: true },
+                { src: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Sara_Schulman.aCIS_6622.webp", alt: "Horse and rider clearing a wooden fence on the Carolina International cross-country course", portrait: false },
               ].map(({ src, alt, portrait }) => (
-                <div key={src} className={`w-full overflow-hidden rounded-lg ${portrait ? "aspect-[2/3]" : "order-last col-span-2 aspect-[3/2] sm:order-none sm:col-span-1"}`}>
+                <div key={src} className={`w-full overflow-hidden rounded-lg ${portrait ? "aspect-[2/3]" : "order-last aspect-[3/2] md:order-none"}`}>
                   <ImageWithFallback src={src} alt={alt} className="h-full w-full object-contain" />
                 </div>
               ))}
