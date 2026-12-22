@@ -107,16 +107,10 @@ function WinnersList({ winners }: { winners: AwardWinner[] }) {
       {winners.map((winner, index) => (
         <li
           key={`${winner.place}-${winner.recipient}`}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "64px 1fr",
-            gap: "12px",
-            alignItems: "baseline",
-            padding: "10px 0",
-            borderTop: index === 0 ? "none" : `1px solid ${BORDER}`,
-          }}
+          className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-x-3 py-2.5 xl:grid-cols-[3.5rem_minmax(0,1fr)] xl:gap-x-2 xl:py-1.5"
+          style={{ borderTop: index === 0 ? "none" : `1px solid ${BORDER}` }}
         >
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", fontWeight: 700, color: ACCENT, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", fontWeight: 700, color: ACCENT, letterSpacing: "0.08em", textTransform: "uppercase" }}>
             {winner.place}
           </span>
           <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.55 }}>
@@ -139,7 +133,7 @@ function AwardPanel({ eyebrow, title, children, className = "" }: { eyebrow?: st
       style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", boxShadow: "0 3px 16px rgba(26,43,31,0.06)" }}
     >
       {eyebrow && (
-        <span style={{ display: "block", marginBottom: "7px", fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase" }}>
+        <span style={{ display: "block", marginBottom: "7px", fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase" }}>
           {eyebrow}
         </span>
       )}
@@ -310,7 +304,7 @@ export function WarHorsePage() {
                 </div>
               </motion.div>
 
-              <div className="mb-5 grid grid-cols-1 gap-4 lg:grid-cols-3 [&>article]:min-w-0 [&>article]:p-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 [&>article]:min-w-0 [&>article]:p-4">
                 <AwardPanel eyebrow="Second Chance Award" title="Second Chance Award Winners">
                   <WinnersList winners={secondChanceWinners} />
                 </AwardPanel>
@@ -345,16 +339,14 @@ export function WarHorsePage() {
                     ))}
                   </ul>
                 </AwardPanel>
-              </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <AwardPanel eyebrow="Adult Amateur Recognition" title="Claire Bruno/Bugsy Award Winners">
                   <WinnersList winners={claireBrunoWinners} />
                 </AwardPanel>
                 <AwardPanel eyebrow="Military & Family Recognition" title="Sgt. Reckless Award">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid gap-3">
                     {recklessWinners.map(group => (
-                      <div key={group.division} className="p-4" style={{ background: BG, borderRadius: "8px" }}>
+                      <div key={group.division} className="min-w-0 px-3 py-2" style={{ background: BG, borderRadius: "8px" }}>
                         <h4 style={{ margin: "0 0 6px", fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 700, color: HEADING }}>{group.division}</h4>
                         <WinnersList winners={group.winners} />
                       </div>
@@ -366,21 +358,20 @@ export function WarHorsePage() {
 
             {/* ── WHES Leaderboards ── */}
             <div className="mb-20">
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>2026 Season</span>
-              <h2 className="mt-2 mb-8" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING }}>
+              <h2 className="mb-8" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING }}>
                 WHES Leaderboards
               </h2>
               {/* Row 1 — 3 cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
                 {([
                   {
-                    label: "2026 Sergeant Reckless Leaderboard",
+                    label: "Sergeant Reckless Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_SGT-Reckless_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/PJ8_5238.webp",
                     description: "The Veteran Award honors veterans and active-duty military WHES competitors, while the Dependents Award honors veteran and active-duty spouses and/or dependents. Competitors receive points based on their placements at each of the 6 WHES events during the season. The top three high point winners will be awarded at the Championship. Qualifying is only for HT competitors. Please contact Margaret Crevar, margaret.crevar@sas.com, to be added to either leaderboard.",
                   },
                   {
-                    label: "2026 TIP Leaderboard",
+                    label: "TIP Leaderboard",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHESPage-TIPAwardReplacement.webp",
                     description: "The Thoroughbred Incentive Program Award – Champion and Reserve Champion in each Horse Trial level of competition (GAG – Modified) will receive a ribbon. The Jockey Club will present year-end awards to the top two horses in each HT division. Prizes are based on the year-to-date standings; lowest Dressage score breaks a tie.",
                     links: [
@@ -389,7 +380,7 @@ export function WarHorsePage() {
                     ],
                   },
                   {
-                    label: "2026 Team Leaderboard",
+                    label: "Team Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_team_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Screenshot-2026-09-28-at-11.28.04-PM.webp",
                     description: "For the Team Championship, have your teams recorded with the Show Secretary by the deadline each year that is posted in the WHES program. Form a team of 3–4 rider/horse combinations to compete for prizes. Teams can be made up of rider/horse combinations of various levels, but points are only accrued for HT competitors.\n\nTeams must submit their forms to Margaret.Crevar@sas.com no later than Monday, June 8.",
@@ -400,25 +391,25 @@ export function WarHorsePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {([
                   {
-                    label: "2026 Pony Power Leaderboard",
+                    label: "Pony Power Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_Pony-Power_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Lidi-Butcher.LLS_1837.webp",
                     description: "Sponsored by Valkyrie Sporthorses\n\nHonoring the ponies that help make it possible for the next generation to learn and grow in our sport.\n\nTo sign up for the Pony Power Award leaderboard, competitors should contact: Margaret.Crevar@sas.com",
                   },
                   {
-                    label: "2026 Second Chance Leaderboard",
+                    label: "Second Chance Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_Second_Chance_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-ReplacementforSecondChance.webp",
                     description: "An OTTB (TIP horses automatically entered) OR any rescue horse with adoption papers from a recognized organization is eligible for the Second Chance award. The eligible horse with the highest accumulated points, even if the horse moves into a different division or has different riders during the series, wins the award. Lowest dressage score breaks a tie. If your horse does not have a TIP number, visit www.tjctip.com and give the number to Margaret Crevar (margaret.crevar@sas.com) to have your horse added to the list.",
                   },
                   {
-                    label: "2026 Claire Bruno-Bugsy Leaderboard",
+                    label: "Claire Bruno-Bugsy Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_Bruno-Bugsy_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Screenshot-2025-05-22-at-8.10.34-PM.webp",
                     description: "Founded and sponsored by CDP Stables, this award honors adult amateurs riding at the Beginner Novice and Novice levels at the WHES. Adult amateurs in these divisions receive points based on their placements at each of the 6 WHES events during the season. The high point winners will be awarded at the Championship. Qualifying points are only for HT competitors.",
                   },
                   {
-                    label: "2026 WHES Championship Qualifiers",
+                    label: "WHES Championship Qualifiers",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/10/WHES-Champ-Qualifiers-2027.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-2026-Qualifiers-Replacement.webp",
                     description: "To qualify for the WHES Championships you must attend at least two WHES events and have done ONE of the following:",
@@ -495,13 +486,13 @@ export function WarHorsePage() {
             </div>
 
             {/* Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-20">
+            <div className="mb-20 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {highlights.map((h, i) => (
                 <motion.div key={h.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.07 }} viewport={{ once: true }}
-                  className="p-6" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px", boxShadow: "0 2px 12px rgba(26,43,31,0.05)" }}>
+                  className="min-w-0 p-5 xl:p-4" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px", boxShadow: "0 2px 12px rgba(26,43,31,0.05)" }}>
                   <div className="w-10 h-10 flex items-center justify-center mb-4" style={{ background: `${ACCENT}15`, borderRadius: "6px" }}>{h.icon}</div>
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 600, color: HEADING, marginBottom: "6px" }}>{h.title}</div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.6 }}>{h.desc}</div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.6 }}>{h.desc}</div>
                 </motion.div>
               ))}
             </div>
