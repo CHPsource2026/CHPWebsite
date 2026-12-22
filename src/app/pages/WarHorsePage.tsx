@@ -73,33 +73,6 @@ const secondChanceWinners: AwardWinner[] = [
   { place: "Sixth", recipient: "Remington Recall ridden by Lyndsay Peterson" },
 ];
 
-const treehouseWinners = [
-  {
-    division: "Juniors",
-    winners: [
-      { place: "First", recipient: "Morgan Peeples on Cisko A" },
-      { place: "Second", recipient: "Victoria Hosier on Alley Angel" },
-      { place: "Third", recipient: "Violet OTuel on Rosie the Riveter" },
-    ],
-  },
-  {
-    division: "Adult",
-    winners: [
-      { place: "First", recipient: "Frances Hope on Lost at Sea" },
-      { place: "Second", recipient: "Evan Harris on RREF Rubix" },
-      { place: "Third", recipient: "Brooke Kahl on Nata Montada SCF" },
-    ],
-  },
-  {
-    division: "Masters",
-    winners: [
-      { place: "First", recipient: "Phyliss Hardgrove on Cooley Castle" },
-      { place: "Second", recipient: "Rachel Jurgens on Heck" },
-      { place: "Third", recipient: "Amanda Curtis on Theforgottenone" },
-    ],
-  },
-];
-
 const claireBrunoWinners: AwardWinner[] = [
   { place: "First", recipient: "Jennifer Cobb" },
   { place: "Second", recipient: "Rebecca Mahaffey" },
@@ -134,14 +107,8 @@ function WinnersList({ winners }: { winners: AwardWinner[] }) {
       {winners.map((winner, index) => (
         <li
           key={`${winner.place}-${winner.recipient}`}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "64px 1fr",
-            gap: "12px",
-            alignItems: "baseline",
-            padding: "10px 0",
-            borderTop: index === 0 ? "none" : `1px solid ${BORDER}`,
-          }}
+          className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-x-3 py-2.5 lg:grid-cols-1 lg:gap-y-0.5 lg:py-1.5 xl:grid-cols-[3.5rem_minmax(0,1fr)] xl:gap-x-2"
+          style={{ borderTop: index === 0 ? "none" : `1px solid ${BORDER}` }}
         >
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", fontWeight: 700, color: ACCENT, letterSpacing: "0.08em", textTransform: "uppercase" }}>
             {winner.place}
@@ -271,47 +238,103 @@ export function WarHorsePage() {
       {/* ── Presented-by editorial strip ───────────────────────────────────────── */}
       <PresentedByStrip />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-y-12 px-6 py-10 md:gap-y-16 md:px-16 md:py-12">
+
+            {/* Logo + intro */}
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                  Presented by Foundation Equine Clinic
+                </span>
+                <h2 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.15 }}>
+                  Elevating Eventing Across the Southeast
+                </h2>
+                <p className="mb-4" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.8 }}>
+                  The War Horse Event Series (WHES), presented by Foundation Equine Clinic, is a premier competition series that continues to elevate the sport of eventing across the Southeast and Mid-Atlantic regions. The WHES has grown exponentially year after year, attracting competitors, sponsors, and volunteers who are passionate about the sport and its development.
+                </p>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.8 }}>
+                  WHES remains dedicated to horse and rider development by offering dressage, cross-country, and show jumping <strong style={{ color: HEADING }}>schooling 2 days before each competition</strong>.
+                </p>
+                <div className="flex flex-wrap gap-3 mt-8">
+                  <Link to="/events?filter=war-horse" className="px-7 py-3.5 flex items-center gap-2 transition-all duration-200"
+                    style={{ background: ACCENT, color: "#fff", fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px", textDecoration: "none" }}
+                    onMouseEnter={e => (e.currentTarget.style.background = "#3a6347")}
+                    onMouseLeave={e => (e.currentTarget.style.background = ACCENT)}>
+                    See the full 2026 WHES schedule <ChevronRight size={14} />
+                  </Link>
+                </div>
+              </div>
+
+              <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} viewport={{ once: true }}
+                style={{ borderRadius: "12px", overflow: "hidden", boxShadow: "0 12px 40px rgba(13,31,16,0.14)" }}>
+                <img src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-Page-Elevating-East-Coast-Replacement.webp" alt="Elevating Eventing Across the Southeast"
+                  style={{ width: "100%", height: "480px", objectFit: "cover", objectPosition: "center top", display: "block" }} />
+              </motion.div>
+            </div>
+
+            {/* Highlights */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
+              {highlights.map((h, i) => (
+                <motion.div key={h.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.07 }} viewport={{ once: true }}
+                  className="min-w-0 p-5 lg:p-3" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px", boxShadow: "0 2px 12px rgba(26,43,31,0.05)" }}>
+                  <div className="w-10 h-10 flex items-center justify-center mb-4" style={{ background: `${ACCENT}15`, borderRadius: "6px" }}>{h.icon}</div>
+                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 600, color: HEADING, marginBottom: "6px" }}>{h.title}</div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.6 }}>{h.desc}</div>
+                </motion.div>
+              ))}
+            </div>
 
             {/* ── 2026 Award Winners ── */}
-            <section className="mb-20" aria-labelledby="whes-award-winners">
+            <section aria-labelledby="whes-award-winners">
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 viewport={{ once: true }}
-                className="relative overflow-hidden p-8 md:p-12 mb-6"
+                className="relative mb-5 overflow-hidden px-6 py-5 md:px-8 md:py-6"
                 style={{ background: DARK, borderRadius: "12px" }}
               >
                 <div style={{ position: "absolute", width: "260px", height: "260px", top: "-130px", right: "-70px", border: "1px solid rgba(240,236,224,0.12)", borderRadius: "50%" }} />
                 <div style={{ position: "absolute", width: "160px", height: "160px", top: "-80px", right: "-20px", border: "1px solid rgba(240,236,224,0.12)", borderRadius: "50%" }} />
-                <div className="relative flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <div className="relative flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-5">
                   <div>
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-11 h-11 flex items-center justify-center" style={{ background: ACCENT, borderRadius: "50%" }}>
-                        <Trophy size={20} color="#ffffff" />
+                    <div className="mb-2 flex items-center gap-2.5">
+                      <div className="flex size-8 shrink-0 items-center justify-center" style={{ background: ACCENT, borderRadius: "50%" }}>
+                        <Trophy size={16} color="#ffffff" aria-hidden="true" />
                       </div>
-                      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(240,236,224,0.82)", letterSpacing: "0.22em", textTransform: "uppercase" }}>
+                      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "#d9d6ca", letterSpacing: "0.16em", textTransform: "uppercase" }}>
                         Celebrating Our Champions
                       </span>
                     </div>
-                    <h2 id="whes-award-winners" style={{ margin: 0, fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 5vw, 3.75rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.05 }}>
+                    <h2 id="whes-award-winners" style={{ margin: 0, fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.75rem, 4vw, 2.75rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>
                       WHES 2026 Award Winners
                     </h2>
                   </div>
-                  <p style={{ maxWidth: "390px", margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>
+                  <p style={{ maxWidth: "390px", margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "#d9d6ca", lineHeight: 1.5 }}>
                     Proudly recognizing the horses, riders, teams, amateurs, juniors, military families, and supporters who made the 2026 season extraordinary.
                   </p>
                 </div>
               </motion.div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3 [&>article]:min-w-0 [&>article]:p-4 lg:[&>article]:p-3">
                 <AwardPanel eyebrow="Second Chance Award" title="Second Chance Award Winners">
                   <WinnersList winners={secondChanceWinners} />
                 </AwardPanel>
 
+                <AwardPanel eyebrow="Sponsored by Valkyrie Sporthorses" title="Pony Power">
+                  <div className="grid gap-3">
+                    <p style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.7 }}>
+                      The award honors a pony and Junior rider combination competing at Starter or Green as Grass Horse Trials throughout the 2026 WHES events.
+                    </p>
+                    <div className="px-4 py-3 lg:px-2.5" style={{ background: BG, borderRadius: "8px" }}>
+                      <span className="mb-1 block text-xs" style={{ fontFamily: "'Space Mono', monospace", color: ACCENT, letterSpacing: "0.16em", textTransform: "uppercase" }}>Winner</span>
+                      <strong style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", color: HEADING }}>Caly Shouldis on Bo on the Go</strong>
+                    </div>
+                  </div>
+                </AwardPanel>
+
                 <AwardPanel eyebrow="43 Points" title="Top Team: The Valkyries">
-                  <div className="mb-4 px-4 py-3" style={{ background: `${ACCENT}10`, borderLeft: `3px solid ${ACCENT}`, borderRadius: "0 6px 6px 0" }}>
+                  <div className="mb-4 px-4 py-3 lg:px-2.5" style={{ background: `${ACCENT}10`, borderLeft: `3px solid ${ACCENT}`, borderRadius: "0 6px 6px 0" }}>
                     <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", fontWeight: 600, color: HEADING }}>2026 WHES Team Champions</span>
                   </div>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -321,62 +344,21 @@ export function WarHorsePage() {
                       "Amy Warren on Ballymores Southern Belle",
                       "Morgan Wathen on Queen of Hearts",
                     ].map(member => (
-                      <li key={member} className="flex items-start gap-3">
+                      <li key={member} className="flex items-start gap-3 lg:gap-2">
                         <Star size={14} color={ACCENT} fill={`${ACCENT}22`} style={{ flexShrink: 0, marginTop: "4px" }} />
                         <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.55 }}>{member}</span>
                       </li>
                     ))}
                   </ul>
                 </AwardPanel>
-              </div>
 
-              <AwardPanel eyebrow="Sponsored by Valkyrie Sporthorses" title="Pony Power" className="mb-5">
-                <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 md:items-center">
-                  <p style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.7 }}>
-                    The award honors a pony and Junior rider combination competing at Starter or Green as Grass Horse Trials throughout the 2026 WHES events.
-                  </p>
-                  <div className="px-5 py-4" style={{ width: "100%", maxWidth: "320px", background: BG, borderRadius: "8px" }}>
-                    <span style={{ display: "block", marginBottom: "4px", fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.16em", textTransform: "uppercase" }}>Winner</span>
-                    <strong style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", color: HEADING }}>Caly Shouldis on Bo on the Go</strong>
-                  </div>
-                </div>
-              </AwardPanel>
-
-              <AwardPanel eyebrow="Honoring Our Amateur Competitors" title="Treehouse Awards" className="mb-5">
-                <p style={{ maxWidth: "900px", margin: "0 0 24px", fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.75 }}>
-                  This year’s series awards focused on recognizing the amateurs who support our sport. Across three age-group categories, we proudly recognize the following competitors and their accomplishments in the Treehouse Series.
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  {treehouseWinners.map(group => (
-                    <div key={group.division} className="p-5" style={{ background: BG, borderRadius: "8px" }}>
-                      <h4 style={{ margin: "0 0 8px", fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: HEADING }}>{group.division}</h4>
-                      <WinnersList winners={group.winners} />
-                    </div>
-                  ))}
-                </div>
-              </AwardPanel>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-                <AwardPanel eyebrow="Season Honor" title="Low Score">
-                  <p style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.7 }}>
-                    The lowest final score was earned by <strong style={{ color: HEADING }}>Ariel Grald on Karino</strong> from the ON division at Longleaf Pines HT.
-                  </p>
-                </AwardPanel>
-                <AwardPanel eyebrow="Season Honor" title="High Score Horse">
-                  <p style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.7 }}>
-                    <strong style={{ color: HEADING }}>Levon</strong>, ridden by <strong style={{ color: HEADING }}>Alex Martini</strong>, attended all four events and finished in the top three.
-                  </p>
-                </AwardPanel>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <AwardPanel eyebrow="Adult Amateur Recognition" title="Claire Bruno/Bugsy Award Winners">
                   <WinnersList winners={claireBrunoWinners} />
                 </AwardPanel>
                 <AwardPanel eyebrow="Military & Family Recognition" title="Sgt. Reckless Award">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid gap-3">
                     {recklessWinners.map(group => (
-                      <div key={group.division} className="p-4" style={{ background: BG, borderRadius: "8px" }}>
+                      <div key={group.division} className="min-w-0 px-3 py-2" style={{ background: BG, borderRadius: "8px" }}>
                         <h4 style={{ margin: "0 0 6px", fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 700, color: HEADING }}>{group.division}</h4>
                         <WinnersList winners={group.winners} />
                       </div>
@@ -387,22 +369,21 @@ export function WarHorsePage() {
             </section>
 
             {/* ── WHES Leaderboards ── */}
-            <div className="mb-20">
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>2026 Season</span>
-              <h2 className="mt-2 mb-8" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING }}>
+            <div>
+              <h2 className="mb-8" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING }}>
                 WHES Leaderboards
               </h2>
               {/* Row 1 — 3 cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
                 {([
                   {
-                    label: "2026 Sergeant Reckless Leaderboard",
+                    label: "Sergeant Reckless Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_SGT-Reckless_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/PJ8_5238.webp",
                     description: "The Veteran Award honors veterans and active-duty military WHES competitors, while the Dependents Award honors veteran and active-duty spouses and/or dependents. Competitors receive points based on their placements at each of the 6 WHES events during the season. The top three high point winners will be awarded at the Championship. Qualifying is only for HT competitors. Please contact Margaret Crevar, margaret.crevar@sas.com, to be added to either leaderboard.",
                   },
                   {
-                    label: "2026 TIP Leaderboard",
+                    label: "TIP Leaderboard",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHESPage-TIPAwardReplacement.webp",
                     description: "The Thoroughbred Incentive Program Award – Champion and Reserve Champion in each Horse Trial level of competition (GAG – Modified) will receive a ribbon. The Jockey Club will present year-end awards to the top two horses in each HT division. Prizes are based on the year-to-date standings; lowest Dressage score breaks a tie.",
                     links: [
@@ -411,7 +392,7 @@ export function WarHorsePage() {
                     ],
                   },
                   {
-                    label: "2026 Team Leaderboard",
+                    label: "Team Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_team_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Screenshot-2026-09-28-at-11.28.04-PM.webp",
                     description: "For the Team Championship, have your teams recorded with the Show Secretary by the deadline each year that is posted in the WHES program. Form a team of 3–4 rider/horse combinations to compete for prizes. Teams can be made up of rider/horse combinations of various levels, but points are only accrued for HT competitors.\n\nTeams must submit their forms to Margaret.Crevar@sas.com no later than Monday, June 8.",
@@ -422,25 +403,25 @@ export function WarHorsePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {([
                   {
-                    label: "2026 Pony Power Leaderboard",
+                    label: "Pony Power Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_Pony-Power_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Lidi-Butcher.LLS_1837.webp",
                     description: "Sponsored by Valkyrie Sporthorses\n\nHonoring the ponies that help make it possible for the next generation to learn and grow in our sport.\n\nTo sign up for the Pony Power Award leaderboard, competitors should contact: Margaret.Crevar@sas.com",
                   },
                   {
-                    label: "2026 Second Chance Leaderboard",
+                    label: "Second Chance Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_Second_Chance_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-ReplacementforSecondChance.webp",
                     description: "An OTTB (TIP horses automatically entered) OR any rescue horse with adoption papers from a recognized organization is eligible for the Second Chance award. The eligible horse with the highest accumulated points, even if the horse moves into a different division or has different riders during the series, wins the award. Lowest dressage score breaks a tie. If your horse does not have a TIP number, visit www.tjctip.com and give the number to Margaret Crevar (margaret.crevar@sas.com) to have your horse added to the list.",
                   },
                   {
-                    label: "2026 Claire Bruno-Bugsy Leaderboard",
+                    label: "Claire Bruno-Bugsy Leaderboard",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/11/whes_2026_Bruno-Bugsy_leaderboard.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Screenshot-2025-05-22-at-8.10.34-PM.webp",
                     description: "Founded and sponsored by CDP Stables, this award honors adult amateurs riding at the Beginner Novice and Novice levels at the WHES. Adult amateurs in these divisions receive points based on their placements at each of the 6 WHES events during the season. The high point winners will be awarded at the Championship. Qualifying points are only for HT competitors.",
                   },
                   {
-                    label: "2026 WHES Championship Qualifiers",
+                    label: "WHES Championship Qualifiers",
                     href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/10/WHES-Champ-Qualifiers-2027.pdf",
                     image: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-2026-Qualifiers-Replacement.webp",
                     description: "To qualify for the WHES Championships you must attend at least two WHES events and have done ONE of the following:",
@@ -456,7 +437,7 @@ export function WarHorsePage() {
             </div>
 
             {/* ── Upcoming War Horse Events ── */}
-            <div className="mb-20">
+            <div>
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>2026 Season</span>
               <h2 className="mt-2 mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING }}>
                 Important Information for War Horse Competitors
@@ -516,52 +497,8 @@ export function WarHorsePage() {
 
             </div>
 
-            {/* Logo + intro */}
-            <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
-              <div>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
-                  Presented by Foundation Equine Clinic
-                </span>
-                <h2 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.15 }}>
-                  Elevating Eventing Across the Southeast
-                </h2>
-                <p className="mb-4" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.8 }}>
-                  The War Horse Event Series (WHES), presented by Foundation Equine Clinic, is a premier competition series that continues to elevate the sport of eventing across the Southeast and Mid-Atlantic regions. The WHES has grown exponentially year after year, attracting competitors, sponsors, and volunteers who are passionate about the sport and its development.
-                </p>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.8 }}>
-                  WHES remains dedicated to horse and rider development by offering dressage, cross-country, and show jumping <strong style={{ color: HEADING }}>schooling 2 days before each competition</strong>.
-                </p>
-                <div className="flex flex-wrap gap-3 mt-8">
-                  <Link to="/events?filter=war-horse" className="px-7 py-3.5 flex items-center gap-2 transition-all duration-200"
-                    style={{ background: ACCENT, color: "#fff", fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px", textDecoration: "none" }}
-                    onMouseEnter={e => (e.currentTarget.style.background = "#3a6347")}
-                    onMouseLeave={e => (e.currentTarget.style.background = ACCENT)}>
-                    See the full 2026 WHES schedule <ChevronRight size={14} />
-                  </Link>
-                </div>
-              </div>
-
-              <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} viewport={{ once: true }}
-                style={{ borderRadius: "12px", overflow: "hidden", boxShadow: "0 12px 40px rgba(13,31,16,0.14)" }}>
-                <img src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-Page-Elevating-East-Coast-Replacement.webp" alt="Elevating Eventing Across the Southeast"
-                  style={{ width: "100%", height: "480px", objectFit: "cover", objectPosition: "center top", display: "block" }} />
-              </motion.div>
-            </div>
-
-            {/* Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-20">
-              {highlights.map((h, i) => (
-                <motion.div key={h.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.07 }} viewport={{ once: true }}
-                  className="p-6" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px", boxShadow: "0 2px 12px rgba(26,43,31,0.05)" }}>
-                  <div className="w-10 h-10 flex items-center justify-center mb-4" style={{ background: `${ACCENT}15`, borderRadius: "6px" }}>{h.icon}</div>
-                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 600, color: HEADING, marginBottom: "6px" }}>{h.title}</div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.6 }}>{h.desc}</div>
-                </motion.div>
-              ))}
-            </div>
-
             {/* Contact + Official Media */}
-            <div className="grid md:grid-cols-2 gap-6 mb-20">
+            <div className="grid md:grid-cols-2 gap-6">
               <div className="p-8" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
                 <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Get In Touch</span>
                 <h3 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 600, color: HEADING }}>Contact the Show Office</h3>
@@ -639,7 +576,7 @@ export function WarHorsePage() {
               const logoSponsors = whesSponsors.filter(s => sponsorLogos[s.name]);
               const textSponsors = whesSponsors.filter(s => !sponsorLogos[s.name]);
               return (
-                <div className="mt-8 p-8" style={{ background: CARD, borderRadius: "10px", border: `1px solid ${BORDER}` }}>
+                <div className="p-8" style={{ background: CARD, borderRadius: "10px", border: `1px solid ${BORDER}` }}>
                   <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
                     Thank You To Our
                   </span>
