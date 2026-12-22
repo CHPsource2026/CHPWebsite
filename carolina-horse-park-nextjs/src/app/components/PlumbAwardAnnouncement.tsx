@@ -48,15 +48,15 @@ export function PlumbAwardAnnouncement() {
   }, []);
 
   return (
-    <section id="plumb-award" aria-labelledby="plumb-award-title" className="mx-auto max-w-7xl scroll-mt-28 px-6 pt-12 md:px-16 md:pt-16">
+    <section id="plumb-award" aria-labelledby="plumb-award-title" className="scroll-mt-28">
       <article className="rounded-xl border border-[#1a2b1f]/11 bg-white p-7 shadow-[0_14px_38px_rgba(26,43,31,0.08)] md:p-10 lg:p-12">
         <header className="mb-7 border-b border-[#1a2b1f]/11 pb-6">
           <span className="mb-4 inline-block rounded bg-[#e8e4d6] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#1a2b1f]">
             Award Announcement
           </span>
-          <h2 id="plumb-award-title" className="font-bold leading-[1.15] text-[#1a2b1f]" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.65rem, 3vw, 2.45rem)" }}>
+          <h3 id="plumb-award-title" className="font-bold leading-[1.15] text-[#1a2b1f]" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.65rem, 3vw, 2.45rem)" }}>
             The Better & Better / J. Michael Plumb Award
-          </h2>
+          </h3>
           <div className="mt-4 space-y-1 text-[15px] leading-relaxed text-[#48574c]" style={{ fontFamily: "'Outfit', sans-serif" }}>
             <p className="text-lg font-semibold text-[#1a2b1f]">Celebrating Horsemanship, Partnership &amp; Potential</p>
             <p>Presented annually at the Carolina International CCI &amp; Horse Trial</p>
@@ -75,7 +75,7 @@ export function PlumbAwardAnnouncement() {
           />
           {sections.map(({ title, paragraphs, bullets }) => (
             <div key={title} className="space-y-2">
-              <h3 className="text-xl font-bold text-[#1a2b1f]" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
+              <h4 className="text-xl font-bold text-[#1a2b1f]" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h4>
               {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               {bullets && (
                 <ul className="list-disc space-y-1 pl-5 marker:text-[#4a7c59]">

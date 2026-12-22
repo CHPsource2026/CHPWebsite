@@ -80,9 +80,7 @@ export function NewsMediaPage() {
         accentColor={ACCENT}
       />
 
-      <PlumbAwardAnnouncement />
-
-      <section style={{ background: BG, padding: "64px 0 96px" }}>
+      <section aria-labelledby="news-desk-title" style={{ background: BG, padding: "64px 0 96px" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="flex flex-wrap items-end justify-between gap-5 mb-10">
             <div>
@@ -98,6 +96,7 @@ export function NewsMediaPage() {
                 Latest Coverage
               </span>
               <h2
+                id="news-desk-title"
                 style={{
                   fontFamily: "'Playfair Display', serif",
                   fontSize: "clamp(2rem, 3.5vw, 3rem)",
@@ -121,11 +120,12 @@ export function NewsMediaPage() {
               }}
             >
               <Newspaper size={14} color={ACCENT} />
-              {articles.length} {articles.length === 1 ? "Story" : "Stories"}
+              {articles.length + 1} {articles.length === 0 ? "Story" : "Stories"}
             </div>
           </div>
 
           <div className="flex flex-col gap-8">
+            <PlumbAwardAnnouncement />
             {articles.map((article, index) => (
               <motion.article
                 key={article.title}
