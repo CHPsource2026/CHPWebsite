@@ -841,54 +841,6 @@ export function CarolinaInternationalPage() {
       </section>
 
       {/* ══════════════════════════════════════════
-          REACH & MEDIA METRICS
-      ══════════════════════════════════════════ */}
-      <section className="py-16" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
-        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `radial-gradient(ellipse at 70% 50%, ${ACCENT}10 0%, transparent 60%)` }} />
-        <div className="relative max-w-7xl mx-auto px-6 md:px-16">
-          <div className="text-center mb-10">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" }}>Our Reach</span>
-            <h2 className="mt-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 2.8vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>
-              The Audience You'll Connect With
-            </h2>
-          </div>
-          {/* Demographics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
-            {[
-              { value: "$215k+", label: "Avg. Competitor Household Income", sub: "vs. national avg ~$60k–$83k" },
-              { value: "3–5 Days", label: "Average On-Site Dwell Time", sub: "competitors, grooms & support teams" },
-              { value: "$460k+", label: "Median Home Value, Primary Visitor Base", sub: "Pinehurst / Southern Pines corridor" },
-              { value: "40+", label: "Weeks of Activity Per Year", sub: "192 permanent stalls, $3.5M annual revenue" },
-            ].map((stat, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
-                className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${GOLD}40`, borderTop: `3px solid ${GOLD}`, borderRadius: "10px" }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: GOLD, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.sub}</div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Media reach */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { value: "94,000", label: "Annual Visits", desc: "~2.7 visitors per competitor, across 42 competition weeks" },
-              { value: "21,000", label: "Social Media Followers", desc: "Our influencers have a reach to millions!" },
-              { value: "6,600", label: "Email Newsletter Subscribers", desc: "Direct inbox access to our most engaged community members" },
-              { value: "72,000", label: "Website Visits", desc: "Interactive brand engagement" },
-            ].map((stat, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
-                className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${ACCENT}50`, borderTop: `3px solid ${ACCENT}`, borderRadius: "10px" }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: ACCENT, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.desc}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
           03 — SPONSORSHIP INFORMATION
       ══════════════════════════════════════════ */}
       <section className="py-20" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
@@ -992,6 +944,54 @@ export function CarolinaInternationalPage() {
                 </ul>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          REACH & MEDIA METRICS
+      ══════════════════════════════════════════ */}
+      <section className="py-16" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
+        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `radial-gradient(ellipse at 70% 50%, ${ACCENT}10 0%, transparent 60%)` }} />
+        <div className="relative max-w-7xl mx-auto px-6 md:px-16">
+          <div className="text-center mb-10">
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" }}>Our Reach</span>
+            <h2 className="mt-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 2.8vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>
+              The Audience You'll Connect With
+            </h2>
+          </div>
+          {/* Demographics */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+            {[
+              { value: "$215k+", label: "Avg. Competitor Household Income", sub: "vs. national avg ~$60k–$83k" },
+              { value: "3–5 Days", label: "Average On-Site Dwell Time", sub: "competitors, grooms & support teams" },
+              { value: "$460k+", label: "Median Home Value, Primary Visitor Base", sub: "Pinehurst / Southern Pines corridor" },
+              { value: "40+", label: "Weeks of Activity Per Year", sub: "192 permanent stalls, $3.5M annual revenue" },
+            ].map((stat, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
+                className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${GOLD}40`, borderTop: `3px solid ${GOLD}`, borderRadius: "10px" }}>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: GOLD, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.sub}</div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Media reach */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { value: "94,000", label: "Annual Visits", desc: "~2.7 visitors per competitor, across 42 competition weeks" },
+              { value: "21,000", label: "Social Media Followers", desc: "Our influencers have a reach to millions!" },
+              { value: "6,600", label: "Email Newsletter Subscribers", desc: "Direct inbox access to our most engaged community members" },
+              { value: "72,000", label: "Website Visits", desc: "Interactive brand engagement" },
+            ].map((stat, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
+                className="text-center p-6" style={{ background: "rgba(255,255,255,0.06)", border: `1px solid ${ACCENT}50`, borderTop: `3px solid ${ACCENT}`, borderRadius: "10px" }}>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1 }}>{stat.value}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: ACCENT, lineHeight: 1.45, marginTop: "10px" }}>{stat.label}</div>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.6)", marginTop: "7px", lineHeight: 1.55 }}>{stat.desc}</div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
