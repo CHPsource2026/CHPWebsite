@@ -725,21 +725,16 @@ export function CarolinaInternationalPage() {
             </div>
 
             {/* Horse and rider photos */}
-            <div className="mx-auto grid max-w-xl items-start gap-4 sm:grid-cols-[4fr_9fr]">
-              <div className="mx-auto aspect-[2/3] w-full max-w-44 overflow-hidden rounded-lg sm:max-w-none">
-                <ImageWithFallback
-                  src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CI6B2340.webp"
-                  alt="Rider in a navy coat on a chestnut horse at the Carolina International"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div className="mx-auto aspect-[3/2] w-full max-w-sm overflow-hidden rounded-lg sm:max-w-none">
-                <ImageWithFallback
-                  src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CIS_4853.webp"
-                  alt="Rider in a wide-brimmed hat on a chestnut horse at the Carolina International"
-                  className="h-full w-full object-contain"
-                />
-              </div>
+            <div className="mx-auto grid max-w-[46rem] items-start gap-4 sm:grid-cols-[4fr_9fr_4fr]">
+              {[
+                { src: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CI6B2340.webp", alt: "Rider in a navy coat on a chestnut horse at the Carolina International", portrait: true },
+                { src: "/assets/carolina-international-show-jump.webp", alt: "Rider in a red coat clearing a show jump on a dark horse", portrait: false },
+                { src: "/assets/carolina-international-water-run.webp", alt: "Horse and rider splashing through water on the cross-country course", portrait: true },
+              ].map(({ src, alt, portrait }) => (
+                <div key={src} className={`mx-auto w-full overflow-hidden rounded-lg sm:max-w-none ${portrait ? "aspect-[2/3] max-w-44" : "aspect-[3/2] max-w-sm"}`}>
+                  <ImageWithFallback src={src} alt={alt} className="h-full w-full object-contain" />
+                </div>
+              ))}
             </div>
           </div>
 
