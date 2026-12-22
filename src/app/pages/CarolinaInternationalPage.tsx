@@ -475,12 +475,11 @@ export function CarolinaInternationalPage() {
                 />
               </div>
             </div>
-            <div className="overflow-hidden" style={{ borderRadius: "8px", height: "170px" }}>
+            <div className="h-[200px] overflow-hidden" style={{ borderRadius: "8px" }}>
               <ImageWithFallback
                 src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CarolinaInternational-087333.webp"
-                alt="Competition action at the Carolina International"
-                className="w-full h-full object-cover"
-                style={{ objectPosition: "center 30%" }}
+                alt="Two riders walking the course at the Carolina International"
+                className="w-full h-full object-cover object-top"
               />
             </div>
           </div>
