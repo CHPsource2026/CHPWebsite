@@ -31,6 +31,7 @@ export interface EventContact {
 export interface EventCharitableFeature {
   title: string;
   description: string;
+  detailsLink?: { label: string; href: string };
 }
 
 export interface EventSpectatorOffer {
@@ -72,6 +73,7 @@ export interface CompetitorEvent {
   manager?: EventContact;
   secretary?: EventContact;
   contact?: EventContact;
+  officialPhotographer?: { label: string; name: string; website: string };
   venue?: EventVenue;
   additionalInfo?: string;
   seriesSponsors?: EventSeriesSponsor[];
@@ -100,6 +102,11 @@ const upcoming2027Defaults = {
 const pipeOpenerEntryDetails = {
   detailsComingSoon: false,
   entryFormDownload: "/downloads/2027-Pipe-Opener-Entry-Form.docx",
+  officialPhotographer: {
+    label: "Pipe Opener I and II Official Photographer",
+    name: "High Time Photography",
+    website: "https://www.hightimephotos.com/Site-Customization/Home-Page",
+  },
   contact: {
     name: "Rachel Livermore",
     phone: "(703) 501-6712",
@@ -129,6 +136,7 @@ export const competitorEvents: CompetitorEvent[] = [
     tags: ["Schooling Day", "Combined Tests", "Dressage", "Show Jumping", "Coat Drive"],
     charitableFeature: {
       title: "Charitable Coat Drive",
+      detailsLink: { label: "Charitable Coat Drive Details", href: "/downloads/pipe-opener-coat-drive.png" },
       description: "Join us in giving back during Pipe Opener I. Bring a coat to donate and help provide warmth to a neighbor in need this winter.",
     },
   },
