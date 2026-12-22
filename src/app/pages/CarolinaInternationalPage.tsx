@@ -454,7 +454,7 @@ export function CarolinaInternationalPage() {
               The 2027 Carolina International CCI4* & HT is one of the most prestigious and highly anticipated events on the equestrian calendar, drawing elite riders from around the world to compete across three disciplines — Dressage, Show Jumping, and Cross Country.
             </p>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: BODY, lineHeight: 1.85 }}>
-              Held annually each March at the Carolina Horse Park in Raeford, North Carolina, the 2027 competition takes place March 18–21 and offers world-class eventing at the CCI4* level alongside national competition for training through advanced levels.
+              Held annually each March at the Carolina Horse Park in Raeford, North Carolina, the 2027 competition takes place March 18–21 and offers world-class eventing from the CCI1* through CCI4* level alongside national competition for training through advanced levels.
             </p>
           </div>
           <div>
@@ -475,12 +475,11 @@ export function CarolinaInternationalPage() {
                 />
               </div>
             </div>
-            <div className="overflow-hidden" style={{ borderRadius: "8px", height: "170px" }}>
+            <div className="h-[200px] overflow-hidden" style={{ borderRadius: "8px" }}>
               <ImageWithFallback
                 src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CarolinaInternational-087333.webp"
-                alt="Competition action at the Carolina International"
-                className="w-full h-full object-cover"
-                style={{ objectPosition: "center 30%" }}
+                alt="Two riders walking the course at the Carolina International"
+                className="w-full h-full object-cover object-top"
               />
             </div>
           </div>
@@ -714,30 +713,31 @@ export function CarolinaInternationalPage() {
               {healthRequirements.map((req, i) => (
                 <motion.div key={req.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} viewport={{ once: true }}
                   className="p-6" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", borderTop: `3px solid ${ACCENT}` }}>
-                  <div className="w-9 h-9 flex items-center justify-center mb-4" style={{ background: `${ACCENT}15`, borderRadius: "8px" }}>
-                    <Shield size={16} color={ACCENT} />
+                  <div className="mb-3 flex items-center gap-3">
+                    <div className="flex size-9 shrink-0 items-center justify-center" style={{ background: `${ACCENT}15`, borderRadius: "8px" }}>
+                      <Shield size={16} color={ACCENT} aria-hidden="true" />
+                    </div>
+                    <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: HEADING }}>{req.title}</h4>
                   </div>
-                  <div className="mb-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: HEADING }}>{req.title}</div>
                   <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>{req.desc}</p>
                 </motion.div>
               ))}
             </div>
 
-            {/* Course walk photos */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="overflow-hidden" style={{ borderRadius: "8px", height: "220px" }}>
+            {/* Horse and rider photos */}
+            <div className="grid items-start gap-4 sm:grid-cols-[4fr_9fr]">
+              <div className="mx-auto aspect-[2/3] w-full max-w-xs overflow-hidden rounded-lg sm:max-w-none">
                 <ImageWithFallback
                   src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CI6B2340.webp"
-                  alt="Riders walking the show jumping course at the Carolina International"
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 30%" }}
+                  alt="Rider in a navy coat on a chestnut horse at the Carolina International"
+                  className="h-full w-full object-contain"
                 />
               </div>
-              <div className="overflow-hidden" style={{ borderRadius: "8px", height: "220px" }}>
+              <div className="aspect-[3/2] overflow-hidden rounded-lg">
                 <ImageWithFallback
                   src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CIS_4853.webp"
-                  alt="Competitors walking the course with vendor tents in the background"
-                  className="w-full h-full object-cover"
+                  alt="Rider in a wide-brimmed hat on a chestnut horse at the Carolina International"
+                  className="h-full w-full object-contain"
                 />
               </div>
             </div>
@@ -754,6 +754,7 @@ export function CarolinaInternationalPage() {
               </div>
               <p className="mb-4" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.8 }}>
                 Carolina Horse Park offers <strong style={{ color: HEADING }}>192 permanent stalls</strong> with ventilation and sturdy construction. Wash racks, water access, and spacious grounds are available close to competition arenas and cross-country courses.
+                {" "}We are proud to offer FEI Stabling options in addition to our permanent stabling.
               </p>
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>
                 Stabling Manager: <strong style={{ color: HEADING }}>To Be Announced.</strong>
