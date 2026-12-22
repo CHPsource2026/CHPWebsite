@@ -454,7 +454,7 @@ export function CarolinaInternationalPage() {
               The 2027 Carolina International CCI4* & HT is one of the most prestigious and highly anticipated events on the equestrian calendar, drawing elite riders from around the world to compete across three disciplines — Dressage, Show Jumping, and Cross Country.
             </p>
             <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: BODY, lineHeight: 1.85 }}>
-              Held annually each March at the Carolina Horse Park in Raeford, North Carolina, the 2027 competition takes place March 18–21 and offers world-class eventing at the CCI4* level alongside national competition for training through advanced levels.
+              Held annually each March at the Carolina Horse Park in Raeford, North Carolina, the 2027 competition takes place March 18–21 and offers world-class eventing from the CCI1* through CCI4* level alongside national competition for training through advanced levels.
             </p>
           </div>
           <div>
