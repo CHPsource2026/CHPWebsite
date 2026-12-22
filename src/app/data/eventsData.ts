@@ -129,7 +129,7 @@ export const competitorEvents: CompetitorEvent[] = [
     date: "January 16, 2027",
     startDate: "January 16, 2027",
     endDate: "January 16, 2027",
-    entryCloseDate: "January 5, 2027",
+    entryCloseDate: "Tuesday, January 12, 2027",
     eventEntriesInformationLink: "https://evententries.com/#ShowMzMwNA==",
     accentColor: "#4a7c59",
     category: "Eventing",
