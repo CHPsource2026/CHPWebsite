@@ -65,7 +65,7 @@ export interface CompetitorEvent {
   organizer?: EventOrganizer;
   manager?: EventContact;
   secretary?: EventContact;
-  contact?: EventContact;
+  contact?: Partial<EventContact>;
   officialPhotographer?: { label: string; name: string; website: string };
   venue?: EventVenue;
   additionalInfo?: string;
@@ -99,8 +99,6 @@ const pipeOpenerEntryDetails = {
     website: "https://www.hightimephotos.com/Site-Customization/Home-Page",
   },
   contact: {
-    name: "Rachel Livermore",
-    phone: "(703) 501-6712",
     email: "secretary@carolinahorsepark.com",
   },
   description: "Start the season with a schooling day at Carolina Horse Park. Ride a Combined Test ($110), which pairs dressage with show jumping and offers divisions from Green as Grass through Advanced, or enter a standalone Dressage Test of Choice ($60). Request additional unjudged jumper rounds on the entry form for $25 per round. Start times will be posted the Wednesday before the event, and ASTM-approved helmets are required.",

@@ -725,9 +725,11 @@ export function EventDetailPage() {
               {event.contact && (
                 <div style={sideCard}>
                   <span style={sideLabel}>Event Contact</span>
-                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", fontWeight: 600, color: HEADING, marginBottom: "8px" }}>
-                    {event.contact.name}
-                  </div>
+                  {event.contact.name && (
+                    <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", fontWeight: 600, color: HEADING, marginBottom: "8px" }}>
+                      {event.contact.name}
+                    </div>
+                  )}
                   <div className="flex flex-col gap-2">
                     {event.contact.phone && (
                       <a href={`tel:${event.contact.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: BODY, textDecoration: "none" }}>
