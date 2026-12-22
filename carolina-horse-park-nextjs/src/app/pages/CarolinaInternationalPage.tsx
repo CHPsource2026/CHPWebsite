@@ -752,6 +752,7 @@ export function CarolinaInternationalPage() {
               </div>
               <p className="mb-4" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.8 }}>
                 Carolina Horse Park offers <strong style={{ color: HEADING }}>192 permanent stalls</strong> with ventilation and sturdy construction. Wash racks, water access, and spacious grounds are available close to competition arenas and cross-country courses.
+                {" "}We are proud to offer FEI Stabling options in addition to our permanent stabling.
               </p>
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>
                 Stabling Manager: <strong style={{ color: HEADING }}>To Be Announced.</strong>
