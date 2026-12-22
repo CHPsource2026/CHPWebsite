@@ -107,7 +107,7 @@ function WinnersList({ winners }: { winners: AwardWinner[] }) {
       {winners.map((winner, index) => (
         <li
           key={`${winner.place}-${winner.recipient}`}
-          className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-x-3 py-2.5 xl:grid-cols-[3.5rem_minmax(0,1fr)] xl:gap-x-2 xl:py-1.5"
+          className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-x-3 py-2.5 lg:grid-cols-1 lg:gap-y-0.5 lg:py-1.5 xl:grid-cols-[3.5rem_minmax(0,1fr)] xl:gap-x-2"
           style={{ borderTop: index === 0 ? "none" : `1px solid ${BORDER}` }}
         >
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", fontWeight: 700, color: ACCENT, letterSpacing: "0.08em", textTransform: "uppercase" }}>
@@ -304,7 +304,7 @@ export function WarHorsePage() {
                 </div>
               </motion.div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 [&>article]:min-w-0 [&>article]:p-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3 [&>article]:min-w-0 [&>article]:p-4 lg:[&>article]:p-3">
                 <AwardPanel eyebrow="Second Chance Award" title="Second Chance Award Winners">
                   <WinnersList winners={secondChanceWinners} />
                 </AwardPanel>
@@ -314,7 +314,7 @@ export function WarHorsePage() {
                     <p style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.7 }}>
                       The award honors a pony and Junior rider combination competing at Starter or Green as Grass Horse Trials throughout the 2026 WHES events.
                     </p>
-                    <div className="px-4 py-3" style={{ background: BG, borderRadius: "8px" }}>
+                    <div className="px-4 py-3 lg:px-2.5" style={{ background: BG, borderRadius: "8px" }}>
                       <span className="mb-1 block text-xs" style={{ fontFamily: "'Space Mono', monospace", color: ACCENT, letterSpacing: "0.16em", textTransform: "uppercase" }}>Winner</span>
                       <strong style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", color: HEADING }}>Caly Shouldis on Bo on the Go</strong>
                     </div>
@@ -322,7 +322,7 @@ export function WarHorsePage() {
                 </AwardPanel>
 
                 <AwardPanel eyebrow="43 Points" title="Top Team: The Valkyries">
-                  <div className="mb-4 px-4 py-3" style={{ background: `${ACCENT}10`, borderLeft: `3px solid ${ACCENT}`, borderRadius: "0 6px 6px 0" }}>
+                  <div className="mb-4 px-4 py-3 lg:px-2.5" style={{ background: `${ACCENT}10`, borderLeft: `3px solid ${ACCENT}`, borderRadius: "0 6px 6px 0" }}>
                     <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", fontWeight: 600, color: HEADING }}>2026 WHES Team Champions</span>
                   </div>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -332,7 +332,7 @@ export function WarHorsePage() {
                       "Amy Warren on Ballymores Southern Belle",
                       "Morgan Wathen on Queen of Hearts",
                     ].map(member => (
-                      <li key={member} className="flex items-start gap-3">
+                      <li key={member} className="flex items-start gap-3 lg:gap-2">
                         <Star size={14} color={ACCENT} fill={`${ACCENT}22`} style={{ flexShrink: 0, marginTop: "4px" }} />
                         <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.55 }}>{member}</span>
                       </li>
@@ -486,10 +486,10 @@ export function WarHorsePage() {
             </div>
 
             {/* Highlights */}
-            <div className="mb-20 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className="mb-20 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
               {highlights.map((h, i) => (
                 <motion.div key={h.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.07 }} viewport={{ once: true }}
-                  className="min-w-0 p-5 xl:p-4" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px", boxShadow: "0 2px 12px rgba(26,43,31,0.05)" }}>
+                  className="min-w-0 p-5 lg:p-3" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px", boxShadow: "0 2px 12px rgba(26,43,31,0.05)" }}>
                   <div className="w-10 h-10 flex items-center justify-center mb-4" style={{ background: `${ACCENT}15`, borderRadius: "6px" }}>{h.icon}</div>
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "17px", fontWeight: 600, color: HEADING, marginBottom: "6px" }}>{h.title}</div>
                   <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.6 }}>{h.desc}</div>
