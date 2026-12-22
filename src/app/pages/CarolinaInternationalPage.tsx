@@ -698,7 +698,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           02 — COMPETITOR INFORMATION (moved below spectator)
       ══════════════════════════════════════════ */}
-      <section className="py-20" style={{ background: BG }}>
+      <section className="pt-20 pb-8" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <SectionHeading
             eyebrow="For Competitors"
@@ -838,7 +838,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           03 — SPONSORSHIP INFORMATION
       ══════════════════════════════════════════ */}
-      <section className="pt-20 pb-6" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
+      <section className="pt-8 pb-6" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(circle at 30% 60%, ${ACCENT}08 0%, transparent 55%)`, pointerEvents: "none" }} />
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-start">
