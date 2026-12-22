@@ -468,10 +468,10 @@ export function CarolinaInternationalPage() {
               </div>
               <div className="overflow-hidden" style={{ borderRadius: "8px", height: "210px" }}>
                 <ImageWithFallback
-                  src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/20250314-code.CarolinaInternationalatCarolinaHorseParkon2025-03-14.094155.webp"
-                  alt="Riders walking the show jumping course at the Carolina International"
+                  src="/assets/carolina-international-water-jump.webp"
+                  alt="A rider in a red helmet and a horse clearing a cross-country water jump"
                   className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 30%" }}
+                  style={{ objectPosition: "60% center" }}
                 />
               </div>
             </div>
@@ -725,15 +725,15 @@ export function CarolinaInternationalPage() {
             </div>
 
             {/* Horse and rider photos */}
-            <div className="grid items-start gap-4 sm:grid-cols-[4fr_9fr]">
-              <div className="mx-auto aspect-[2/3] w-full max-w-xs overflow-hidden rounded-lg sm:max-w-none">
+            <div className="mx-auto grid max-w-xl items-start gap-4 sm:grid-cols-[4fr_9fr]">
+              <div className="mx-auto aspect-[2/3] w-full max-w-44 overflow-hidden rounded-lg sm:max-w-none">
                 <ImageWithFallback
                   src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CI6B2340.webp"
                   alt="Rider in a navy coat on a chestnut horse at the Carolina International"
                   className="h-full w-full object-contain"
                 />
               </div>
-              <div className="aspect-[3/2] overflow-hidden rounded-lg">
+              <div className="mx-auto aspect-[3/2] w-full max-w-sm overflow-hidden rounded-lg sm:max-w-none">
                 <ImageWithFallback
                   src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CIS_4853.webp"
                   alt="Rider in a wide-brimmed hat on a chestnut horse at the Carolina International"

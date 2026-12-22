@@ -136,6 +136,8 @@
 # Hostinger's static deploy does not hydrate Git LFS objects.
 public/assets/carolina-horse-park-facilities-map.jpg -filter -diff -merge -text
 carolina-horse-park-nextjs/public/assets/carolina-horse-park-facilities-map.jpg -filter -diff -merge -text
+public/assets/carolina-international-water-jump.webp -filter -diff -merge -text
+carolina-horse-park-nextjs/public/assets/carolina-international-water-jump.webp -filter -diff -merge -text
 public/downloads/2027-Pipe-Opener-Entry-Form.docx -filter -diff -merge -text
 carolina-horse-park-nextjs/public/downloads/2027-Pipe-Opener-Entry-Form.docx -filter -diff -merge -text
 
