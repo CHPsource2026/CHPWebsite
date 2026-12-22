@@ -492,7 +492,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           01 — SPECTATOR INFORMATION (moved above competitor)
       ══════════════════════════════════════════ */}
-      <section className="py-20" style={{ background: BG2 }}>
+      <section className="pt-20 pb-8" style={{ background: BG2 }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <SectionHeading
             eyebrow="For Spectators"
@@ -698,7 +698,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           02 — COMPETITOR INFORMATION (moved below spectator)
       ══════════════════════════════════════════ */}
-      <section className="pt-20 pb-8" style={{ background: BG }}>
+      <section className="py-8" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <SectionHeading
             eyebrow="For Competitors"
