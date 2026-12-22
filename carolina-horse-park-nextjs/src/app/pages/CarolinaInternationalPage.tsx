@@ -866,30 +866,6 @@ export function CarolinaInternationalPage() {
                 />
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a
-                  href="https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/CHP-Brand-Partnerships-2.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 transition-all duration-200"
-                  style={{ ...btnPrimary, textDecoration: "none" }}
-                  onMouseEnter={(e) => applyBtnHover(e.currentTarget as HTMLElement, true)}
-                  onMouseLeave={(e) => applyBtnLeave(e.currentTarget as HTMLElement, true)}
-                  onMouseDown={(e) => applyBtnActive(e.currentTarget as HTMLElement)}>
-                  CHP Brand Sponsorships <ExternalLink size={11} />
-                </a>
-                <a
-                  href="https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/Carolina-International-Sponsorships-2.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 transition-all duration-200"
-                  style={{ ...btnPrimary, textDecoration: "none" }}
-                  onMouseEnter={(e) => applyBtnHover(e.currentTarget as HTMLElement, true)}
-                  onMouseLeave={(e) => applyBtnLeave(e.currentTarget as HTMLElement, true)}
-                  onMouseDown={(e) => applyBtnActive(e.currentTarget as HTMLElement)}>
-                  2027 CI Sponsorship Opportunities <ExternalLink size={11} />
-                </a>
-              </div>
             </div>
 
             {/* Contact cards */}
@@ -943,6 +919,25 @@ export function CarolinaInternationalPage() {
                   ))}
                 </ul>
               </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: "CHP Brand Sponsorships", href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/CHP-Brand-Partnerships-2.pdf" },
+                  { label: "2027 CI Sponsorship Opportunities", href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/Carolina-International-Sponsorships-2.pdf" },
+                ].map(({ label, href }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 max-w-full items-center gap-2 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:transition-colors"
+                    style={{ ...btnPrimary, fontSize: "14px", letterSpacing: "0.03em" }}
+                    onMouseEnter={(e) => applyBtnHover(e.currentTarget, true)}
+                    onMouseLeave={(e) => applyBtnLeave(e.currentTarget, true)}
+                    onMouseDown={(e) => applyBtnActive(e.currentTarget)}>
+                    {label} <ExternalLink size={11} className="shrink-0" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -980,7 +975,7 @@ export function CarolinaInternationalPage() {
           {/* Media reach */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { value: "94,000", label: "Annual Visits", desc: "~2.7 visitors per competitor, across 42 competition weeks" },
+              { value: "45,000", label: "Annual Visits", desc: "~2.7 visitors per competitor, across 42 competition weeks" },
               { value: "21,000", label: "Social Media Followers", desc: "Our influencers have a reach to millions!" },
               { value: "6,600", label: "Email Newsletter Subscribers", desc: "Direct inbox access to our most engaged community members" },
               { value: "72,000", label: "Website Visits", desc: "Interactive brand engagement" },
