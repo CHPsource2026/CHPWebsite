@@ -838,7 +838,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           03 — SPONSORSHIP INFORMATION
       ══════════════════════════════════════════ */}
-      <section className="py-20" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
+      <section className="pt-20 pb-6" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(circle at 30% 60%, ${ACCENT}08 0%, transparent 55%)`, pointerEvents: "none" }} />
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-start">
@@ -852,7 +852,7 @@ export function CarolinaInternationalPage() {
               </p>
 
               {/* Setters' Run Farm sign photo */}
-              <div className="mb-8 overflow-hidden" style={{ borderRadius: "10px", height: "260px" }}>
+              <div className="overflow-hidden" style={{ borderRadius: "10px", height: "260px" }}>
                 <ImageWithFallback
                   src="https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CarolinaInternational-096421-Copy1.webp"
                   alt="Two attendees pose in front of the Setters' Run Farm Carolina International sign"
@@ -941,7 +941,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           REACH & MEDIA METRICS
       ══════════════════════════════════════════ */}
-      <section className="py-16" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
+      <section className="pt-6 pb-16" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `radial-gradient(ellipse at 70% 50%, ${ACCENT}10 0%, transparent 60%)` }} />
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
           <div className="text-center mb-10">
