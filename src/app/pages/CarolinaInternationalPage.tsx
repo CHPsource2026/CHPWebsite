@@ -189,7 +189,7 @@ function GallerySection() {
   };
 
   return (
-    <section style={{ background: "#0a1a0e", padding: "96px 0" }}>
+    <section className="pt-8 pb-24" style={{ background: "#0a1a0e" }}>
       <div className="max-w-7xl mx-auto px-6 md:px-16">
         <motion.div
           className="mb-12"
@@ -725,13 +725,13 @@ export function CarolinaInternationalPage() {
             </div>
 
             {/* Horse and rider photos */}
-            <div className="mx-auto grid max-w-[46rem] items-start gap-4 sm:grid-cols-[4fr_9fr_4fr]">
+            <div className="mx-auto grid max-w-xs grid-cols-2 items-start gap-3 sm:max-w-[42rem] sm:grid-cols-[4fr_9fr_4fr]">
               {[
                 { src: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CI6B2340.webp", alt: "Rider in a navy coat on a chestnut horse at the Carolina International", portrait: true },
                 { src: "/assets/carolina-international-show-jump.webp", alt: "Rider in a red coat clearing a show jump on a dark horse", portrait: false },
                 { src: "/assets/carolina-international-water-run.webp", alt: "Horse and rider splashing through water on the cross-country course", portrait: true },
               ].map(({ src, alt, portrait }) => (
-                <div key={src} className={`mx-auto w-full overflow-hidden rounded-lg sm:max-w-none ${portrait ? "aspect-[2/3] max-w-44" : "aspect-[3/2] max-w-sm"}`}>
+                <div key={src} className={`w-full overflow-hidden rounded-lg ${portrait ? "aspect-[2/3]" : "order-last col-span-2 aspect-[3/2] sm:order-none sm:col-span-1"}`}>
                   <ImageWithFallback src={src} alt={alt} className="h-full w-full object-contain" />
                 </div>
               ))}
@@ -941,7 +941,7 @@ export function CarolinaInternationalPage() {
       {/* ══════════════════════════════════════════
           REACH & MEDIA METRICS
       ══════════════════════════════════════════ */}
-      <section className="pt-6 pb-16" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
+      <section className="pt-6 pb-8" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `radial-gradient(ellipse at 70% 50%, ${ACCENT}10 0%, transparent 60%)` }} />
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
           <div className="text-center mb-10">
