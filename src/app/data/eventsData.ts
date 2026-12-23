@@ -26,6 +26,7 @@ export interface EventContact {
   name: string;
   email?: string;
   phone?: string;
+  mailingAddress?: string;
 }
 
 export interface EventCharitableFeature {
@@ -108,7 +109,10 @@ const pipeOpenerEntryDetails = {
     website: "https://www.hightimephotos.com/Site-Customization/Home-Page",
   },
   contact: {
+    name: "Sarah Thomas",
     email: "secretary@carolinahorsepark.com",
+    phone: "(919) 414-4492",
+    mailingAddress: "6300 Ashemont Rd. Aberdeen, NC 28315",
   },
   description: "Start the season with a schooling day at Carolina Horse Park. Ride a Combined Test ($110), which pairs dressage with show jumping and offers divisions from Green as Grass through Advanced, or enter a standalone Dressage Test of Choice ($60). Request additional unjudged jumper rounds on the entry form for $25 per round. Start times will be posted the Wednesday before the event, and ASTM-approved helmets are required.",
   additionalInfo: "Use one form per horse and select the date you’re entering. Include payment, a Carolina Horse Park release, and a current negative Coggins test (within 12 months). Complete entries are accepted first come, first served and must reach the secretary by closing day. For entry questions, contact secretary@carolinahorsepark.com.",
