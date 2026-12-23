@@ -85,7 +85,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="py-28 px-6 md:px-16 relative overflow-hidden"
+      className="py-(--section-space) px-6 md:px-16 relative overflow-hidden"
       style={{ background: A.bg }}
     >
       <div className="relative max-w-7xl mx-auto">
@@ -183,7 +183,7 @@ export function AboutSection() {
 export function SponsorsSection() {
   return (
     <section style={{ background: "#F0ECE0", borderTop: "1px solid rgba(26,43,31,0.08)" }}>
-      <div className="max-w-7xl mx-auto px-6 md:px-16 pt-16 pb-4 text-center">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 pt-(--section-space) pb-4 text-center">
         <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: "#c9a84c", letterSpacing: "0.2em", textTransform: "uppercase" }}>
           Proud Partners
         </span>
@@ -195,7 +195,7 @@ export function SponsorsSection() {
         </p>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
         <div
           style={{
             display: "grid",
@@ -243,7 +243,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="py-20 px-6 md:px-16"
+      className="py-(--section-space) px-6 md:px-16"
       style={{ background: T.bg, borderTop: `1px solid ${T.border}`, transition: "background 0.4s ease" }}
     >
       <div className="max-w-7xl mx-auto">

@@ -106,7 +106,7 @@ export function VersatileGroundsPage() {
       </div>
 
       {/* ── What we offer ────────────────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-20">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
         <div className="text-center mb-12">
           <Eyebrow>The Grounds</Eyebrow>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem,3vw,2.4rem)", fontWeight: 700, color: HEADING }}>
@@ -135,7 +135,7 @@ export function VersatileGroundsPage() {
       </div>
 
       {/* ── Aerial grounds showcase ───────────────────────────────────────── */}
-      <div style={{ background: CREAM, paddingBottom: "80px" }}>
+      <div style={{ background: CREAM, paddingBottom: "var(--section-space)" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div style={{ borderRadius: "14px", overflow: "hidden", position: "relative" }}>
             <img src={imgAerial} alt="Aerial view of Carolina Horse Park"
@@ -152,7 +152,7 @@ export function VersatileGroundsPage() {
       </div>
 
       {/* ── Outdoor sports ────────────────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-20">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}
             style={{ borderRadius: "12px", overflow: "hidden" }}>
@@ -190,7 +190,7 @@ export function VersatileGroundsPage() {
 
       {/* ── Weddings — hero photo ─────────────────────────────────────────── */}
       <div style={{ background: HEADING, overflow: "hidden" }}>
-        <div className="max-w-7xl mx-auto px-6 md:px-16 py-20">
+        <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
               <Eyebrow light>Weddings at Carolina Horse Park</Eyebrow>
@@ -225,7 +225,7 @@ export function VersatileGroundsPage() {
       </div>
 
       {/* ── Ceremony venues ──────────────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-20">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
         <div className="text-center mb-12">
           <Eyebrow>Ceremony & Reception Venues</Eyebrow>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem,3vw,2.4rem)", fontWeight: 700, color: HEADING }}>
@@ -312,7 +312,7 @@ export function VersatileGroundsPage() {
 
       {/* ── Wedding details table ─────────────────────────────────────────── */}
       <div style={{ background: FOREST }}>
-        <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
+        <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}
               style={{ borderRadius: "12px", overflow: "hidden", boxShadow: "0 20px 50px rgba(0,0,0,0.35)" }}>
@@ -345,7 +345,7 @@ export function VersatileGroundsPage() {
       </div>
 
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
-      <div style={{ background: FOREST, paddingTop: "72px", paddingBottom: "72px" }}>
+      <div style={{ background: FOREST, paddingTop: "var(--section-space)", paddingBottom: "var(--section-space)" }}>
         <div className="max-w-3xl mx-auto px-6 text-center">
           <Eyebrow light>Inquire Today</Eyebrow>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem,3vw,2.6rem)", fontWeight: 700, color: IVORY, marginBottom: "16px" }}>

@@ -169,7 +169,7 @@ export function VolunteerPage() {
       />
 
       {/* ── Why Volunteer ─── text left · Dave Slagle photo right ────────────── */}
-      <section style={{ background: BG, padding: "80px 0" }}>
+      <section style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-14 items-stretch">
 
@@ -255,7 +255,7 @@ export function VolunteerPage() {
       </div>
 
       {/* ── Volunteer Perks ─── Awards Team photo left · text+cards right ──────── */}
-      <section style={{ background: DARK, padding: "96px 0", position: "relative", overflow: "hidden" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0", position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse at 80% 40%, ${ACCENT}18 0%, transparent 55%)` }} />
 
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
@@ -312,7 +312,7 @@ export function VolunteerPage() {
       </section>
 
       {/* ── Volunteer Positions ─── action photo left · tabs+cards right ─────── */}
-      <section style={{ background: BG2, padding: "96px 0" }}>
+      <section style={{ background: BG2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-5 gap-12 items-start">
 
@@ -368,7 +368,7 @@ export function VolunteerPage() {
       </section>
 
       {/* ── FAQ ─── questions left · Veronica photo right ────────────────────── */}
-      <section style={{ background: BG, padding: "96px 0" }}>
+      <section style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-5 gap-14 items-start">
 
@@ -421,7 +421,7 @@ export function VolunteerPage() {
         <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(8,20,12,0.88) 0%, rgba(8,20,12,0.65) 55%, rgba(8,20,12,0.30) 100%)" }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(8,20,12,0.6) 0%, transparent 50%)" }} />
 
-        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-20 w-full">
+        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-(--section-space) w-full">
           <motion.div className="max-w-xl" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} viewport={{ once: true }}>
             <Clock size={28} color={GOLD} style={{ marginBottom: "20px" }} />
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.05, marginBottom: "18px" }}>

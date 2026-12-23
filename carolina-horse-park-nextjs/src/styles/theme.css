@@ -1,5 +1,16 @@
 @custom-variant dark (&:is(.dark *));
 
+/* Match the compact section rhythm used on the Support page. */
+:root {
+  --section-space: 2rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --section-space: 2.5rem;
+  }
+}
+
 :root {
   --font-size: 16px;
   --background: #0c1810;

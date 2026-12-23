@@ -76,7 +76,7 @@ export function DonorPage() {
       <DonorPortal homepageLayout hideSteward />
 
       {/* ── Buy A Brick ──────────────────────────────────────────────────── */}
-      <section style={{ paddingBottom: "72px" }} className="px-6 md:px-16">
+      <section style={{ paddingBottom: "var(--section-space)" }} className="px-6 md:px-16">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
@@ -171,7 +171,7 @@ export function DonorPage() {
       </section>
 
       {/* ── Our Impact ───────────────────────────────────────────────────── */}
-      <section style={{ padding: "80px 0" }}>
+      <section style={{ padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div className="mb-12" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.26em", textTransform: "uppercase" }}>Our Impact</span>

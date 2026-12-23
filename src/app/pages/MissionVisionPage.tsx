@@ -55,10 +55,10 @@ export function MissionVisionPage() {
       <section className="relative overflow-hidden" style={{ background: DARK }}>
         <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(ellipse at 20% 50%, ${ACCENT}12 0%, transparent 55%), radial-gradient(ellipse at 80% 50%, ${ACCENT2}08 0%, transparent 50%)`, pointerEvents: "none" }} />
 
-        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-24">
+        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
 
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}
-            className="flex items-center gap-6 mb-20">
+            className="flex items-center gap-6 mb-(--section-space)">
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.3em", textTransform: "uppercase", flexShrink: 0 }}>What Drives Us</span>
             <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${ACCENT}40, transparent)` }} />
           </motion.div>
@@ -68,7 +68,7 @@ export function MissionVisionPage() {
             {/* Mission */}
             <motion.div
               initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}
-              className="pr-0 md:pr-16 pb-16 md:pb-0"
+              className="pr-0 md:pr-16 pb-(--section-space) md:pb-0"
             >
               <div aria-hidden style={{ fontFamily: "'Playfair Display', serif", fontSize: "120px", lineHeight: 0.8, color: `${ACCENT}18`, marginBottom: "24px", userSelect: "none" }}>"</div>
 
@@ -92,7 +92,7 @@ export function MissionVisionPage() {
             {/* Vision */}
             <motion.div
               initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}
-              className="pt-16 md:pt-0 md:pl-16"
+              className="pt-(--section-space) md:pt-0 md:pl-16"
             >
               <div aria-hidden style={{ fontFamily: "'Playfair Display', serif", fontSize: "120px", lineHeight: 0.8, color: `${ACCENT2}18`, marginBottom: "24px", userSelect: "none" }}>"</div>
 
@@ -113,13 +113,13 @@ export function MissionVisionPage() {
           </div>
 
           <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}
-            className="mt-20" style={{ height: "1px", background: `linear-gradient(to right, ${ACCENT}50, ${ACCENT2}40, transparent)`, transformOrigin: "left" }} />
+            className="mt-(--section-space)" style={{ height: "1px", background: `linear-gradient(to right, ${ACCENT}50, ${ACCENT2}40, transparent)`, transformOrigin: "left" }} />
 
         </div>
       </section>
 
       {/* ── Three Pillars ── */}
-      <section style={{ background: BG, padding: "96px 0" }}>
+      <section style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="max-w-2xl mb-14">
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>How We Live It</span>
@@ -150,7 +150,7 @@ export function MissionVisionPage() {
       </section>
 
       {/* ── Founding Context ── */}
-      <section style={{ background: "#e8e4d6", padding: "96px 0" }}>
+      <section style={{ background: "#e8e4d6", padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
@@ -181,7 +181,7 @@ export function MissionVisionPage() {
       </section>
 
       {/* ── CTA row ── */}
-      <section style={{ background: DARK, padding: "72px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16 flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
             <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 2.5vw, 2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2 }}>

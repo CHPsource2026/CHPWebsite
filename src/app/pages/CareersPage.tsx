@@ -63,7 +63,7 @@ export function CareersPage() {
       />
 
       {/* ── Open Positions ───────────────────────────────────────────────────── */}
-      <section style={{ background: BG2, padding: "80px 0" }}>
+      <section style={{ background: BG2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
 
           <motion.div
@@ -263,7 +263,7 @@ export function CareersPage() {
       </section>
 
       {/* ── Strategic Foundation ─────────────────────────────────────────────── */}
-      <section style={{ background: DARK, padding: "80px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
 
@@ -315,7 +315,7 @@ export function CareersPage() {
       </section>
 
       {/* ── Our Team & Mission ───────────────────────────────────────────────── */}
-      <section style={{ background: BG, padding: "80px 0" }}>
+      <section style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
 

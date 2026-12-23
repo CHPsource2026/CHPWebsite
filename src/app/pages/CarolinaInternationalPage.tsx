@@ -203,7 +203,7 @@ function GallerySection() {
   };
 
   return (
-    <section className="pt-8 pb-24" style={{ background: "#0a1a0e" }}>
+    <section className="pt-8 pb-(--section-space)" style={{ background: "#0a1a0e" }}>
       <div className="max-w-7xl mx-auto px-6 md:px-16">
         <motion.div
           className="mb-12"
@@ -457,7 +457,7 @@ export function CarolinaInternationalPage() {
       </div>
 
       {/* ── Intro ── */}
-      <section className="pt-16 pb-8" style={{ background: BG }}>
+      <section className="pt-(--section-space) pb-8" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16 grid md:grid-cols-2 gap-16 items-center">
           <div>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.2em", textTransform: "uppercase" }}>The Premier Event</span>

@@ -60,7 +60,7 @@ export function BoardCarousel() {
   if (!member) return null;
 
   return (
-    <section className="py-24 overflow-hidden" style={{ background: BG2 }}>
+    <section className="py-(--section-space) overflow-hidden" style={{ background: BG2 }}>
       <div className="max-w-7xl mx-auto px-6 md:px-16">
 
         {/* Section heading */}

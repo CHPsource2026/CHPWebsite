@@ -123,7 +123,7 @@ export function SatpHauntedClassicPage() {
       </div>
 
       {/* Dark info bar */}
-      <section style={{ background: DARK, padding: "72px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-3 gap-8">
 
@@ -186,7 +186,7 @@ export function SatpHauntedClassicPage() {
       </section>
 
       {/* Bottom CTA — mirrors Sedgefield main page */}
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
         <div className="p-10 text-center" style={{ background: HEADING, borderRadius: "8px" }}>
           <img src={satpLogoWide} alt="Sedgefield at the Park" style={{ width: "340px", margin: "0 auto 24px" }} />
           <h2 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2 }}>
