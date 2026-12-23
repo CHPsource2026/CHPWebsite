@@ -103,6 +103,7 @@ const events = [
     name: "Five Points Horse Trials",
     month: "August",
     icon: <Trophy size={20} color={ACCENT} />,
+    note: "Treehouse Event Series year-end awards will be presented at the Five Points Horse Trials.",
   },
 ];
 
@@ -181,6 +182,9 @@ export function RecognizedEventingPage() {
                   <Calendar size={12} color={ACCENT} />
                   <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.1em", textTransform: "uppercase" }}>{ev.month}</span>
                 </div>
+                {ev.note && (
+                  <p className="mt-3 text-sm leading-relaxed" style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>{ev.note}</p>
+                )}
               </motion.div>
             ))}
           </div>
