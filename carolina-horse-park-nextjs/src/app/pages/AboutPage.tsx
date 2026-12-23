@@ -64,9 +64,9 @@ export function AboutPage() {
       />
 
       {/* ── Intro + Stats ── */}
-      <section id="legacy" style={{ background: BG, padding: "96px 0" }}>
+      <section id="legacy" style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
-          <div className="grid md:grid-cols-2 gap-16 items-center mb-16">
+          <div className="grid md:grid-cols-2 gap-16 items-center mb-(--section-space)">
             <div>
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>Est. 1998 · Raeford, North Carolina</span>
               <h2 className="mt-3 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>Our Story</h2>
@@ -109,11 +109,11 @@ export function AboutPage() {
         {/* Ambient glow */}
         <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(ellipse at 20% 50%, ${ACCENT}12 0%, transparent 55%), radial-gradient(ellipse at 80% 50%, ${ACCENT2}08 0%, transparent 50%)`, pointerEvents: "none" }} />
 
-        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-24">
+        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
 
           {/* Top label row */}
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}
-            className="flex items-center gap-6 mb-20">
+            className="flex items-center gap-6 mb-(--section-space)">
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: `${ACCENT}90`, letterSpacing: "0.3em", textTransform: "uppercase", flexShrink: 0 }}>What Drives Us</span>
             <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${ACCENT}40, transparent)` }} />
           </motion.div>
@@ -124,7 +124,7 @@ export function AboutPage() {
             {/* Mission */}
             <motion.div
               initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}
-              className="pr-0 md:pr-16 pb-16 md:pb-0"
+              className="pr-0 md:pr-16 pb-(--section-space) md:pb-0"
               style={{ borderBottom: "none", borderRight: "none" }}
             >
               {/* Giant decorative quote mark */}
@@ -151,7 +151,7 @@ export function AboutPage() {
             {/* Vision */}
             <motion.div
               initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}
-              className="pt-16 md:pt-0 md:pl-16"
+              className="pt-(--section-space) md:pt-0 md:pl-16"
             >
               <div aria-hidden style={{ fontFamily: "'Playfair Display', serif", fontSize: "120px", lineHeight: 0.8, color: `${ACCENT2}18`, marginBottom: "24px", userSelect: "none" }}>"</div>
 
@@ -173,7 +173,7 @@ export function AboutPage() {
 
           {/* Bottom accent bar */}
           <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}
-            className="mt-20" style={{ height: "1px", background: `linear-gradient(to right, ${ACCENT}50, ${ACCENT2}40, transparent)`, transformOrigin: "left" }} />
+            className="mt-(--section-space)" style={{ height: "1px", background: `linear-gradient(to right, ${ACCENT}50, ${ACCENT2}40, transparent)`, transformOrigin: "left" }} />
 
         </div>
       </section>
@@ -181,7 +181,7 @@ export function AboutPage() {
       <SectionDivider label="What We Do" />
 
       {/* ── What We Do — pillar cards ── */}
-      <section id="impact" style={{ background: BG, padding: "96px 0" }}>
+      <section id="impact" style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="max-w-2xl mb-14">
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>Our Programs</span>
@@ -214,7 +214,7 @@ export function AboutPage() {
       </section>
 
       {/* ── Land Stewardship — teaser linking to dedicated page ── */}
-      <section id="conservation" className="relative overflow-hidden" style={{ background: DARK, padding: "96px 0" }}>
+      <section id="conservation" className="relative overflow-hidden" style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="absolute inset-0" style={{ background: "url(https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&h=700&fit=crop&auto=format) center/cover", opacity: 0.12 }} />
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
         <div className="grid md:grid-cols-2 gap-16 items-center">
@@ -263,7 +263,7 @@ export function AboutPage() {
       <SectionDivider label="Testimonials" />
 
       {/* ── Competitor Testimonials ── */}
-      <section id="news" style={{ background: BG, padding: "96px 0" }}>
+      <section id="news" style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="max-w-xl mb-12">
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: EYEBROW, letterSpacing: "0.2em", textTransform: "uppercase" }}>From Our Competitors</span>
@@ -292,7 +292,7 @@ export function AboutPage() {
       <SectionDivider label="Venue & Opportunities" />
 
       {/* ── Stabling + Employment ── */}
-      <section style={{ background: BG2, padding: "96px 0" }}>
+      <section style={{ background: BG2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
         <div className="grid md:grid-cols-2 gap-6">
           <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }}
@@ -347,7 +347,7 @@ export function AboutPage() {
         {/* Ambient glow */}
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `radial-gradient(ellipse at 70% 60%, ${ACCENT}10 0%, transparent 55%)` }} />
 
-        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-24">
+        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
 
 
           <div className="grid lg:grid-cols-2 gap-12 items-start">

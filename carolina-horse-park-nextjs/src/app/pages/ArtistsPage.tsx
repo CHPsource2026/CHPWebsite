@@ -207,7 +207,7 @@ export function ArtistsPage() {
       />
 
       {/* ── Supporting Local Artists ─────────────────────────────────────── */}
-      <section style={{ padding: "80px 0" }}>
+      <section style={{ padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -248,7 +248,7 @@ export function ArtistsPage() {
 
           {/* ── Featured Artist Cards ──────────────────────────────────────── */}
           <motion.div
-            className="mt-16 pt-14"
+            className="mt-(--section-space) pt-6"
             style={{ borderTop: `1px solid ${ACCENT}20` }}
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }} viewport={{ once: true }}
@@ -296,7 +296,7 @@ export function ArtistsPage() {
       </section>
 
       {/* ── Snowman Auction Feature ──────────────────────────────────────── */}
-      <section id="snowman-auction" style={{ background: DARK, padding: "96px 0" }}>
+      <section id="snowman-auction" style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
 
           <motion.div
@@ -318,7 +318,7 @@ export function ArtistsPage() {
 
           {/* 5-image collage: top row 3, bottom row 2 */}
           <motion.div
-            className="mb-16"
+            className="mb-(--section-space)"
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }} viewport={{ once: true }}
           >
@@ -398,7 +398,7 @@ export function ArtistsPage() {
           <motion.div
             initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }} viewport={{ once: true }}
-            className="mt-16"
+            className="mt-(--section-space)"
             style={{ background: GOLD, borderRadius: "12px", padding: "48px 40px", textAlign: "center" }}
           >
             <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.65, marginBottom: "14px" }}>
@@ -422,7 +422,7 @@ export function ArtistsPage() {
       </section>
 
       {/* ── Frederick Schmid Gallery ─────────────────────────────────────── */}
-      <section style={{ background: BG2, padding: "80px 0" }}>
+      <section style={{ background: BG2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div
             className="mb-10"
@@ -442,7 +442,7 @@ export function ArtistsPage() {
       </section>
 
       {/* ── Cassidy Oeltjen ───────────────────────────────────────────────── */}
-      <section id="cassidy-section" style={{ background: BG, padding: "96px 0" }}>
+      <section id="cassidy-section" style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
 
           <motion.div
@@ -510,7 +510,7 @@ export function ArtistsPage() {
       </section>
 
       {/* ── Cassidy Gallery ───────────────────────────────────────────────── */}
-      <section style={{ background: BG2, padding: "80px 0" }}>
+      <section style={{ background: BG2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div
             className="mb-10"
@@ -530,7 +530,7 @@ export function ArtistsPage() {
       </section>
 
       {/* ── Closing quote ────────────────────────────────────────────────── */}
-      <section style={{ background: BG2, padding: "64px 0" }}>
+      <section style={{ background: BG2, padding: "var(--section-space) 0" }}>
         <div className="max-w-3xl mx-auto px-6 md:px-16 text-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}

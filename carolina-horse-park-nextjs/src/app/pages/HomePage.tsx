@@ -68,7 +68,7 @@ function GetInvolvedSection() {
   ];
 
   return (
-    <section className="py-20 px-6 md:px-16" style={{ background: BG }}>
+    <section className="py-(--section-space) px-6 md:px-16" style={{ background: BG }}>
       <div className="max-w-7xl mx-auto">
         <motion.div
           className="mb-10"
@@ -137,7 +137,7 @@ function GetInvolvedSection() {
 function NewsDeskSection() {
   const GOLD = "#c9a84c";
   return (
-    <section className="px-6 md:px-16 pb-20" aria-labelledby="news-desk-heading">
+    <section className="px-6 md:px-16 pb-(--section-space)" aria-labelledby="news-desk-heading">
       <div className="max-w-7xl mx-auto">
         <a
           href="/about/news-media"
@@ -191,7 +191,7 @@ function OurLegacyTopSection() {
   ];
   const BG = "#dcdbc0"; const HEADING = "#1a2b1f"; const BODY = "rgba(26,43,31,0.65)"; const GOLD = "#c9a84c"; const CARD = "rgba(255,255,255,0.55)"; const BORDER = "rgba(201,168,76,0.3)";
   return (
-    <section id="our-legacy" className="py-28 px-6 md:px-16" style={{ background: BG }}>
+    <section id="our-legacy" className="py-(--section-space) px-6 md:px-16" style={{ background: BG }}>
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
@@ -233,7 +233,7 @@ function OurLegacyTopSection() {
 function OurLegacyFullSection() {
   const BG = "#dcdbc0"; const HEADING = "#1a2b1f"; const BODY = "rgba(26,43,31,0.65)"; const GOLD = "#c9a84c"; const STAT_BG = "rgba(255,255,255,0.4)"; const BORDER = "rgba(201,168,76,0.3)";
   return (
-    <section id="our-legacy-2" className="py-28 px-6 md:px-16" style={{ background: BG }}>
+    <section id="our-legacy-2" className="py-(--section-space) px-6 md:px-16" style={{ background: BG }}>
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-stretch mb-16">
           <div className="flex flex-col">

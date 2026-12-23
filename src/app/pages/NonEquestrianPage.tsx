@@ -84,7 +84,7 @@ export function NonEquestrianPage() {
       />
 
       {/* ── 02 · More Community Events ───────────────────────────────────── */}
-      <section style={{ background: IVORY, padding: "96px 0" }}>
+      <section style={{ background: IVORY, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
 
           <motion.div className="mb-14"
@@ -134,7 +134,7 @@ export function NonEquestrianPage() {
       </section>
 
       {/* ── 03 · Educational Programs ────────────────────────────────────── */}
-      <section style={{ background: DARK, padding: "96px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -185,7 +185,7 @@ export function NonEquestrianPage() {
       </section>
 
       {/* ── 04 · Get Involved ────────────────────────────────────────────── */}
-      <section style={{ background: IVORY2, padding: "96px 0" }}>
+      <section style={{ background: IVORY2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
 
           <motion.div className="mb-10"

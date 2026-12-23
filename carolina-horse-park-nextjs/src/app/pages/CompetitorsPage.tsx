@@ -75,7 +75,7 @@ export function CompetitorsPage() {
         <EventCalendar theme="blue" />
 
         {/* 2027 Tentative Schedule button */}
-        <div className="flex justify-center pb-16 -mt-8">
+        <div className="flex justify-center pb-(--section-space) -mt-8">
           <button
             onClick={() => setShowScheduleModal(true)}
             className="inline-flex items-center gap-3 px-7 py-4 transition-all duration-200"
@@ -182,7 +182,7 @@ export function CompetitorsPage() {
 
       {/* ── Interactive Facilities Map ── */}
       <section id="interactive-facilities-map" style={{ background: COMP_DARK }}>
-        <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
+        <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Navigate the Park
           </span>
@@ -214,8 +214,8 @@ export function CompetitorsPage() {
       </section>
 
       {/* ── Stabling & Venue — cream ── */}
-      <div id="stabling" className="max-w-7xl mx-auto px-6 md:px-16 pt-16 pb-0">
-        <div className="grid md:grid-cols-2 gap-10 mb-16">
+      <div id="stabling" className="max-w-7xl mx-auto px-6 md:px-16 pt-(--section-space) pb-0">
+        <div className="grid md:grid-cols-2 gap-10 mb-(--section-space)">
           <div>
             <h2 className="mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "28px", fontWeight: 700, color: HEADING }}>Stabling & Venue</h2>
             <p className="mb-5" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.8 }}>
@@ -248,10 +248,10 @@ export function CompetitorsPage() {
       </div>
 
       {/* ── Horse Health Forms — cream ── */}
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
 
         {/* Horse Health Forms & Documentation */}
-        <div className="grid md:grid-cols-2 gap-10 mb-16 items-center">
+        <div className="grid md:grid-cols-2 gap-10 mb-(--section-space) items-center">
 
           {/* Image — left, fills full height of content column */}
           <div className="overflow-hidden" style={{ borderRadius: "8px", border: `1px solid ${BORDER}` }}>
@@ -317,7 +317,7 @@ export function CompetitorsPage() {
 
       {/* FAQ — dark navy competitors palette */}
       <div style={{ background: COMP_DARK }}>
-        <div className="max-w-7xl mx-auto px-6 md:px-16 py-20">
+        <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Need Help?
           </span>
@@ -483,7 +483,7 @@ function VenueMapsSection() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-20" style={{ position: "relative", zIndex: 1 }}>
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)" style={{ position: "relative", zIndex: 1 }}>
 
         {/* ── Section header ── */}
         <motion.div
@@ -938,7 +938,7 @@ const lodgingPartners = [
 function LodgingPartnersSection() {
   return (
     <section style={{ background: BG }}>
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-20">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
 
         {/* Header — centered, no icons or decorative lines */}
         <motion.div

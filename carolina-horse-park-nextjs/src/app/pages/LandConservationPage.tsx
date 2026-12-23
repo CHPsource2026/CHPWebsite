@@ -98,7 +98,7 @@ export function LandConservationPage() {
       />
 
       {/* ── Stats strip ── */}
-      <section style={{ background: DARK, padding: "64px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
@@ -117,7 +117,7 @@ export function LandConservationPage() {
       </section>
 
       {/* ── Longleaf Pine Restoration ── */}
-      <section style={{ background: BG, padding: "96px 0" }}>
+      <section style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-start">
             <div>
@@ -255,7 +255,7 @@ export function LandConservationPage() {
       </section>
 
       {/* ── Fire & Future ── */}
-      <section style={{ background: DARK, padding: "96px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="rounded-xl overflow-hidden order-2 md:order-1" style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.3)" }}>
@@ -278,7 +278,7 @@ export function LandConservationPage() {
       </section>
 
       {/* ── About the Longleaf Pine Ecosystem ── */}
-      <section style={{ background: BG2, padding: "96px 0" }}>
+      <section style={{ background: BG2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="max-w-2xl mb-14">
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: HEADING, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.5 }}>Ecosystem Background</span>
@@ -326,7 +326,7 @@ export function LandConservationPage() {
       </section>
 
       {/* ── Partners ── */}
-      <section style={{ background: DARK, padding: "72px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="text-center mb-12">
             <Users size={24} color={ACCENT} style={{ margin: "0 auto 12px" }} />
@@ -358,7 +358,7 @@ export function LandConservationPage() {
       </section>
 
       {/* ── Closing CTA ── */}
-      <section style={{ background: BG, padding: "80px 0" }}>
+      <section style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16 text-center">
           <h2 className="mb-4" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2.2rem)", fontWeight: 700, color: HEADING }}>
             The Future Forest
@@ -388,7 +388,7 @@ export function LandConservationPage() {
       </section>
 
       {/* ── FORCES ── */}
-      <section style={{ background: BG2, padding: "96px 0" }}>
+      <section style={{ background: BG2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>

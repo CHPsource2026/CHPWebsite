@@ -36,7 +36,7 @@ export function BuyABrickPage() {
       />
 
       {/* ── Intro ─────────────────────────────────────────────────────── */}
-      <section style={{ padding: "80px 0 0" }}>
+      <section style={{ padding: "var(--section-space) 0 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div style={{ background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "clamp(28px,4vw,48px)" }}>
           <div className="grid md:grid-cols-2 gap-12 items-start">
@@ -156,7 +156,7 @@ export function BuyABrickPage() {
       </section>
 
       {/* ── Closing statement ─────────────────────────────────────────── */}
-      <section style={{ padding: "72px 0" }}>
+      <section style={{ padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}

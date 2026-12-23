@@ -103,7 +103,7 @@ function ReportRow({ year, href, isLast }: { year: string; href: string; isLast:
 
 export function FinancialTransparencySection() {
   return (
-    <section id="governance" style={{ background: DARK, position: "relative", overflow: "hidden", padding: "96px 0" }}>
+    <section id="governance" style={{ background: DARK, position: "relative", overflow: "hidden", padding: "var(--section-space) 0" }}>
       <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(circle at 70% 50%, ${ACCENT}08 0%, transparent 60%)`, pointerEvents: "none" }} />
 
       <div className="relative max-w-7xl mx-auto px-6 md:px-16">
