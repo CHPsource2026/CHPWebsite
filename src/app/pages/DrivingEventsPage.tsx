@@ -15,24 +15,31 @@ const HISTORY_IMAGE = "https://cms.carolinahorsepark.com/wp-content/uploads/2026
 const EVENT_IMAGE = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/10/WendyOBrien.jpg";
 const SPORT_IMAGE = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/10/Deb-Branson-1.webp";
 
+const acknowledgments = [
+  { category: "Founding Sponsors:", names: ["Pete and Cathy Thomas", "Robert and Bonnie Caie"] },
+  { category: "Cones Sponsor:", names: ["Daniel M. Rosenthal CPA"] },
+  { category: "Dressage Sponsor:", names: ["Janet Sidewater"] },
+  { category: "Donor:", names: ["Abby Shultis"] },
+];
+
 const phases = [
   {
     icon: <Flag size={22} color={ACCENT} />,
     name: "Dressage",
     description:
-      "Tests precision, obedience, rhythm and accuracy through a prescribed pattern.",
+      "Tests rhythm, obedience and precision in a set pattern.",
   },
   {
     icon: <Zap size={22} color={ACCENT} />,
     name: "Marathon",
     description:
-      "The high-energy phase. Horses and carriages cover a longer course and negotiate timed obstacles with gates, tight turns and technical challenges. This is the driving equivalent of cross-country and is generally the most exciting phase for spectators.",
+      "The cross-country phase: teams tackle timed obstacles, gates and tight turns.",
   },
   {
     icon: <Target size={22} color={ACCENT} />,
     name: "Cones",
     description:
-      "Tests speed and accuracy through a course of narrowly spaced cones, usually topped with balls that add penalties if knocked down.",
+      "Tests speed and accuracy through tight cones, with penalties for knocking off balls.",
   },
 ];
 
@@ -119,10 +126,10 @@ export function DrivingEventsPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-8 md:py-10">
 
         {/* History intro */}
-        <div className="mb-20 grid md:grid-cols-5 gap-10 md:gap-16 items-start">
+        <div className="mb-8 md:mb-10 grid md:grid-cols-5 gap-8 md:gap-12 items-start">
           <div className="md:col-span-3">
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
               20+ Years of History
@@ -158,6 +165,21 @@ export function DrivingEventsPage() {
             >
               Donation &amp; Sponsorship Form for Combined Driving
             </a>
+            <section aria-labelledby="driving-donor-acknowledgments" className="mt-6 border-t pt-5" style={{ borderColor: BORDER, color: HEADING }}>
+              <h3 id="driving-donor-acknowledgments" className="mb-4 text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Thank you to our 2027 Donors and Sponsors:
+              </h3>
+              <div className="grid gap-x-6 gap-y-4 text-sm leading-relaxed sm:grid-cols-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                {acknowledgments.map(({ category, names }) => (
+                  <div key={category}>
+                    <h4 className="mb-1 font-semibold">{category}</h4>
+                    <ul role="list">
+                      {names.map(name => <li key={name}>{name}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
           </div>
           <div className="md:col-span-2">
             <figure
@@ -198,7 +220,7 @@ export function DrivingEventsPage() {
 
         {/* 2027 Event */}
         <div
-          className="mb-20 p-10 md:p-14"
+          className="mb-8 md:mb-10 p-6 md:p-10"
           style={{ background: HEADING, borderRadius: "10px" }}
         >
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.8 }}>
@@ -272,8 +294,8 @@ export function DrivingEventsPage() {
         </div>
 
         {/* About Combined Driving */}
-        <div className="mb-20">
-          <div className="mb-12 grid md:grid-cols-5 gap-8 md:gap-12 items-center">
+        <div className="mb-8 md:mb-10">
+          <div className="mb-6 md:mb-8 grid md:grid-cols-5 gap-8 md:gap-12 items-center">
             <div className="md:col-span-3">
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                 The Sport
@@ -308,7 +330,7 @@ export function DrivingEventsPage() {
             </figure>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-4 md:gap-5">
             {phases.map((phase, i) => (
               <motion.div
                 key={phase.name}
@@ -316,26 +338,23 @@ export function DrivingEventsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 viewport={{ once: true }}
-                className="p-8"
+                className="p-5 md:p-6"
                 style={{ background: CARD, border: `1px solid ${BORDER}`, borderTop: `3px solid ${ACCENT}`, borderRadius: "8px", boxShadow: "0 2px 14px rgba(26,43,31,0.06)" }}
               >
-                <div
-                  className="w-10 h-10 flex items-center justify-center mb-5"
-                  style={{ background: `${ACCENT}15`, borderRadius: "6px" }}
-                >
-                  {phase.icon}
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.15em" }}>
+                <div className="mb-3 flex items-center gap-3">
+                  <div aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-md" style={{ background: `${ACCENT}15` }}>
+                    {phase.icon}
+                  </div>
+                  <span className="text-xs tracking-wider" style={{ fontFamily: "'Space Mono', monospace", color: HEADING }}>
                     Phase {i + 1}
                   </span>
                 </div>
-                <div
+                <h3
                   style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.25rem", fontWeight: 700, color: HEADING, marginBottom: "10px", lineHeight: 1.2 }}
                 >
                   {phase.name}
-                </div>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.75 }}>
+                </h3>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.6 }}>
                   {phase.description}
                 </p>
               </motion.div>
