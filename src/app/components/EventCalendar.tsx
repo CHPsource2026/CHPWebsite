@@ -530,7 +530,7 @@ export function EventCalendar({
   );
 
   return (
-    <section id="events" className="py-24 px-6 md:px-16 max-w-7xl mx-auto">
+    <section id="events" className="py-(--section-space) px-6 md:px-16 max-w-7xl mx-auto">
       {(compact || breadcrumb) && introBlock}
 
       {/* Compact: heading row + "View Full Calendar" link */}

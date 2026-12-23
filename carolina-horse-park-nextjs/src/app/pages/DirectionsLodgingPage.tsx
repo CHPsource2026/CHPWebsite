@@ -60,7 +60,7 @@ export default function DirectionsLodgingPage() {
       />
 
       {/* ── Getting Here ─────────────────────────────────────────────────── */}
-      <section style={{ background: FOREST, padding: "120px 0" }}>
+      <section style={{ background: FOREST, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
 
@@ -171,7 +171,7 @@ export default function DirectionsLodgingPage() {
       </section>
 
       {/* ── Where to Stay ────────────────────────────────────────────────── */}
-      <section style={{ background: IVORY2, padding: "120px 0" }}>
+      <section style={{ background: IVORY2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-12 gap-12 mb-16 items-end">
             <div className="md:col-span-7">
@@ -235,7 +235,7 @@ export default function DirectionsLodgingPage() {
       </section>
 
       {/* ── Lodging Partners ─────────────────────────────────────────────── */}
-      <section style={{ background: IVORY2, padding: "40px 0 80px" }}>
+      <section style={{ background: IVORY2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div
             className="text-center mb-14"

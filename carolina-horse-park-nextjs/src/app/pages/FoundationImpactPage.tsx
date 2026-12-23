@@ -200,7 +200,7 @@ export function FoundationImpactPage() {
         minHeight="430px"
       />
 
-      <section style={{ background: PAPER, padding: "88px 0" }}>
+      <section style={{ background: PAPER, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-20 items-start">
             <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -246,7 +246,7 @@ export function FoundationImpactPage() {
         <section
           key={group.id}
           id={group.id}
-          style={{ background: groupIndex % 2 === 0 ? BG : "#e7e5dc", padding: "100px 0" }}
+          style={{ background: groupIndex % 2 === 0 ? BG : "#e7e5dc", padding: "var(--section-space) 0" }}
         >
           <div className="max-w-7xl mx-auto px-6 md:px-16">
             <div className="grid lg:grid-cols-[0.72fr_1.28fr] gap-10 lg:gap-16 items-end mb-12">
@@ -268,7 +268,7 @@ export function FoundationImpactPage() {
         </section>
       ))}
 
-      <section className="relative overflow-hidden" style={{ background: DARK, padding: "92px 0" }}>
+      <section className="relative overflow-hidden" style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 80% 30%, ${GREEN}1c, transparent 45%)` }} />
         <div className="relative max-w-4xl mx-auto px-6 md:px-16 text-center">
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GREEN, letterSpacing: "0.22em", textTransform: "uppercase" }}>Help deepen our impact</span>

@@ -16,7 +16,7 @@ export function VisitFaqSection({ expanded = false }: { expanded?: boolean }) {
   const [openFaq, setOpenFaq] = useState<number | null>(expanded ? null : 0);
 
   return (
-    <section id="faq" style={{ background: expanded ? IVORY : IVORY2, padding: "112px 0" }}>
+    <section id="faq" style={{ background: expanded ? IVORY : IVORY2, padding: "var(--section-space) 0" }}>
       <div className="max-w-5xl mx-auto px-6 md:px-16">
         <motion.div
           initial={{ opacity: 0, y: 18 }}

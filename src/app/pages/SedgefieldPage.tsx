@@ -65,7 +65,7 @@ export function SedgefieldPage() {
         accentColor={ACCENT}
       />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
 
         {/* Hero image pair */}
         <div className="grid grid-cols-2 gap-4 mb-12">
@@ -78,7 +78,7 @@ export function SedgefieldPage() {
         </div>
 
         {/* Sedgefield at the Park 'C' featured event */}
-        <div className="mb-20 p-8 md:p-12" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "12px", borderTop: `4px solid ${ACCENT}` }}>
+        <div className="mb-(--section-space) p-8 md:p-12" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "12px", borderTop: `4px solid ${ACCENT}` }}>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING, marginBottom: "10px" }}>
             Sedgefield at the Park 'C'
           </h2>
@@ -113,7 +113,7 @@ export function SedgefieldPage() {
         </div>
 
         {/* Logo + intro */}
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
+        <div className="grid md:grid-cols-2 gap-12 items-center mb-(--section-space)">
           <div>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
               Carolina Horse Park · Raeford, NC
@@ -149,7 +149,7 @@ export function SedgefieldPage() {
         </div>
 
         {/* Highlights */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-(--section-space)">
           {highlights.map((h, i) => (
             <motion.div
               key={h.title}
@@ -171,7 +171,7 @@ export function SedgefieldPage() {
 
 
         {/* Classes + daily schedule */}
-        <div className="grid md:grid-cols-2 gap-12 mb-20 items-start">
+        <div className="grid md:grid-cols-2 gap-12 mb-(--section-space) items-start">
           <div>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Divisions</span>
             <h2 className="mt-2 mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 700, color: HEADING }}>Class Offerings</h2>
@@ -219,7 +219,7 @@ export function SedgefieldPage() {
         </div>
 
         {/* Photo gallery */}
-        <div className="mb-20">
+        <div className="mb-(--section-space)">
           <div className="flex items-end justify-between mb-6">
             <div>
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Gallery</span>
@@ -281,7 +281,7 @@ export function SedgefieldPage() {
 
 
         {/* Contact + CTA */}
-        <div className="grid md:grid-cols-2 gap-6 mb-20">
+        <div className="grid md:grid-cols-2 gap-6 mb-(--section-space)">
           <div className="p-8" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Get In Touch</span>
             <h3 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 600, color: HEADING }}>Contact the Show Office</h3>

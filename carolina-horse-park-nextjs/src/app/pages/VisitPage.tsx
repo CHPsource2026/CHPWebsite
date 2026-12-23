@@ -160,11 +160,11 @@ export function VisitPage() {
       </section>
 
       {/* ── 01 · Editorial Arrival ─────────────────────────────────────── */}
-      <section style={{ background: IVORY, padding: "100px 0 0" }}>
+      <section style={{ background: IVORY }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
 
           {/* Editorial two-column */}
-          <div className="grid md:grid-cols-12 gap-12 md:gap-20 items-center py-24">
+          <div className="grid md:grid-cols-12 gap-12 md:gap-20 items-center py-(--section-space)">
             <motion.div className="md:col-span-5"
               initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}>
@@ -219,9 +219,9 @@ export function VisitPage() {
       </section>
 
       {/* ── 02 · Three Pillars ─────────────────────────────────────────── */}
-      <section style={{ background: FOREST, padding: "120px 0" }}>
+      <section style={{ background: FOREST, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
-          <motion.div className="mb-16"
+          <motion.div className="mb-(--section-space)"
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }} viewport={{ once: true }}>
             <Eyebrow light>What awaits you</Eyebrow>
@@ -275,7 +275,7 @@ export function VisitPage() {
       </section>
 
       {/* ── 03 · Spectator Guide ──────────────────────────────────────────── */}
-      <section style={{ background: IVORY, padding: "120px 0" }}>
+      <section style={{ background: IVORY, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-12 gap-12 md:gap-16 items-center">
 
@@ -340,7 +340,7 @@ export function VisitPage() {
       </section>
 
       {/* ── 04 · Getting Here ──────────────────────────────────────────── */}
-      <section style={{ background: FOREST, padding: "120px 0" }}>
+      <section style={{ background: FOREST, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
 
@@ -451,7 +451,7 @@ export function VisitPage() {
       </section>
 
       {/* ── 05 · The Grounds ──────────────────────────────────────────────── */}
-      <section style={{ background: IVORY2, padding: "120px 0" }}>
+      <section style={{ background: IVORY2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-6">
 
@@ -518,9 +518,9 @@ export function VisitPage() {
       </section>
 
       {/* ── 06 · Where to Stay ─────────────────────────────────────────── */}
-      <section style={{ background: IVORY, padding: "120px 0" }}>
+      <section style={{ background: IVORY, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
-          <div className="grid md:grid-cols-12 gap-12 mb-16 items-end">
+          <div className="grid md:grid-cols-12 gap-12 mb-(--section-space) items-end">
             <div className="md:col-span-7">
               <Eyebrow>Nearby Accommodations</Eyebrow>
               <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 2.8vw, 2.5rem)", fontWeight: 700, color: FOREST, lineHeight: 1.1, marginTop: "14px" }}>
@@ -602,7 +602,7 @@ export function VisitPage() {
       </section>
 
       {/* ── 06b · Lodging Partners ─────────────────────────────────────── */}
-      <section style={{ background: IVORY, padding: "40px 0 80px" }}>
+      <section style={{ background: IVORY, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div
             className="text-center mb-14"
@@ -646,7 +646,7 @@ export function VisitPage() {
       <VisitFaqSection />
 
       {/* ── 08 · Plan Your Visit CTA ────────────────────────────────────── */}
-      <section style={{ background: FOREST, padding: "100px 0" }}>
+      <section style={{ background: FOREST, padding: "var(--section-space) 0" }}>
         <div className="max-w-4xl mx-auto px-6 md:px-16 text-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}

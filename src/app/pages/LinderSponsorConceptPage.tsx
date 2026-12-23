@@ -209,7 +209,7 @@ function GallerySection() {
 
   return (
     <>
-      <section style={{ background: "#0a1a0e", padding: "96px 0" }}>
+      <section style={{ background: "#0a1a0e", padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div className="mb-12" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.24em", textTransform: "uppercase" }}>CCI4*-L · CCI4*-S · CCI3*-L</span>
@@ -500,7 +500,7 @@ export function LinderSponsorConceptPage() {
       </div>
 
       {/* ── Intro ── */}
-      <section className="py-16" style={{ background: BG }}>
+      <section className="py-(--section-space)" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16 grid md:grid-cols-2 gap-16 items-center">
           <div>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.2em", textTransform: "uppercase" }}>The Premier Event</span>
@@ -531,7 +531,7 @@ export function LinderSponsorConceptPage() {
       </section>
 
       {/* ── Spectator Information ── */}
-      <section className="py-20" style={{ background: BG2 }}>
+      <section className="py-(--section-space)" style={{ background: BG2 }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <SectionHeading eyebrow="For Spectators" title="Spectator Information" body="Come experience world-class Eventing live. Whether it's your first horse trial or your hundredth, there's something for everyone." />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16">
@@ -619,7 +619,7 @@ export function LinderSponsorConceptPage() {
       <LinderAd />
 
       {/* ── Competitor Information ── */}
-      <section className="py-20" style={{ background: BG }}>
+      <section className="py-(--section-space)" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <SectionHeading eyebrow="For Competitors" title="Competitor Information" body="Everything you need to prepare your horse and yourself for competition at the 2027 Carolina International CCI4* & HT." />
 
@@ -723,7 +723,7 @@ export function LinderSponsorConceptPage() {
       </section>
 
       {/* ── Sponsorship ── */}
-      <section className="py-20" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
+      <section className="py-(--section-space)" style={{ background: DARK, position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(circle at 30% 60%, ${ACCENT}08 0%, transparent 55%)`, pointerEvents: "none" }} />
         <div className="relative max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-start">

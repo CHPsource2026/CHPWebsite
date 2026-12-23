@@ -225,7 +225,7 @@ export function ContactPage() {
       />
 
       {/* ── 01 · Contact Info + Form ─────────────────────────────────────── */}
-      <section id="contact-form" style={{ background: IVORY, padding: "96px 0" }}>
+      <section id="contact-form" style={{ background: IVORY, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid lg:grid-cols-2 gap-12 md:gap-20 items-start">
 
@@ -376,7 +376,7 @@ export function ContactPage() {
         align-items:start on the grid ensures each column uses its own
         natural height, which is required for sticky to work in a grid.
       */}
-      <section style={{ background: DARK, padding: "96px 0", position: "relative" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0", position: "relative" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid lg:grid-cols-2 gap-16" style={{ alignItems: "start" }}>
 
@@ -448,7 +448,7 @@ export function ContactPage() {
       <SponsorsSection />
 
       {/* ── 05 · Final CTA ───────────────────────────────────────────────── */}
-      <section style={{ background: IVORY, padding: "72px 0" }}>
+      <section style={{ background: IVORY, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}

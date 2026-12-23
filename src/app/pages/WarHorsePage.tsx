@@ -238,7 +238,7 @@ export function WarHorsePage() {
       {/* ── Presented-by editorial strip ───────────────────────────────────────── */}
       <PresentedByStrip />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-y-12 px-6 py-10 md:gap-y-16 md:px-16 md:py-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-y-(--section-space) px-6 py-(--section-space) md:px-16">
 
             {/* Logo + intro */}
             <div className="grid md:grid-cols-2 gap-12 items-center">

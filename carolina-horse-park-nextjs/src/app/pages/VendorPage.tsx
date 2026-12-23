@@ -70,7 +70,7 @@ export function VendorPage() {
       />
 
       {/* ── 01 · Introduction ────────────────────────────────────────────── */}
-      <section style={{ background: IVORY, padding: "96px 0" }}>
+      <section style={{ background: IVORY, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-12 gap-12 md:gap-20 items-center">
 
@@ -118,7 +118,7 @@ export function VendorPage() {
       </section>
 
       {/* ── 02 · Why Choose CHP ──────────────────────────────────────────── */}
-      <section style={{ background: DARK, padding: "96px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div className="mb-16 text-center"
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
@@ -157,7 +157,7 @@ export function VendorPage() {
       </section>
 
       {/* ── 03 · Become a Vendor (Application) ──────────────────────────── */}
-      <section style={{ background: IVORY2, padding: "96px 0" }}>
+      <section style={{ background: IVORY2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-12 gap-12 items-center">
 
@@ -188,7 +188,7 @@ export function VendorPage() {
       </section>
 
       {/* ── 04 · Food Vendor Guidelines ──────────────────────────────────── */}
-      <section style={{ background: DARK, padding: "96px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-12 gap-12 items-start">
 
@@ -269,7 +269,7 @@ export function VendorPage() {
           .vendor-sponsors-track:hover { animation-play-state: paused; }
         `}</style>
 
-        <div className="max-w-7xl mx-auto px-6 md:px-16 pt-16 pb-10 text-center">
+        <div className="max-w-7xl mx-auto px-6 md:px-16 pt-(--section-space) pb-10 text-center">
           <Eyebrow>Proud Partners</Eyebrow>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 2.5vw, 1.9rem)", fontWeight: 700, color: HEADING, lineHeight: 1.15, marginTop: "10px" }}>
             Thank You To Our Park Sponsors
@@ -279,7 +279,7 @@ export function VendorPage() {
           </p>
         </div>
 
-        <div style={{ position: "relative", paddingBottom: "64px" }}>
+        <div style={{ position: "relative", paddingBottom: "var(--section-space)" }}>
           <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "120px", background: `linear-gradient(to right, ${IVORY}, transparent)`, zIndex: 2, pointerEvents: "none" }} />
           <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "120px", background: `linear-gradient(to left, ${IVORY}, transparent)`, zIndex: 2, pointerEvents: "none" }} />
           <div className="vendor-sponsors-track">

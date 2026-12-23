@@ -47,7 +47,7 @@ export function DonorPortal({ hideTabs, homepageLayout, hideSteward }: { hideTab
   return (
     <section
       id="donor-portal"
-      className="py-28 px-6 md:px-16 relative"
+      className="py-(--section-space) px-6 md:px-16 relative"
       style={{
         background: "linear-gradient(to bottom, var(--background) 0%, var(--secondary) 50%, var(--background) 100%)",
       }}

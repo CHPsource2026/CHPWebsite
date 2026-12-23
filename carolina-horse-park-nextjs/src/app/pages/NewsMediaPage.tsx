@@ -55,7 +55,7 @@ export function NewsMediaPage() {
         accentColor={ACCENT}
       />
 
-      <section aria-labelledby="news-desk-title" style={{ background: BG, padding: "64px 0 96px" }}>
+      <section aria-labelledby="news-desk-title" style={{ background: BG, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="flex flex-wrap items-end justify-between gap-5 mb-10">
             <div>
@@ -236,7 +236,7 @@ export function NewsMediaPage() {
         </div>
       </section>
 
-      <section style={{ background: DARK, padding: "72px 0" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0" }}>
         <div className="max-w-5xl mx-auto px-6 md:px-16">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div className="max-w-2xl">

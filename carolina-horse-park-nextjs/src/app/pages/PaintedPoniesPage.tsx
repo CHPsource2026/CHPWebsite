@@ -48,7 +48,7 @@ export function PaintedPoniesPage() {
       />
 
       {/* ── Mission + Stats ───────────────────────────────────────────────── */}
-      <section style={{ background: IVORY, padding: "80px 0" }}>
+      <section style={{ background: IVORY, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <div className="grid md:grid-cols-2 gap-16 items-center mb-16">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
@@ -85,7 +85,7 @@ export function PaintedPoniesPage() {
       </section>
 
       {/* ── 2027 Event Details (dark) ─────────────────────────────────────── */}
-      <section style={{ background: DARK, padding: "80px 0", position: "relative", overflow: "hidden" }}>
+      <section style={{ background: DARK, padding: "var(--section-space) 0", position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse at 60% 40%, ${ACCENT}22 0%, transparent 65%)` }} />
         <div className="max-w-7xl mx-auto px-6 md:px-16 relative">
           <motion.div className="text-center mb-14" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
@@ -184,7 +184,7 @@ export function PaintedPoniesPage() {
       </motion.div>
 
       {/* ── How to Participate ────────────────────────────────────────────── */}
-      <section style={{ background: DARK2, padding: "80px 0" }}>
+      <section style={{ background: DARK2, padding: "var(--section-space) 0" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div className="text-center mb-14" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
             <Eyebrow light>Get Involved</Eyebrow>

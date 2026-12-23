@@ -137,10 +137,10 @@ export function RecognizedEventingPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
 
         {/* Intro + events */}
-        <div className="mb-20">
+        <div className="mb-(--section-space)">
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Treehouse Event Series · Carolina Horse Park
           </span>
@@ -187,7 +187,7 @@ export function RecognizedEventingPage() {
         </div>
 
         {/* Winners */}
-        <div className="mb-20">
+        <div className="mb-(--section-space)">
           <div className="p-10 md:p-14" style={{ background: HEADING, borderRadius: "10px" }}>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.8 }}>
               2026 Season
@@ -266,7 +266,7 @@ export function RecognizedEventingPage() {
         </div>
 
         {/* Sponsors */}
-        <div className="mb-16">
+        <div className="mb-(--section-space)">
           <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Series Sponsors
           </span>

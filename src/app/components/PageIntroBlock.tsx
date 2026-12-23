@@ -18,7 +18,7 @@ export function PageIntroBlock({ crumbs, tagline, accentColor, theme = "light" }
   const mutedColor   = theme === "dark" ? "rgba(240,235,224,0.82)" : "rgba(26,43,31,0.78)";
 
   return (
-    <div className="max-w-7xl mx-auto px-8 md:px-16 pt-12 pb-2">
+    <div className="max-w-7xl mx-auto px-8 md:px-16 pt-(--section-space) pb-2">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 mb-4 flex-wrap">
         <Link

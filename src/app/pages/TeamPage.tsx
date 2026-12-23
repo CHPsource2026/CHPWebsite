@@ -196,7 +196,7 @@ export function TeamPage() {
 
       {/* ── Intro strip ── */}
       <section style={{ background: DARK, borderBottom: `1px solid ${ACCENT}18` }}>
-        <div className="max-w-7xl mx-auto px-6 md:px-16 py-14">
+        <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
           <motion.div
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }} viewport={{ once: true }}
@@ -222,10 +222,10 @@ export function TeamPage() {
       </section>
 
       {/* ── Leadership ── */}
-      <section className="py-24" style={{ background: BG }}>
+      <section className="py-(--section-space)" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
 
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-16">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-(--section-space)">
             <div className="flex items-center gap-6 mb-6">
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45, flexShrink: 0 }}>Leadership</span>
               <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${ACCENT}50, transparent)` }} />
@@ -247,9 +247,9 @@ export function TeamPage() {
       </section>
 
       {/* ── Park Staff ── */}
-      <section className="py-24" style={{ background: BG2 }}>
+      <section className="py-(--section-space)" style={{ background: BG2 }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-16">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-(--section-space)">
             <div className="flex items-center gap-6 mb-6">
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45, flexShrink: 0 }}>Park Staff</span>
               <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${GOLD}50, transparent)` }} />
@@ -271,10 +271,10 @@ export function TeamPage() {
       </section>
 
       {/* ── Competition Personnel ── */}
-      <section className="py-24" style={{ background: BG }}>
+      <section className="py-(--section-space)" style={{ background: BG }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
 
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-16">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-(--section-space)">
             <div className="flex items-center gap-6 mb-6">
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: DARK, letterSpacing: "0.28em", textTransform: "uppercase", opacity: 0.45, flexShrink: 0 }}>Competition</span>
               <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${GOLD}60, transparent)` }} />
@@ -300,7 +300,7 @@ export function TeamPage() {
         {/* Ambient glow */}
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `radial-gradient(ellipse at 30% 60%, ${ACCENT}10 0%, transparent 55%), radial-gradient(ellipse at 80% 30%, ${GOLD}07 0%, transparent 50%)` }} />
 
-        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-28">
+        <div className="relative max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
           <div className="grid md:grid-cols-2 gap-16 items-center">
 
             {/* Left */}
