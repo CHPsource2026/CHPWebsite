@@ -75,25 +75,10 @@ export function SupportPage() {
         accentColor={ACCENT}
       />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-16">
-
-        {/* Impact stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
-          {[
-            { value: "$200M+", label: "Economic Impact Since 1998" },
-            { value: "56",    label: "Scholars & Local Artists Supported Annually" },
-            { value: "317",   label: "Acres Preserved" },
-          ].map((s) => (
-            <div key={s.label} className="p-5 text-center" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "30px", fontWeight: 700, color: ACCENT, lineHeight: 1 }}>{s.value}</div>
-              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: BODY, marginTop: "6px", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
-            </div>
-          ))}
-        </div>
-
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-8 md:py-10">
         {/* Three ways to help */}
-        <h2 className="mb-8" style={{ fontFamily: "'Playfair Display', serif", fontSize: "28px", fontWeight: 700, color: HEADING }}>Ways to Give Back</h2>
-        <div className="grid md:grid-cols-3 gap-6 mb-16">
+        <h2 className="mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "28px", fontWeight: 700, color: HEADING }}>Ways to Give Back</h2>
+        <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           {ways.map((w, i) => (
             <motion.div
               key={w.title}
@@ -101,19 +86,21 @@ export function SupportPage() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
               viewport={{ once: true }}
-              className="p-7"
+              className="flex flex-col items-start p-4 md:p-5"
               style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px", borderTop: `3px solid ${ACCENT}` }}
             >
-              <div className="w-10 h-10 flex items-center justify-center mb-5" style={{ background: `${ACCENT}12`, borderRadius: "6px" }}>
-                {w.icon}
+              <div className="mb-2 flex items-center gap-3">
+                <div aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center" style={{ background: `${ACCENT}12`, borderRadius: "6px" }}>
+                  {w.icon}
+                </div>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 600, color: HEADING }}>{w.title}</h3>
               </div>
-              <h3 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 600, color: HEADING }}>{w.title}</h3>
-              <p className="mb-5" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.7 }}>{w.desc}</p>
+              <p className="mb-3" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.6 }}>{w.desc}</p>
               {w.href ? (
                 <Link
                   to={w.href}
-                  className="px-6 py-2.5 inline-flex items-center gap-2 transition-all duration-150"
-                  style={{ ...btnPrimary }}
+                  className="mt-auto inline-flex min-h-11 items-center gap-2 px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]"
+                  style={{ ...btnPrimary, fontSize: "14px" }}
                   onMouseEnter={(e) => onHover(e, true)}
                   onMouseLeave={(e) => onLeave(e, true)}
                   onMouseDown={(e) => onActive(e)}
@@ -122,8 +109,8 @@ export function SupportPage() {
                 </Link>
               ) : (
                 <button
-                  className="px-6 py-2.5 flex items-center gap-2 transition-all duration-150"
-                  style={{ ...btnPrimary }}
+                  className="mt-auto inline-flex min-h-11 items-center gap-2 px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]"
+                  style={{ ...btnPrimary, fontSize: "14px" }}
                   onMouseEnter={(e) => onHover(e, true)}
                   onMouseLeave={(e) => onLeave(e, true)}
                   onMouseDown={(e) => onActive(e)}
@@ -139,16 +126,31 @@ export function SupportPage() {
 
       {/* Friends · Patron — dark green background matching Donor page */}
       <div style={{ background: "#0c1810" }}>
-        <div className="max-w-7xl mx-auto px-6 md:px-16 py-20">
-          <h2 className="mb-8" style={{ fontFamily: "'Playfair Display', serif", fontSize: "28px", fontWeight: 700, color: "#f0ece0" }}>Membership &amp; Giving Programs</h2>
+        <div className="max-w-7xl mx-auto px-6 md:px-16 py-8 md:py-10">
+          <h2 className="mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "28px", fontWeight: 700, color: "#f0ece0" }}>Membership &amp; Giving Programs</h2>
           <HomepageGiftSections hideSteward />
         </div>
       </div>
 
+      <section aria-label="Park impact" className="mx-auto max-w-7xl px-6 py-8 md:px-16 md:py-10">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[
+            { value: "$200M+", label: "Economic Impact Since 1998" },
+            { value: "56",    label: "Scholars & Local Artists Supported Annually" },
+            { value: "317",   label: "Acres Preserved" },
+          ].map((s) => (
+            <div key={s.label} className="p-5 text-center" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
+              <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "30px", fontWeight: 700, color: ACCENT, lineHeight: 1 }}>{s.value}</div>
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: BODY, marginTop: "6px", textTransform: "uppercase", letterSpacing: "0.08em" }}>{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* ── Event Sponsorship ────────────────────────────────────────────── */}
-      <section style={{ background: "#1a0d08", padding: "80px 0" }}>
+      <section className="py-8 md:py-10" style={{ background: "#1a0d08" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
-          <motion.div className="mb-12" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
+          <motion.div className="mb-6 md:mb-8" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(201,168,76,0.78)", letterSpacing: "0.26em", textTransform: "uppercase" }}>Event Sponsorship</span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1, marginTop: "10px", marginBottom: "16px" }}>
               Sponsor a Signature Event
@@ -159,7 +161,7 @@ export function SupportPage() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-10">
+          <div className="grid md:grid-cols-3 gap-6 mb-6 md:mb-8">
             {[
               {
                 photo: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/08/Anna-mihalick.LL6Q2275.jpg",
