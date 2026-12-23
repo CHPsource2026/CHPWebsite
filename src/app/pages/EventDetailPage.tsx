@@ -821,6 +821,15 @@ export function EventDetailPage() {
                     </div>
                   )}
                   <div className="flex flex-col gap-2">
+                    {event.contact.mailingAddress && (
+                      <div className="flex items-start gap-2 text-sm" style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>
+                        <MapPin size={14} color={ACCENT} className="mt-0.5 shrink-0" aria-hidden="true" />
+                        <div>
+                          <div className="font-semibold">Mailing Address</div>
+                          <div>{event.contact.mailingAddress}</div>
+                        </div>
+                      </div>
+                    )}
                     {event.contact.phone && (
                       <a href={`tel:${event.contact.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: BODY, textDecoration: "none" }}>
                         <Phone size={11} color={ACCENT} /> {event.contact.phone}
