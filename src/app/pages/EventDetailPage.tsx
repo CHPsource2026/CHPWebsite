@@ -136,6 +136,8 @@ export function EventDetailPage() {
   const isSedgefieldC = event.slug.startsWith("sedgefield-c");
   const secondaryActions: { icon: React.ReactNode; label: string; sub: string; href: string }[] = [];
 
+  const entryFormDownloadInSummary = isPipeOpener1 ? undefined : event.entryFormDownload;
+  const eventEntriesInformationLinkInSummary = isPipeOpener1 ? undefined : event.eventEntriesInformationLink;
   const calendarOptions = [
     { label: "Google Calendar",  href: calLinks.google,      download: false },
     { label: "iCalendar (.ics)", href: calLinks.ical,        download: true  },
@@ -279,10 +281,10 @@ export function EventDetailPage() {
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.85, margin: 0 }}>
                 {event.description}
               </p>
-              {(event.entryFormDownload || event.onlineEntryFormLink || event.eventEntriesInformationLink) && (
+              {(entryFormDownloadInSummary || event.onlineEntryFormLink || eventEntriesInformationLinkInSummary) && (
                 <div className="mt-4 flex flex-wrap gap-3">
-                  {event.eventEntriesInformationLink && (
-                    <a href={event.eventEntriesInformationLink} target="_blank" rel="noopener noreferrer"
+                  {eventEntriesInformationLinkInSummary && (
+                    <a href={eventEntriesInformationLinkInSummary} target="_blank" rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
                       <ExternalLink size={16} className="shrink-0" aria-hidden="true" />
                       Event Entries Information
@@ -295,8 +297,8 @@ export function EventDetailPage() {
                       Online Entry Form
                     </a>
                   )}
-                  {event.entryFormDownload && (
-                    <a href={event.entryFormDownload} download={event.entryFormDownload.split("/").pop()}
+                  {entryFormDownloadInSummary && (
+                    <a href={entryFormDownloadInSummary} download={entryFormDownloadInSummary.split("/").pop()}
                       className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
                       <Download size={16} className="shrink-0" aria-hidden="true" />
                       Download Printable Entry Form
