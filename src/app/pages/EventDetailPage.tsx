@@ -394,7 +394,7 @@ export function EventDetailPage() {
 
                   <ResourceGroup title="Entry & Registration" eyebrow="Compete" gridCols="grid-cols-1 sm:grid-cols-2">
                     {[
-                      { label: "Online Entry",         href: event.eventEntriesInformationLink ?? "https://evententries.com/", Icon: ExternalLink },
+                      { label: "Online Entry",         href: "https://evententries.com/#Welcome", Icon: ExternalLink },
                       { label: "Printable Entry Form", href: event.entryFormDownload ?? "/downloads/2027-Pipe-Opener-Entry-Form.docx", Icon: Download },
                       { label: "CHP Liability Waiver", href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/2026-CHP-Liability-Release-Form.pdf", Icon: Download },
                       { label: "Volunteer",            href: "https://www.eventingvolunteers.com/venues/77", Icon: Users },
@@ -405,10 +405,10 @@ export function EventDetailPage() {
                     {[
                       { label: "Grounds Maps",       href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf", Icon: Map },
                       { label: "Tentative Schedule", href: "https://drive.google.com/file/d/1lCOq1SNQGJ53S5Ceu7EbWMUztS-VgYvT/view?usp=drive_link", Icon: Calendar },
-                      { label: "Entry Status",       href: "https://evententries.com/", Icon: BarChart2 },
-                      { label: "Ride Times",         href: "https://evententries.com/", Icon: Clock },
+                      { label: "Entry Status",       href: "https://carolinahp.heoshows.com/EntryStatusList?Show=carh000855689&Raw=Y", Icon: BarChart2 },
+                      { label: "Ride Times",         href: "https://carolinahp.heoshows.com/RideTimes?Show=carh000855689", Icon: Clock },
                       { label: "Order of Go",        href: "https://drive.google.com/file/d/19mdr12o7HD0-xlUNL_ngqtyiHawc3bNR/view?usp=drive_link", Icon: ChevronRight },
-                      { label: "Show Center",        href: "https://evententries.com/", Icon: ExternalLink },
+                      { label: "Show Center",        href: "https://evententries.com/#ShowCenterZKnvrFpfNFYKHf68", Icon: ExternalLink },
                     ].map(item => <ResourceLink key={item.label} {...item} accent={ACCENT} heading={HEADING} body={BODY} card={CARD} border={BORDER} />)}
                   </ResourceGroup>
 
