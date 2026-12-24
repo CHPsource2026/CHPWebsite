@@ -324,7 +324,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <Phone size={14} color={T.accent} className="flex-shrink-0" />
-                <a href="tel:+19108754000" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: T.muted, textDecoration: "none" }}
+                <a href="tel:+19108752074" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: T.muted, textDecoration: "none" }}
                   onMouseEnter={(e) => { e.currentTarget.style.color = T.accent; }}
                   onMouseLeave={(e) => { e.currentTarget.style.color = T.muted; }}>(910) 875-2074</a>
               </div>

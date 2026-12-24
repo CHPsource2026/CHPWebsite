@@ -8,7 +8,10 @@ export const metadata: Metadata = {
     "Carolina Horse Park Foundation — equestrian events, facilities, and community programs.",
   metadataBase: new URL("https://carolinahorsepark.com"),
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png" },
+    ],
     apple: [{ url: "/favicon.png", type: "image/png" }],
   },
 };

@@ -370,8 +370,8 @@ export function AboutPage() {
                 {
                   icon: <Phone size={18} />,
                   label: "Phone",
-                  lines: ["(910) 875-3740"],
-                  href: "tel:+19108753740",
+                  lines: ["(910) 875-2074"],
+                  href: "tel:+19108752074",
                 },
                 {
                   icon: <Mail size={18} />,

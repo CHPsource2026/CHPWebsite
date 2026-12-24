@@ -150,6 +150,10 @@ public/assets/j-michael-plumb-award.jpg -filter -diff -merge -text
 carolina-horse-park-nextjs/public/assets/j-michael-plumb-award.jpg -filter -diff -merge -text
 public/assets/j-michael-plumb-group.jpg -filter -diff -merge -text
 carolina-horse-park-nextjs/public/assets/j-michael-plumb-group.jpg -filter -diff -merge -text
+public/favicon.png -filter -diff -merge -text
+carolina-horse-park-nextjs/public/favicon.png -filter -diff -merge -text
+public/favicon.ico -filter -diff -merge -text
+carolina-horse-park-nextjs/public/favicon.ico -filter -diff -merge -text
 
 # ---------------------------------------------------------------------------
 # CAD & Scientific
