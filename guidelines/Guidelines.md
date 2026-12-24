@@ -108,3 +108,11 @@ Once `staging` has been merged and pushed, the last message should be:
 Once `main` has been merged and pushed, the last message should be:
 "Changes have been pushed to MAIN: https://carolinahorsepark.com"
 
+# Sitemap
+
+Always update `public/sitemap.xml` in the same change whenever a page is added to or removed from the site.
+
+- Add a `<url>` entry for every new public page, including event detail pages.
+- Remove the matching `<url>` entry when a page is taken down.
+- Keep sitemap URLs aligned with the live routes so every listed page exists and every public page is listed.
+

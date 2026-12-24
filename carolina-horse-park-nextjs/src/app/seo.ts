@@ -245,7 +245,7 @@ const VENUE_JSON_LD = {
   name: "Carolina Horse Park",
   url: `${SITE_ORIGIN}/`,
   image: SHARE_IMAGE,
-  telephone: "+1-910-875-3740",
+  telephone: "+1-910-875-2074",
   email: "info@carolinahorsepark.com",
   address: {
     "@type": "PostalAddress",
