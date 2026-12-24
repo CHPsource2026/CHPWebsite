@@ -401,7 +401,7 @@ export function VisitPage() {
               {/* Contact row */}
               <div className="flex flex-wrap gap-6 mt-10">
                 {[
-                  { icon: <Phone size={14} />, text: "(910) 875-3740", href: "tel:+19108753740" },
+                  { icon: <Phone size={14} />, text: "(910) 875-2074", href: "tel:+19108752074" },
                   { icon: <Mail size={14} />,  text: "info@carolinahorsepark.com", href: "mailto:info@carolinahorsepark.com" },
                   { icon: <Clock size={14} />, text: "Mon–Fri  9 AM – 5 PM", href: undefined },
                 ].map((c) => (

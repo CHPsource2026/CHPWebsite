@@ -334,7 +334,7 @@ export function VersatileGroundsPage() {
                   <a href="mailto:info@carolinahorsepark.com" className="flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: GOLD, textDecoration: "none" }}>
                     <Mail size={13} /> info@carolinahorsepark.com
                   </a>
-                  <a href="tel:9108752074" className="flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: GOLD, textDecoration: "none" }}>
+                  <a href="tel:+19108752074" className="flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: GOLD, textDecoration: "none" }}>
                     <Phone size={13} /> (910) 875-2074
                   </a>
                 </div>
@@ -361,7 +361,7 @@ export function VersatileGroundsPage() {
                 Contact Our Events Team
               </motion.button>
             </Link>
-            <a href="tel:9108752074" style={{ textDecoration: "none" }}>
+            <a href="tel:+19108752074" style={{ textDecoration: "none" }}>
               <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}
                 style={{ background: "transparent", color: IVORY, fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", padding: "16px 40px", borderRadius: "6px", border: `1px solid rgba(240,236,224,0.3)`, cursor: "pointer" }}>
                 Call (910) 875-2074
