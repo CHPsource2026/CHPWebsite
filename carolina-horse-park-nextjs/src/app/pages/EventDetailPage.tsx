@@ -396,7 +396,7 @@ export function EventDetailPage({ slug }: { slug?: string } = {}) {
                   <ResourceGroup title="Entry & Registration" eyebrow="Compete" gridCols="grid-cols-1 sm:grid-cols-2">
                     {[
                       { label: "Online Entry",         href: "https://evententries.com/#Welcome", Icon: ExternalLink },
-                      { label: "Printable Entry Form", href: event.entryFormDownload ?? "/downloads/2027-Pipe-Opener-Entry-Form.docx", Icon: Download },
+                      { label: "Printable Entry Form", href: event.entryFormDownload ?? "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/2027-Pipe-Opener-Entry-Form-2.docx", Icon: Download },
                       { label: "CHP Liability Waiver", href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/2026-CHP-Liability-Release-Form.pdf", Icon: Download },
                       { label: "Volunteer",            href: "https://www.eventingvolunteers.com/venues/77", Icon: Users },
                     ].map(item => <ResourceLink key={item.label} {...item} accent={ACCENT} heading={HEADING} body={BODY} card={CARD} border={BORDER} />)}
