@@ -1,5 +1,7 @@
+"use client";
+
 import { ArrowLeft, CalendarDays, SearchX } from "lucide-react";
-import { Link, isRouteErrorResponse, useRouteError } from "react-router";
+import { Link, isRouteErrorResponse, useRouteError } from "../compat/navigation";
 
 const colors = {
   green: "#173C2B",

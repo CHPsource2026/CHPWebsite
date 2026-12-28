@@ -136,6 +136,8 @@ export function EventDetailPage() {
   const isSedgefieldC = event.slug.startsWith("sedgefield-c");
   const secondaryActions: { icon: React.ReactNode; label: string; sub: string; href: string }[] = [];
 
+  const entryFormDownloadInSummary = isPipeOpener1 ? undefined : event.entryFormDownload;
+  const eventEntriesInformationLinkInSummary = isPipeOpener1 ? undefined : event.eventEntriesInformationLink;
   const calendarOptions = [
     { label: "Google Calendar",  href: calLinks.google,      download: false },
     { label: "iCalendar (.ics)", href: calLinks.ical,        download: true  },
@@ -279,10 +281,10 @@ export function EventDetailPage() {
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.85, margin: 0 }}>
                 {event.description}
               </p>
-              {(event.entryFormDownload || event.onlineEntryFormLink || event.eventEntriesInformationLink) && (
+              {(entryFormDownloadInSummary || event.onlineEntryFormLink || eventEntriesInformationLinkInSummary) && (
                 <div className="mt-4 flex flex-wrap gap-3">
-                  {event.eventEntriesInformationLink && (
-                    <a href={event.eventEntriesInformationLink} target="_blank" rel="noopener noreferrer"
+                  {eventEntriesInformationLinkInSummary && (
+                    <a href={eventEntriesInformationLinkInSummary} target="_blank" rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
                       <ExternalLink size={16} className="shrink-0" aria-hidden="true" />
                       Event Entries Information
@@ -295,8 +297,8 @@ export function EventDetailPage() {
                       Online Entry Form
                     </a>
                   )}
-                  {event.entryFormDownload && (
-                    <a href={event.entryFormDownload} download={event.entryFormDownload.split("/").pop()}
+                  {entryFormDownloadInSummary && (
+                    <a href={entryFormDownloadInSummary} download={entryFormDownloadInSummary.split("/").pop()}
                       className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
                       <Download size={16} className="shrink-0" aria-hidden="true" />
                       Download Printable Entry Form
@@ -392,7 +394,7 @@ export function EventDetailPage() {
 
                   <ResourceGroup title="Entry & Registration" eyebrow="Compete" gridCols="grid-cols-1 sm:grid-cols-2">
                     {[
-                      { label: "Online Entry",         href: event.eventEntriesInformationLink ?? "https://evententries.com/", Icon: ExternalLink },
+                      { label: "Online Entry",         href: "https://evententries.com/#Welcome", Icon: ExternalLink },
                       { label: "Printable Entry Form", href: event.entryFormDownload ?? "/downloads/2027-Pipe-Opener-Entry-Form.docx", Icon: Download },
                       { label: "CHP Liability Waiver", href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/2026-CHP-Liability-Release-Form.pdf", Icon: Download },
                       { label: "Volunteer",            href: "https://www.eventingvolunteers.com/venues/77", Icon: Users },
@@ -403,10 +405,10 @@ export function EventDetailPage() {
                     {[
                       { label: "Grounds Maps",       href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf", Icon: Map },
                       { label: "Tentative Schedule", href: "https://drive.google.com/file/d/1lCOq1SNQGJ53S5Ceu7EbWMUztS-VgYvT/view?usp=drive_link", Icon: Calendar },
-                      { label: "Entry Status",       href: "https://evententries.com/", Icon: BarChart2 },
-                      { label: "Ride Times",         href: "https://evententries.com/", Icon: Clock },
+                      { label: "Entry Status",       href: "https://carolinahp.heoshows.com/EntryStatusList?Show=carh000855689&Raw=Y", Icon: BarChart2 },
+                      { label: "Ride Times",         href: "https://carolinahp.heoshows.com/RideTimes?Show=carh000855689", Icon: Clock },
                       { label: "Order of Go",        href: "https://drive.google.com/file/d/19mdr12o7HD0-xlUNL_ngqtyiHawc3bNR/view?usp=drive_link", Icon: ChevronRight },
-                      { label: "Show Center",        href: "https://evententries.com/", Icon: ExternalLink },
+                      { label: "Show Center",        href: "https://evententries.com/#ShowCenterZKnvrFpfNFYKHf68", Icon: ExternalLink },
                     ].map(item => <ResourceLink key={item.label} {...item} accent={ACCENT} heading={HEADING} body={BODY} card={CARD} border={BORDER} />)}
                   </ResourceGroup>
 
@@ -819,6 +821,15 @@ export function EventDetailPage() {
                     </div>
                   )}
                   <div className="flex flex-col gap-2">
+                    {event.contact.mailingAddress && (
+                      <div className="flex items-start gap-2 text-sm" style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>
+                        <MapPin size={14} color={ACCENT} className="mt-0.5 shrink-0" aria-hidden="true" />
+                        <div>
+                          <div className="font-semibold">Mailing Address</div>
+                          <div>{event.contact.mailingAddress}</div>
+                        </div>
+                      </div>
+                    )}
                     {event.contact.phone && (
                       <a href={`tel:${event.contact.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: BODY, textDecoration: "none" }}>
                         <Phone size={11} color={ACCENT} /> {event.contact.phone}

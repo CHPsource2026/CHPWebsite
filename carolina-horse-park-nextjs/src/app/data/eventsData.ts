@@ -26,12 +26,19 @@ export interface EventContact {
   name: string;
   email?: string;
   phone?: string;
+  mailingAddress?: string;
 }
 
 export interface EventCharitableFeature {
   title: string;
   description: string;
   detailsLink?: { label: string; href: string };
+}
+
+export interface EventSpectatorOffer {
+  name?: string;
+  price: number;
+  url?: string;
 }
 
 export interface CompetitorEvent {
@@ -47,6 +54,7 @@ export interface CompetitorEvent {
   entryLink?: string | null;
   entryFormDownload?: string;
   onlineEntryFormLink?: string;
+  eventEntriesInformationLink?: string;
   entryOpenDate?: string;
   entryCloseDate?: string;
   rvLink?: string;
@@ -74,6 +82,8 @@ export interface CompetitorEvent {
   charitableFeature?: EventCharitableFeature;
   detailsComingSoon?: boolean;
   imageFit?: "cover" | "contain";
+  unlisted?: boolean;
+  spectatorOffers?: EventSpectatorOffer[];
 }
 
 // Local publishing only: these records do not depend on the untested CRM feed.
@@ -99,7 +109,10 @@ const pipeOpenerEntryDetails = {
     website: "https://www.hightimephotos.com/Site-Customization/Home-Page",
   },
   contact: {
+    name: "Sarah Thomas",
     email: "secretary@carolinahorsepark.com",
+    phone: "(919) 414-4492",
+    mailingAddress: "6300 Ashemont Rd. Aberdeen, NC 28315",
   },
   description: "Start the season with a schooling day at Carolina Horse Park. Ride a Combined Test ($110), which pairs dressage with show jumping and offers divisions from Green as Grass through Advanced, or enter a standalone Dressage Test of Choice ($60). Request additional unjudged jumper rounds on the entry form for $25 per round. Start times will be posted the Wednesday before the event, and ASTM-approved helmets are required.",
   additionalInfo: "Use one form per horse and select the date you’re entering. Include payment, a Carolina Horse Park release, and a current negative Coggins test (within 12 months). Complete entries are accepted first come, first served and must reach the secretary by closing day. For entry questions, contact secretary@carolinahorsepark.com.",
@@ -112,20 +125,22 @@ export const competitorEvents: CompetitorEvent[] = [
     id: 22,
     slug: "pipe-opener-1-2027",
     series: "Pipe Opener",
-    name: "PipeOpener I",
+    name: "Pipe Opener I",
     description: `${pipeOpenerEntryDetails.description} Ribbons will be awarded first through third place.`,
     rating: "Schooling Day · Combined Tests & Dressage",
     date: "January 16, 2027",
     startDate: "January 16, 2027",
     endDate: "January 16, 2027",
+    entryOpenDate: "December 12, 2026",
     entryCloseDate: "Tuesday, January 12, 2027",
+    eventEntriesInformationLink: "https://evententries.com/#ShowMzMwNA==",
     accentColor: "#4a7c59",
     category: "Eventing",
     tags: ["Schooling Day", "Combined Tests", "Dressage", "Show Jumping", "Coat Drive"],
     charitableFeature: {
       title: "Charitable Coat Drive",
       detailsLink: { label: "Charitable Coat Drive Details", href: "/downloads/pipe-opener-coat-drive.png" },
-      description: "Join us in giving back during PipeOpener I. Bring a coat to donate and help provide warmth to a neighbor in need this winter.",
+      description: "Join us in giving back during Pipe Opener I. Bring a coat to donate and help provide warmth to a neighbor in need this winter.",
     },
   },
   {
@@ -134,7 +149,7 @@ export const competitorEvents: CompetitorEvent[] = [
     id: 23,
     slug: "pipe-opener-2-2027",
     series: "Pipe Opener",
-    name: "PipeOpener II",
+    name: "Pipe Opener II",
     rating: "Schooling Day · Combined Tests & Dressage",
     date: "February 13, 2027",
     startDate: "February 13, 2027",
@@ -214,6 +229,21 @@ export const competitorEvents: CompetitorEvent[] = [
     category: "Eventing",
     tags: ["International Eventing"],
     eventWebsite: "/events/carolina-international",
+  },
+  {
+    ...upcoming2027Defaults,
+    id: 29,
+    slug: "satp-early-spring-show-2027",
+    series: "Sedgefield at the Park",
+    name: "SATP Early Spring Show",
+    date: "March 26–27, 2027",
+    startDate: "March 26, 2027",
+    endDate: "March 27, 2027",
+    description: "Join us at Carolina Horse Park for SATP Early Spring Show on March 26–27, 2027. Event Details Coming Soon.",
+    accentColor: "#4a7c59",
+    category: "Hunter/Jumper",
+    tags: ["Hunter/Jumper", "Sedgefield at the Park"],
+    unlisted: true,
   },
   {
     id: 4,
@@ -504,6 +534,10 @@ export const competitorEvents: CompetitorEvent[] = [
       phone: "910-875-2074",
     },
     additionalInfo: "Session A: 10:00 AM – 12:00 PM · Session B: 1:00 PM – 3:00 PM. $35 per person · $25 children under 12. Max 25 participants per session. Ages 6 and up. Door sales available. Bring your own lunch. Questions? helen@carolinahorsepark.com",
+    spectatorOffers: [
+      { name: "Adult", price: 35, url: "https://pci.jotform.com/form/262654119490157" },
+      { name: "Child under 12", price: 25, url: "https://pci.jotform.com/form/262654119490157" },
+    ],
   },
   {
     id: 20,
@@ -754,6 +788,8 @@ export const competitorEvents: CompetitorEvent[] = [
     additionalInfo: "For full details, prize lists, and schedules, visit the official Sedgefield at the Park website. Entries are processed via HorseShowsOnline.com.",
   },
 ];
+
+export const listedCompetitorEvents = competitorEvents.filter((event) => !event.unlisted);
 
 export function getEventBySlug(slug: string): CompetitorEvent | undefined {
   return competitorEvents.find((e) => e.slug === slug);

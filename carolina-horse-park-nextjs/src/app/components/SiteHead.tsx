@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect } from "react";
-import { useLocation } from "react-router";
+import { useLocation } from "../compat/navigation";
 import { useWPSiteSettings } from "../hooks/useWPSiteSettings";
 import { SHARE_IMAGE, canonicalUrl, jsonLdForPath, resolvePageSeo } from "../seo";
 

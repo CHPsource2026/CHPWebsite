@@ -1,80 +1,31 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MapPin, Phone, Mail, Clock, ChevronDown, ArrowRight } from "lucide-react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation } from "../compat/navigation";
 import { SubPageHero } from "../components/SubPageHero";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
-import { useWPContactPage } from "../hooks/useWPContactPage";
+import { submitWPContactForm, useWPContactPage } from "../hooks/useWPContactPage";
+import { TurnstileWidget } from "../components/TurnstileWidget";
+import { subscribeToMailchimp } from "../lib/mailchimp";
+import { contactFaqs as faqs } from "../data/faqs";
 
 // ── Design tokens ──────────────────────────────────────────────────────────────
 const IVORY   = "#f0ece0";
 const DARK    = "#0d1f10";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
-const MUTED   = "rgba(26,43,31,0.38)";
+const BODY    = "rgba(26,43,31,0.78)";
+const MUTED   = "rgba(26,43,31,0.78)";
 const GOLD    = "#c9a84c";
 const ACCENT  = "#aecf8a";
 const BORDER  = "rgba(26,43,31,0.09)";
 
 
-const faqs = [
-  {
-    q: "Does CHP have horses to ride or offer lessons?",
-    a: "CHP does not have horses to ride or offer lessons. In fact, unless there is a competition or schooling day underway, there are generally no horses on the premises. We are strictly an events and competition facility.",
-  },
-  {
-    q: "How can I volunteer at the park?",
-    a: "Volunteering with us gives you a unique opportunity to immerse yourself in the vibrant world of equestrian sports. We welcome anyone with a desire to lend a helping hand. We'll be happy to provide training and support to make your experience rewarding.",
-    cta: { label: "Learn More About Volunteering", href: "/support" },
-  },
-  {
-    q: "Are the trails at CHP open to the public?",
-    a: "Generally, our trails are open to public use on specific days or as scheduled for walking, biking, and running. Please contact the Park if interested at 910-875-2074.",
-  },
-  {
-    q: "Are pets allowed on the premises?",
-    a: "We love our furry friends! For the safety of all participants and animals at our events, pets must be leashed at all times, up to date on vaccines and must maintain good behavior. We appreciate your understanding in this matter.",
-  },
-  {
-    q: "Where can I find information on how to rent the Carolina Horse Park facility?",
-    a: "For information about renting the Carolina Horse Park facility, please visit our Vendor Information page.",
-    cta: { label: "Vendor Information", href: "/vendors" },
-  },
-  {
-    q: "Is the Carolina Horse Park a State Agency?",
-    a: "No, the Park is owned by the Carolina Horse Park Foundation, a private, not-for-profit 501(c)(3) organization. All donations are tax-deductible.",
-  },
-  {
-    q: "Can I stable my horses overnight at CHP?",
-    a: "The events that take place at the Park take precedence over everything else, and all horses stabled here have been registered and approved. However, occasionally special overnight stabling not in conjunction with an event might be possible. To inquire, please contact the CHP office at 910-875-2074.",
-  },
-  {
-    q: "Are there restrooms and showers available?",
-    a: "Restrooms are conveniently located centrally in the Park to ensure our guests' comfort during their visit. Showers are available to RV/Camper guests and are located in the CHP Tower. We strive to maintain clean and accessible facilities for our guests and competitors.",
-  },
-  {
-    q: "How can I get a copy of the CHP events schedule?",
-    a: "Our events calendar is kept up to date via our Calendar page.",
-    cta: { label: "View the Calendar", href: "/events" },
-  },
-  {
-    q: "Does CHP have a hotel partner?",
-    a: "Yes, CHP does have partnerships with several accommodation options in the area.",
-    hotels: [
-      { name: "Hampton Inn & Suites by Hilton", phone: "910.693.4330" },
-      { name: "TownePlace Suites by Marriott",  phone: "910.246.5080" },
-      { name: "Carolina Pine Inn",               phone: "(910) 969-1080" },
-      { name: "MTRV Rentals",                    phone: "(910) 299-2902" },
-      { name: "Idlewild Farm Stays",             phone: "Text (201) 317-9774" },
-      { name: "Microtel by Wyndham",             phone: "(910) 684-4207" },
-    ],
-  },
-];
-
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? `${ACCENT}90` : MUTED }}>
+    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", letterSpacing: "0.26em", textTransform: "uppercase", color: light ? ACCENT : MUTED }}>
       {children}
     </span>
   );
@@ -115,7 +66,7 @@ function FAQItem({ q, a, cta, hotels, isOpen, onToggle, index }: {
         </span>
         <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.25, ease: "easeInOut" }}
           style={{ flexShrink: 0 }}>
-          <ChevronDown size={18} color={isOpen ? GOLD : "rgba(201,168,76,0.5)"} />
+          <ChevronDown size={18} color={isOpen ? GOLD : "rgba(201,168,76,0.92)"} />
         </motion.div>
       </button>
 
@@ -138,7 +89,7 @@ function FAQItem({ q, a, cta, hotels, isOpen, onToggle, index }: {
                       <div style={{ width: "5px", height: "5px", borderRadius: "50%", background: GOLD, flexShrink: 0, marginTop: "6px" }} />
                       <div>
                         <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: "var(--cream)", lineHeight: 1.3 }}>{h.name}</div>
-                        <a href={`tel:+${h.phone.replace(/\D/g, "")}`} style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "var(--muted-foreground)", marginTop: "2px", display: "block", textDecoration: "none" }}
+                        <a href={`tel:+${h.phone.replace(/\D/g, "")}`} style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--muted-foreground)", marginTop: "2px", display: "block", textDecoration: "none" }}
                           onMouseEnter={(e) => { e.currentTarget.style.color = GOLD; }}
                           onMouseLeave={(e) => { e.currentTarget.style.color = ""; }}>{h.phone}</a>
                       </div>
@@ -162,15 +113,17 @@ function FAQItem({ q, a, cta, hotels, isOpen, onToggle, index }: {
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
-const WP_CONTACT_ENDPOINT = "https://cms.carolinahorsepark.com/contact-form.php";
-
 export function ContactPage() {
   const { form: cmsForm } = useWPContactPage();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", message: "", website: "" });
+  const [addToNewsletter, setAddToNewsletter] = useState(true);
   const [sent, setSent] = useState(false);
+  const [newsletterWarning, setNewsletterWarning] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const location = useLocation();
 
   useEffect(() => {
@@ -184,22 +137,47 @@ export function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!form.firstName.trim() || !form.lastName.trim()) {
+      setError("Please enter your first and last name.");
+      return;
+    }
+    if (!turnstileToken) {
+      setError("Please complete the verification check.");
+      return;
+    }
     setSubmitting(true);
     setError(null);
+    setNewsletterWarning(null);
     try {
-      const res = await fetch(WP_CONTACT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.email, message: form.message }),
-      });
-      const data = await res.json();
-      if (res.ok && data?.success) {
+      const firstName = form.firstName.trim();
+      const lastName = form.lastName.trim();
+      const result = await submitWPContactForm(
+        {
+          name: `${firstName} ${lastName}`,
+          email: form.email,
+          message: form.message,
+          website: form.website,
+          turnstileToken,
+          newsletter: addToNewsletter,
+        },
+        cmsForm.formId,
+      );
+      if (result.success) {
+        if (addToNewsletter) {
+          try {
+            await subscribeToMailchimp(form.email, firstName, lastName);
+          } catch {
+            setNewsletterWarning("Your message was sent, but the newsletter signup did not go through.");
+          }
+        }
         setSent(true);
       } else {
-        setError(data?.message ?? "Something went wrong. Please try again.");
+        setError(result.message);
+        setTurnstileResetKey((key) => key + 1);
       }
     } catch {
       setError("Network error. Please check your connection and try again.");
+      setTurnstileResetKey((key) => key + 1);
     } finally {
       setSubmitting(false);
     }
@@ -256,7 +234,7 @@ export function ContactPage() {
                       {item.icon}
                     </div>
                     <div className="flex-1">
-                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "4px" }}>{item.label}</div>
+                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "4px" }}>{item.label}</div>
                       {item.href ? (
                         item.lines.map((line, j) => (
                           <a key={j} href={item.href} target={item.href!.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
@@ -287,7 +265,7 @@ export function ContactPage() {
               initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}>
               <div style={{ background: "#fff", border: `1px solid ${BORDER}`, borderRadius: "12px", padding: "clamp(28px, 5vw, 48px)", boxShadow: "0 4px 32px rgba(26,43,31,0.07)" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.24em", textTransform: "uppercase", marginBottom: "6px" }}>{cmsForm.formEyebrow}</div>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.24em", textTransform: "uppercase", marginBottom: "6px" }}>{cmsForm.formEyebrow}</div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 2vw, 1.9rem)", fontWeight: 700, color: HEADING, lineHeight: 1.15, marginBottom: "28px" }}>
                   {cmsForm.formTitle}
                 </h3>
@@ -303,21 +281,51 @@ export function ContactPage() {
                     </div>
                     <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 600, color: HEADING, marginBottom: "8px" }}>Message Sent!</h4>
                     <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY }}>{cmsForm.successMessage}</p>
+                    {newsletterWarning && (
+                      <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "#c0392b", marginTop: "12px" }}>{newsletterWarning}</p>
+                    )}
                   </motion.div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                    <div>
-                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Your Name</label>
+                  <form onSubmit={handleSubmit} className="flex flex-col gap-5" style={{ position: "relative" }}>
+                    <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}>
+                      <label htmlFor="contact-website">Website</label>
                       <input
-                        type="text" required placeholder="Jane Smith"
-                        value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        style={inputStyle}
-                        onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; }}
-                        onBlur={(e) => { e.currentTarget.style.borderColor = BORDER; }}
+                        id="contact-website"
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        value={form.website}
+                        onChange={(e) => setForm({ ...form, website: e.target.value })}
                       />
                     </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="contact-first-name" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>First Name</label>
+                        <input
+                          id="contact-first-name"
+                          type="text" required autoComplete="given-name" placeholder="Jane"
+                          value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })}
+                          style={inputStyle}
+                          onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; }}
+                          onBlur={(e) => { e.currentTarget.style.borderColor = BORDER; }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="contact-last-name" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Last Name</label>
+                        <input
+                          id="contact-last-name"
+                          type="text" required autoComplete="family-name" placeholder="Smith"
+                          value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+                          style={inputStyle}
+                          onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; }}
+                          onBlur={(e) => { e.currentTarget.style.borderColor = BORDER; }}
+                        />
+                      </div>
+                    </div>
                     <div>
-                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Your Email</label>
+                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Your Email</label>
                       <input
                         type="email" required placeholder="jane@example.com"
                         value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -327,7 +335,7 @@ export function ContactPage() {
                       />
                     </div>
                     <div>
-                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Message</label>
+                      <label style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "7px" }}>Message</label>
                       <textarea
                         required rows={5} placeholder="Tell us how we can help..."
                         value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -336,6 +344,35 @@ export function ContactPage() {
                         onBlur={(e) => { e.currentTarget.style.borderColor = BORDER; }}
                       />
                     </div>
+                    <label className="flex items-start gap-3" style={{ cursor: "pointer" }}>
+                      <input
+                        type="checkbox"
+                        checked={addToNewsletter}
+                        onChange={(e) => setAddToNewsletter(e.target.checked)}
+                        style={{
+                          marginTop: "3px",
+                          width: "16px",
+                          height: "16px",
+                          flexShrink: 0,
+                          appearance: "none",
+                          WebkitAppearance: "none",
+                          colorScheme: "light",
+                          borderRadius: "3px",
+                          border: `1px solid ${addToNewsletter ? GOLD : "rgba(26,43,31,0.35)"}`,
+                          backgroundColor: addToNewsletter ? GOLD : "#fff",
+                          backgroundImage: addToNewsletter
+                            ? "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%231a2b1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E\")"
+                            : "none",
+                          backgroundRepeat: "no-repeat",
+                          backgroundPosition: "center",
+                          backgroundSize: "12px 12px",
+                        }}
+                      />
+                      <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: BODY, lineHeight: 1.5 }}>
+                        Add me to the newsletter!
+                      </span>
+                    </label>
+                    <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileResetKey} />
                     <button type="submit" disabled={submitting}
                       className="w-full flex items-center justify-center gap-2 mt-1"
                       style={{ background: submitting ? "#b5922e" : GOLD, color: HEADING, fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", padding: "15px 32px", borderRadius: "6px", border: "none", cursor: submitting ? "not-allowed" : "pointer", transition: "background 0.2s", opacity: submitting ? 0.8 : 1 }}
@@ -384,7 +421,7 @@ export function ContactPage() {
             <motion.div
               initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                 Need Help?
               </span>
               <h2 className="mt-2 mb-8"
@@ -412,7 +449,7 @@ export function ContactPage() {
               <motion.div
                 initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} viewport={{ once: true }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                   Location
                 </span>
                 <h2 className="mt-2 mb-8"
@@ -456,7 +493,7 @@ export function ContactPage() {
             className="flex flex-col md:flex-row items-center justify-between gap-8"
             style={{ background: "#fff", border: `1px solid ${BORDER}`, borderRadius: "12px", padding: "clamp(28px, 4vw, 48px)", boxShadow: "0 2px 20px rgba(26,43,31,0.06)" }}>
             <div>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "8px" }}>Still Have Questions?</div>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: MUTED, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "8px" }}>Still Have Questions?</div>
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 2vw, 1.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.2 }}>
                 We're Here to Help
               </h3>

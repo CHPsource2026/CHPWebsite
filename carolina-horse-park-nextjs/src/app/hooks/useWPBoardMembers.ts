@@ -1,6 +1,9 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { gql } from "graphql-request";
 import { cms } from "../lib/cms";
+import { useCmsData } from "../cms/CmsProvider";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -217,37 +220,10 @@ function normalise(node: any): BoardMember & { _order: number } {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function useWPBoardMembers() {
-  const [members, setMembers] = useState<BoardMember[]>(STATIC_BOARD_MEMBERS);
-  const [loading, setLoading] = useState(true);
-  const [error, setError]     = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    cms
-      .request<{ boardMembers: { nodes: unknown[] } }>(GET_BOARD_MEMBERS)
-      .then((data) => {
-        if (cancelled) return;
-        const nodes = data?.boardMembers?.nodes ?? [];
-        if (nodes.length > 0) {
-          const sorted = nodes
-            .map(normalise)
-            .sort((a, b) => a._order - b._order)
-            .map(({ _order: _, ...m }) => m as BoardMember);
-          setMembers(sorted);
-        }
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        console.error("[CMS] Board members fetch FAILED:", err?.message);
-        console.error("[CMS] Full error:", JSON.stringify(err?.response?.errors ?? err, null, 2));
-        setError(err?.message ?? "CMS unavailable");
-        setLoading(false);
-      });
-
-    return () => { cancelled = true; };
-  }, []);
-
-  return { members, loading, error };
+  const cmsData = useCmsData();
+  return {
+    members: cmsData?.boardMembers ?? STATIC_BOARD_MEMBERS,
+    loading: false,
+    error: null as string | null,
+  };
 }

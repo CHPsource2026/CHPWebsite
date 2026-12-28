@@ -1,4 +1,13 @@
-import { competitorEvents, getEventBySlug, type CompetitorEvent } from "./data/eventsData";
+import { competitorEvents, getEventBySlug, type CompetitorEvent, type EventSpectatorOffer } from "./data/eventsData";
+import {
+  competitorFaqs,
+  contactFaqs,
+  pageFaqAnswer,
+  visitFaqs,
+  volunteerFaqs,
+  type PageFaq,
+  type VisitFaq,
+} from "./data/faqs";
 
 export const SITE_ORIGIN = "https://carolinahorsepark.com";
 
@@ -204,6 +213,38 @@ function isoDate(label?: string): string | undefined {
   return `${parsed.getFullYear()}-${month}-${day}`;
 }
 
+function todayIsoDate(): string {
+  const today = new Date();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  return `${today.getFullYear()}-${month}-${day}`;
+}
+
+function offerAvailability(event: CompetitorEvent, endDate?: string): string {
+  if (event.cancelled || (endDate && endDate < todayIsoDate())) {
+    return "https://schema.org/SoldOut";
+  }
+  return "https://schema.org/InStock";
+}
+
+function spectatorOffers(event: CompetitorEvent): EventSpectatorOffer[] {
+  if (event.spectatorOffers?.length) return event.spectatorOffers;
+  return [{ price: 0, url: canonicalUrl(`/events/${event.slug}`) }];
+}
+
+function eventOffers(event: CompetitorEvent, endDate?: string): Record<string, unknown>[] {
+  const availability = offerAvailability(event, endDate);
+  const fallbackUrl = canonicalUrl(`/events/${event.slug}`);
+  return spectatorOffers(event).map((offer) => ({
+    "@type": "Offer",
+    ...(offer.name ? { name: offer.name } : {}),
+    price: offer.price,
+    priceCurrency: "USD",
+    availability,
+    url: offer.url ?? fallbackUrl,
+  }));
+}
+
 function eventJsonLd(event: CompetitorEvent): Record<string, unknown> {
   const startDate = isoDate(event.startDate) ?? isoDate(event.date);
   const endDate = isoDate(event.endDate) ?? startDate;
@@ -236,6 +277,7 @@ function eventJsonLd(event: CompetitorEvent): Record<string, unknown> {
       name: event.organizer?.name ?? "Carolina Horse Park Foundation",
       url: SITE_ORIGIN,
     },
+    offers: eventOffers(event, endDate),
   };
 }
 
@@ -257,9 +299,43 @@ const VENUE_JSON_LD = {
   },
 };
 
+function faqEntities(faqs: Array<VisitFaq | PageFaq>): Record<string, unknown>[] {
+  return faqs.map((faq) => {
+    const question = "question" in faq ? faq.question : faq.q;
+    const answer = "answer" in faq ? faq.answer : pageFaqAnswer(faq);
+    return {
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    };
+  });
+}
+
+function faqJsonLd(pathname: string, faqs: Array<VisitFaq | PageFaq>): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url: canonicalUrl(pathname),
+    mainEntity: faqEntities(faqs),
+  };
+}
+
+const FAQ_JSON_LD: Record<string, Array<VisitFaq | PageFaq>> = {
+  "/visit": visitFaqs,
+  "/visit/faq": visitFaqs,
+  "/contact": contactFaqs,
+  "/competitors": competitorFaqs,
+  "/support/volunteer": volunteerFaqs,
+};
+
 export function jsonLdForPath(pathname: string): Record<string, unknown> | null {
   const path = canonicalPath(pathname);
   if (path === "/") return VENUE_JSON_LD;
+  const faqs = FAQ_JSON_LD[path];
+  if (faqs) return faqJsonLd(path, faqs);
   const slug = path.startsWith("/events/") ? path.slice("/events/".length) : "";
   if (!slug || slug.includes("/")) return null;
   const event = getEventBySlug(slug);

@@ -1,9 +1,11 @@
+"use client";
+
 import { useState, useEffect, useRef } from "react";
-import { useNavigate, useLocation } from "react-router";
+import { useNavigate, useLocation } from "../compat/navigation";
 import { Menu, X, ChevronDown, ArrowRight, Search } from "lucide-react";
 import { useFontSize } from "../hooks/useFontSize";
 import { motion, AnimatePresence } from "motion/react";
-import { competitorEvents } from "../data/eventsData";
+import { listedCompetitorEvents } from "../data/eventsData";
 
 const chpLogoWhite = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CHP_Logo_GIF_Internet_White.webp";
 
@@ -12,7 +14,7 @@ const COMPETITOR_NAV_EXCLUDE = new Set(["war-horse-oct"]);
 function getUpcomingNavEvents(count: number) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  return competitorEvents
+  return listedCompetitorEvents
     .filter(e => {
       if (COMPETITOR_NAV_EXCLUDE.has(e.slug)) return false;
       if (e.cancelled) return false;
@@ -132,6 +134,7 @@ const ALL_PAGES = NAV.flatMap((section) =>
 function SearchOverlay({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -149,10 +152,21 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
       )
     : [];
 
-  const scrollToEl = (href: string) => {
+  const goTo = (href: string) => {
     onClose();
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    navigate(href);
+    const hash = href.split("#")[1];
+    if (!hash) return;
+    let attempts = 0;
+    const poll = window.setInterval(() => {
+      const el = document.getElementById(hash);
+      if (el) {
+        window.clearInterval(poll);
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (attempts++ > 30) {
+        window.clearInterval(poll);
+      }
+    }, 100);
   };
 
   return (
@@ -200,7 +214,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
             className="px-2 py-1 hidden sm:block"
             style={{
               fontFamily: "'Space Mono', monospace",
-              fontSize: "10px",
+              fontSize: "12px",
               color: "var(--muted-foreground)",
               border: "1px solid rgba(201,168,76,0.2)",
               borderRadius: "6px",
@@ -228,7 +242,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
               {results.map((r, i) => (
                 <button
                   key={i}
-                  onClick={() => scrollToEl(r.href)}
+                  onClick={() => goTo(r.href)}
                   className="w-full flex items-center gap-4 px-5 py-3.5 text-left transition-colors duration-100"
                   style={{ borderBottom: i < results.length - 1 ? "1px solid rgba(201,168,76,0.08)" : "none" }}
                   onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(201,168,76,0.07)")}
@@ -247,7 +261,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
                     className="flex-shrink-0"
                     style={{
                       fontFamily: "'Space Mono', monospace",
-                      fontSize: "10px",
+                      fontSize: "12px",
                       color: r.accent,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
@@ -277,16 +291,20 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
         {/* Quick links when empty */}
         {query.trim().length <= 1 && (
           <div className="mt-5 px-1">
-            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(201,168,76,0.5)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "10px" }}>
+            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(201,168,76,0.92)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "10px" }}>
               Quick Links
             </div>
             <div className="flex flex-wrap gap-2">
-              {["Full Calendar", "Donate", "Directions & Lodging", "Results"].map((label) => {
-                const page = ALL_PAGES.find((p) => p.label === label);
+              {[
+                { label: "Full Calendar", href: "/events" },
+                { label: "Donate", href: "/support/donor" },
+                { label: "Directions & Lodging", href: "/visit/directions-lodging" },
+                { label: "Competitors", href: "/competitors" },
+              ].map(({ label, href }) => {
                 return (
                   <button
                     key={label}
-                    onClick={() => page && scrollToEl(page.href)}
+                    onClick={() => goTo(href)}
                     className="px-3 py-1.5 transition-colors duration-150"
                     style={{
                       fontFamily: "'Outfit', sans-serif",
@@ -402,7 +420,7 @@ export function Navbar() {
           >
             {isHome ? (
               <>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "var(--gold)", letterSpacing: "0.28em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.28em", textTransform: "uppercase" }}>
                   Est. 1998 · Raeford, NC
                 </span>
                 <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "19px", fontWeight: 700, color: "var(--cream)", lineHeight: 1.2, marginTop: "3px" }}>
@@ -482,7 +500,7 @@ export function Navbar() {
               }}
               title="Search (⌘K)"
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "rgba(201,168,76,0.45)";
+                e.currentTarget.style.borderColor = "rgba(201,168,76,0.5)";
                 e.currentTarget.style.color = "var(--cream)";
               }}
               onMouseLeave={(e) => {
@@ -492,7 +510,7 @@ export function Navbar() {
             >
               <Search size={15} />
               <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", letterSpacing: "0.03em" }}>Search</span>
-              <kbd style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(201,168,76,0.45)", marginLeft: "2px" }}>⌘K</kbd>
+              <kbd style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(201,168,76,0.92)", marginLeft: "2px" }}>⌘K</kbd>
             </button>
 
 
@@ -557,7 +575,7 @@ export function Navbar() {
                         alt="Carolina Horse Park"
                         style={{ width: "130px", height: "auto", marginBottom: "20px", opacity: 0.92 }}
                       />
-                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: activeSection.accent, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "10px" }}>
+                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: activeSection.accent, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "10px" }}>
                         {activeSection.label}
                       </div>
                       <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "19px", fontStyle: "italic", color: activeSection.linkText, lineHeight: 1.5, maxWidth: "200px" }}>
@@ -622,7 +640,7 @@ export function Navbar() {
               <div className="flex flex-col items-start leading-none">
                 {isHome ? (
                   <>
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: "var(--gold)", letterSpacing: "0.22em", textTransform: "uppercase" }}>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.22em", textTransform: "uppercase" }}>
                       Est. 1998 · Raeford, NC
                     </span>
                     <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: "var(--cream)", lineHeight: 1.2, marginTop: "3px" }}>
