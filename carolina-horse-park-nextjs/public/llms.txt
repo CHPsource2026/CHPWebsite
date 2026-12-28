@@ -10,7 +10,7 @@ This website does not keep horses for the public to ride and does not offer ridi
 
 Show entries are not taken on this website. Hunter and jumper entries, including Sedgefield at the Park, go through HorseShowsOnline. Sedgefield stall and RV reservations are on sedgefieldatthepark.com. Volunteer shifts are booked at eventingvolunteers.com, venue 77.
 
-Pages are a JavaScript application. These links are the canonical HTML pages.
+These links are the canonical HTML pages. Each page is server-rendered, so the HTML response includes the page content.
 
 ## Events
 

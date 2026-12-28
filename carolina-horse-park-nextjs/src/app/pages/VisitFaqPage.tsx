@@ -1,3 +1,5 @@
+"use client";
+
 import { SponsorsSection } from "../components/SponsorsAndFooter";
 import { SubPageHero } from "../components/SubPageHero";
 import { VisitFaqSection } from "../components/VisitFaq";

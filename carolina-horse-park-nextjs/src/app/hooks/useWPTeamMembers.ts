@@ -1,6 +1,9 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { gql } from "graphql-request";
 import { cms } from "../lib/cms";
+import { useCmsData } from "../cms/CmsProvider";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -119,37 +122,10 @@ function normalise(node: any): TeamMember & { _order: number } {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function useWPTeamMembers() {
-  const [members, setMembers] = useState<TeamMember[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    cms
-      .request<{ teamMembers: { nodes: unknown[] } }>(GET_TEAM_MEMBERS)
-      .then((data) => {
-        if (cancelled) return;
-        const nodes = data?.teamMembers?.nodes ?? [];
-        const sorted = nodes
-          .map(normalise)
-          .sort((a, b) => a._order - b._order || a.name.localeCompare(b.name))
-          .map(({ _order: _, ...m }) => m as TeamMember);
-        setMembers(sorted);
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        console.warn("[CMS] Team members fetch failed.", err?.message);
-        setMembers([]);
-        setError(err?.message ?? "CMS unavailable");
-        setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return { members, loading, error };
+  const cmsData = useCmsData();
+  return {
+    members: cmsData?.teamMembers ?? [],
+    loading: false,
+    error: null as string | null,
+  };
 }

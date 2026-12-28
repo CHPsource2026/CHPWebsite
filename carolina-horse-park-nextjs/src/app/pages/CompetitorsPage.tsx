@@ -1,11 +1,14 @@
+"use client";
+
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Link } from "react-router";
+import { Link } from "../compat/navigation";
 import { CheckCircle2, Download, MapPin, ChevronRight, ChevronDown, X, ZoomIn, ChevronLeft, Calendar } from "lucide-react";
 import { SubPageHero } from "../components/SubPageHero";
 import { EventCalendar, schedule2027 } from "../components/EventCalendar";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
+import { competitorFaqs as faqs } from "../data/faqs";
 
 const facilityMapPdf = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf";
 
@@ -13,21 +16,13 @@ const ACCENT = "#688EB4";
 const COMP_DARK = "#0b1624";   // dark navy for all dark sections in the Competitors area
 const BG = "#f0ece0";
 const HEADING = "#1a2b1f";
-const BODY = "rgba(26,43,31,0.65)";
+const BODY = "rgba(26,43,31,0.78)";
 const CARD = "#ffffff";
 const BORDER = `${ACCENT}40`;
 
 
 const stablingImg = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/IMG_9514-scaled.webp";
 const healthImg   = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/656826614_1674840767081169_3769776342373172943_n.webp";
-
-const faqs = [
-  { q: "When does stabling open for reservations?", a: "Stabling reservations open 8 weeks before each event. You'll receive an email notification when booking opens for events you're entered in." },
-  { q: "What documents do I need to compete?", a: "All horses must have a current Coggins (within 12 months). Riders must hold a current USEF or USEA membership for rated competitions." },
-  { q: "Is there hook-up available for living quarters trailers?", a: "Yes — electric hook-up is available for LQ trailers at an additional nightly fee. Water is available throughout the grounds." },
-  { q: "Where do horse trailers enter the property?", a: "All horse trailers must use the Calloway Road entrance. Please do not use the Montrose Road main entrance with trailers." },
-];
-
 
 export function CompetitorsPage() {
   const [openFaq, setOpenFaq] = useState<number>(0);
@@ -116,7 +111,7 @@ export function CompetitorsPage() {
             {/* Modal header */}
             <div className="sticky top-0 z-10 flex items-center justify-between px-8 py-5" style={{ background: "#0b1624", borderBottom: `1px solid ${ACCENT}20` }}>
               <div>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "4px" }}>
                   Tentative
                 </div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", fontWeight: 700, color: "var(--cream)", lineHeight: 1.1 }}>
@@ -137,7 +132,7 @@ export function CompetitorsPage() {
               {schedule2027.map(({ month, events }) => (
                 <div key={month}>
                   <div className="flex items-center gap-4 mb-4">
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", flexShrink: 0 }}>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", flexShrink: 0 }}>
                       {month}
                     </span>
                     <div className="flex-1 h-px" style={{ background: `${ACCENT}25` }} />
@@ -149,7 +144,7 @@ export function CompetitorsPage() {
                         className="flex items-start gap-4 py-3 px-4"
                         style={{ borderRadius: "8px", background: "rgba(104,142,180,0.06)", border: `1px solid ${ACCENT}18` }}
                       >
-                        <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, flexShrink: 0, paddingTop: "2px", minWidth: "72px" }}>
+                        <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, flexShrink: 0, paddingTop: "2px", minWidth: "72px" }}>
                           {ev.date}
                         </div>
                         <div className="flex-1">
@@ -157,11 +152,11 @@ export function CompetitorsPage() {
                             {ev.name}
                           </div>
                           <div className="flex flex-wrap items-center gap-2 mt-1">
-                            <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: "rgba(240,235,224,0.45)", letterSpacing: "0.05em" }}>
+                            <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,235,224,0.78)", letterSpacing: "0.05em" }}>
                               {ev.type}
                             </span>
                             {ev.note && (
-                              <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: `${ACCENT}90`, fontStyle: "italic" }}>
+                              <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: ACCENT, fontStyle: "italic" }}>
                                 — {ev.note}
                               </span>
                             )}
@@ -172,7 +167,7 @@ export function CompetitorsPage() {
                   </div>
                 </div>
               ))}
-              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,235,224,0.35)", textAlign: "center", paddingTop: "8px" }}>
+              <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,235,224,0.78)", textAlign: "center", paddingTop: "8px" }}>
                 Schedule is tentative and subject to change. {schedule2027.reduce((total, { events }) => total + events.length, 0)} events listed.
               </p>
             </div>
@@ -183,13 +178,13 @@ export function CompetitorsPage() {
       {/* ── Interactive Facilities Map ── */}
       <section id="interactive-facilities-map" style={{ background: COMP_DARK }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Navigate the Park
           </span>
           <h2 className="mt-2 mb-4" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, color: "var(--cream)", lineHeight: 1.1 }}>
             Interactive Facilities Map
           </h2>
-          <p style={{ maxWidth: "720px", fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,235,224,0.62)", lineHeight: 1.8 }}>
+          <p style={{ maxWidth: "720px", fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,235,224,0.82)", lineHeight: 1.8 }}>
             Find arenas, permanent barns, parking, restrooms, AEDs, cross-country landmarks, and other facilities before you arrive.
           </p>
           <Link
@@ -232,7 +227,7 @@ export function CompetitorsPage() {
                 <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING }}>{item}</span>
               </div>
             ))}
-            <p className="mt-5" style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: BODY, letterSpacing: "0.08em" }}>
+            <p className="mt-5" style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.08em" }}>
               ⚠ Horse trailers: use Calloway Road entrance only.
             </p>
           </div>
@@ -318,7 +313,7 @@ export function CompetitorsPage() {
       {/* FAQ — dark navy competitors palette */}
       <div style={{ background: COMP_DARK }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16 py-(--section-space)">
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--gold)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
             Need Help?
           </span>
           <h2
@@ -370,7 +365,7 @@ export function CompetitorsPage() {
                       transition={{ duration: 0.25, ease: "easeInOut" }}
                       style={{ flexShrink: 0 }}
                     >
-                      <ChevronDown size={18} color={isOpen ? "var(--gold)" : "rgba(201,168,76,0.5)"} />
+                      <ChevronDown size={18} color={isOpen ? "var(--gold)" : "rgba(201,168,76,0.92)"} />
                     </motion.div>
                   </button>
 
@@ -495,7 +490,7 @@ function VenueMapsSection() {
         >
           <span style={{
             fontFamily: "'Space Mono', monospace",
-            fontSize: "10px",
+            fontSize: "12px",
             color: "var(--gold)",
             letterSpacing: "0.28em",
             textTransform: "uppercase",
@@ -592,7 +587,7 @@ function VenueMapsSection() {
               <MapPin size={12} color={ACCENT} />
               <span style={{
                 fontFamily: "'Space Mono', monospace",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "rgba(240,235,224,0.75)",
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
@@ -631,7 +626,7 @@ function VenueMapsSection() {
             }}>
               <div style={{
                 fontFamily: "'Space Mono', monospace",
-                fontSize: "9px",
+                fontSize: "12px",
                 color: ACCENT,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
@@ -666,13 +661,13 @@ function VenueMapsSection() {
                 gap: "18px",
               }}>
                 <div>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "var(--muted-foreground)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "3px" }}>Phone</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--muted-foreground)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "3px" }}>Phone</div>
                   <a href="tel:+19108751564" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "var(--cream)", textDecoration: "none" }}
                     onMouseEnter={(e) => { e.currentTarget.style.color = "var(--gold)"; }}
                     onMouseLeave={(e) => { e.currentTarget.style.color = "var(--cream)"; }}>(910) 875-1564</a>
                 </div>
                 <div>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "var(--muted-foreground)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "3px" }}>Email</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "var(--muted-foreground)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "3px" }}>Email</div>
                   <a href="mailto:info@carolinahorsepark.com" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "var(--cream)", textDecoration: "none" }}
                     onMouseEnter={(e) => { e.currentTarget.style.color = "var(--gold)"; }}
                     onMouseLeave={(e) => { e.currentTarget.style.color = "var(--cream)"; }}>info@carolinahorsepark.com</a>
@@ -686,7 +681,7 @@ function VenueMapsSection() {
                 style={{
                   marginTop: "16px",
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: "10px",
+                  fontSize: "12px",
                   color: "#C9A84C",
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
@@ -707,7 +702,7 @@ function VenueMapsSection() {
             }}>
               <div style={{
                 fontFamily: "'Space Mono', monospace",
-                fontSize: "9px",
+                fontSize: "12px",
                 color: ACCENT,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
@@ -778,7 +773,7 @@ function VenueMapsSection() {
             }}>
               <div style={{
                 fontFamily: "'Space Mono', monospace",
-                fontSize: "9px",
+                fontSize: "12px",
                 color: ACCENT,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
@@ -794,7 +789,7 @@ function VenueMapsSection() {
                     </span>
                     <span style={{
                       fontFamily: "'Space Mono', monospace",
-                      fontSize: "11px",
+                      fontSize: "12px",
                       color: ACCENT,
                       background: `${ACCENT}18`,
                       border: `1px solid ${ACCENT}30`,
@@ -821,7 +816,7 @@ function VenueMapsSection() {
             <div>
               <div style={{
                 fontFamily: "'Space Mono', monospace",
-                fontSize: "9px",
+                fontSize: "12px",
                 color: "var(--gold)",
                 letterSpacing: "0.26em",
                 textTransform: "uppercase",
@@ -879,7 +874,7 @@ function VenueMapsSection() {
                   }} />
                   <span style={{
                     fontFamily: "'Space Mono', monospace",
-                    fontSize: "9px",
+                    fontSize: "12px",
                     color: zone.dot,
                     letterSpacing: "0.18em",
                     textTransform: "uppercase",
@@ -950,7 +945,7 @@ function LodgingPartnersSection() {
         >
           <span style={{
             fontFamily: "'Space Mono', monospace",
-            fontSize: "10px",
+            fontSize: "12px",
             color: ACCENT,
             letterSpacing: "0.26em",
             textTransform: "uppercase",
@@ -1142,7 +1137,7 @@ function ExpandingGallery() {
               }}>
                 <span style={{
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: "9px",
+                  fontSize: "12px",
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
                   color: "rgba(201,168,76,0.9)",
@@ -1219,7 +1214,7 @@ function ExpandingGallery() {
               <div style={{ marginTop: "16px", textAlign: "center" }}>
                 <span style={{
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: "9px",
+                  fontSize: "12px",
                   letterSpacing: "0.2em",
                   textTransform: "uppercase",
                   color: "rgba(201,168,76,0.8)",

@@ -102,7 +102,7 @@ const upcoming2027Defaults = {
 
 const pipeOpenerEntryDetails = {
   detailsComingSoon: false,
-  entryFormDownload: "/downloads/2027-Pipe-Opener-Entry-Form.docx",
+  entryFormDownload: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/12/2027-Pipe-Opener-Entry-Form-2.docx",
   officialPhotographer: {
     label: "Pipe Opener I and II Official Photographer",
     name: "High Time Photography",

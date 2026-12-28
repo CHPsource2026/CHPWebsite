@@ -1,3 +1,5 @@
+"use client";
+
 import { CarolinaHorseParkMap } from "../components/CarolinaHorseParkMap/CarolinaHorseParkMap";
 
 export function FacilitiesMapPage() {

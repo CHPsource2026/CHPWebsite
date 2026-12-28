@@ -1,4 +1,19 @@
-import { competitorEvents, getEventBySlug, type CompetitorEvent } from "./data/eventsData";
+import {
+  competitorEvents,
+  getEventBySlug,
+  listedCompetitorEvents,
+  type CompetitorEvent,
+  type EventSpectatorOffer,
+} from "./data/eventsData";
+import {
+  competitorFaqs,
+  contactFaqs,
+  pageFaqAnswer,
+  visitFaqs,
+  volunteerFaqs,
+  type PageFaq,
+  type VisitFaq,
+} from "./data/faqs";
 
 export const SITE_ORIGIN = "https://carolinahorsepark.com";
 
@@ -30,19 +45,19 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/events/carolina-international": {
     title: titled("Carolina International"),
-    description: "March 18–21, 2027 · FEI CCI4* & HT · Carolina Horse Park",
+    description: "March 18–21, 2027 Carolina International CCI4* and horse trials at Carolina Horse Park in Raeford, with dressage, cross-country, and show jumping.",
   },
   "/events/war-horse": {
     title: titled("War Horse Event Series"),
-    description: "Presented by Foundation Equine Clinic & Matching Anonymous Donor | Our Premier Schooling Show",
+    description: "War Horse Event Series is unrecognized eventing at Carolina Horse Park for grassroots through international competitors, presented by Foundation Equine Clinic.",
   },
   "/events/sedgefield": {
     title: titled("Sedgefield at the Park"),
-    description: "Your Guide to Sedgefield at the Park – Enter, Compete, Connect!",
+    description: "Sedgefield at the Park is a series of NCHJA/SCHJA C hunter-jumper shows and a USEF-rated event at Carolina Horse Park in Raeford.",
   },
   "/events/satp-haunted-classic": {
     title: titled("SATP Haunted Classic"),
-    description: "Come in Costume – Compete in Style – Celebrate Fall!",
+    description: "SATP Haunted Classic is an October 23–25, 2026 NCHJA/SCHJA C hunter show at Carolina Horse Park where competitors may ride in costume.",
   },
   "/events/recognized-eventing": {
     title: titled("Recognized Eventing"),
@@ -58,7 +73,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/competitors": {
     title: titled("Competitors"),
-    description: "Your Guide to Competing at the Park – Enter, Stable, Succeed!",
+    description: "Competitor guide for Carolina Horse Park: calendar, stabling, maps, results, and documents. Entries are submitted on each show's off-site system.",
   },
   "/visit": {
     title: titled("Plan Your Visit"),
@@ -82,7 +97,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/support": {
     title: titled("Support the Park"),
-    description: "Your Guide to Supporting the Park – Give, Sponsor, Volunteer!",
+    description: "Support Carolina Horse Park Foundation with tax-deductible gifts, corporate sponsorship, or volunteer shifts at events in Raeford, North Carolina.",
   },
   "/support/corporate-sponsorship": {
     title: titled("Corporate Sponsorship"),
@@ -98,7 +113,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/support/volunteer": {
     title: titled("Volunteer"),
-    description: "Powering world-class equestrian sport through community",
+    description: "Volunteer at Carolina Horse Park events. More than 200 volunteers fill roles such as jump crew and scoring. No horse experience is required.",
   },
   "/support/buy-a-brick": {
     title: titled("Buy a Brick"),
@@ -106,7 +121,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/support/artists": {
     title: titled("Artists"),
-    description: "Where Passion Meets the Canvas — Support the Artists Who Bring Carolina Horse Park to Life",
+    description: "Artists of the Park features local painters, photographers, sculptors, and storytellers whose work is inspired by Carolina Horse Park and the Sandhills.",
   },
   "/about": {
     title: titled("About"),
@@ -118,19 +133,19 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/about/board-of-directors": {
     title: titled("Board of Directors"),
-    description: "Leadership dedicated to equestrian excellence, responsible governance, and the future of Carolina Horse Park.",
+    description: "Board of directors of Carolina Horse Park Foundation, the 501(c)(3) that operates the equestrian venue in Raeford, North Carolina.",
   },
   "/about/team": {
     title: titled("Our Team"),
-    description: "Staff at Carolina Horse Park.",
+    description: "Meet the year-round staff and competition specialists who run events, care for 317 acres, and serve visitors at Carolina Horse Park.",
   },
   "/about/mission-vision": {
     title: titled("Mission and Vision"),
-    description: "The mission and vision of Carolina Horse Park Foundation.",
+    description: "Carolina Horse Park Foundation's mission is to deliver an exceptional experience for equestrian sport and a sustainable legacy for horses, community, and land.",
   },
   "/about/careers": {
     title: titled("Careers"),
-    description: "Build Something That Lasts — Join the Carolina Horse Park Team",
+    description: "Open roles at Carolina Horse Park Foundation, a 501(c)(3) equestrian venue on 317 acres in Raeford, North Carolina.",
   },
   "/about/land-conservation": {
     title: titled("Land Conservation"),
@@ -138,7 +153,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/about/news-media": {
     title: titled("News and Media"),
-    description: "Stories from the Park — and from the publications that cover our community",
+    description: "News, press coverage, and media contact for Carolina Horse Park in Raeford, North Carolina.",
   },
   "/vendors": {
     title: titled("Vendor Information"),
@@ -204,7 +219,39 @@ function isoDate(label?: string): string | undefined {
   return `${parsed.getFullYear()}-${month}-${day}`;
 }
 
-function eventJsonLd(event: CompetitorEvent): Record<string, unknown> {
+function todayIsoDate(): string {
+  const today = new Date();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  return `${today.getFullYear()}-${month}-${day}`;
+}
+
+function offerAvailability(event: CompetitorEvent, endDate?: string): string {
+  if (event.cancelled || (endDate && endDate < todayIsoDate())) {
+    return "https://schema.org/SoldOut";
+  }
+  return "https://schema.org/InStock";
+}
+
+function spectatorOffers(event: CompetitorEvent, urlPath?: string): EventSpectatorOffer[] {
+  if (event.spectatorOffers?.length) return event.spectatorOffers;
+  return [{ price: 0, url: canonicalUrl(urlPath ?? `/events/${event.slug}`) }];
+}
+
+function eventOffers(event: CompetitorEvent, endDate?: string, urlPath?: string): Record<string, unknown>[] {
+  const availability = offerAvailability(event, endDate);
+  const fallbackUrl = canonicalUrl(urlPath ?? `/events/${event.slug}`);
+  return spectatorOffers(event, urlPath).map((offer) => ({
+    "@type": "Offer",
+    ...(offer.name ? { name: offer.name } : {}),
+    price: offer.price,
+    priceCurrency: "USD",
+    availability,
+    url: offer.url ?? fallbackUrl,
+  }));
+}
+
+function eventJsonLd(event: CompetitorEvent, urlPath?: string): Record<string, unknown> {
   const startDate = isoDate(event.startDate) ?? isoDate(event.date);
   const endDate = isoDate(event.endDate) ?? startDate;
   const venue = event.venue;
@@ -217,7 +264,7 @@ function eventJsonLd(event: CompetitorEvent): Record<string, unknown> {
     endDate,
     eventStatus: event.cancelled ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    url: canonicalUrl(`/events/${event.slug}`),
+    url: canonicalUrl(urlPath ?? `/events/${event.slug}`),
     image: SHARE_IMAGE,
     location: {
       "@type": "Place",
@@ -236,17 +283,93 @@ function eventJsonLd(event: CompetitorEvent): Record<string, unknown> {
       name: event.organizer?.name ?? "Carolina Horse Park Foundation",
       url: SITE_ORIGIN,
     },
+    offers: eventOffers(event, endDate, urlPath),
   };
 }
+
+const VENUE_IMAGE =
+  "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/485404783_1371835394048376_7856288884755226051_n.webp";
 
 const VENUE_JSON_LD = {
   "@context": "https://schema.org",
   "@type": ["SportsActivityLocation", "NGO"],
   name: "Carolina Horse Park",
+  alternateName: "Carolina Horse Park Foundation",
+  description: DEFAULT_DESCRIPTION,
   url: `${SITE_ORIGIN}/`,
-  image: SHARE_IMAGE,
+  image: VENUE_IMAGE,
   telephone: "+1-910-875-2074",
   email: "info@carolinahorsepark.com",
+  foundingDate: "1998",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "2814 Montrose Road",
+    addressLocality: "Raeford",
+    addressRegion: "NC",
+    postalCode: "28376",
+    addressCountry: "US",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 35.0157096,
+    longitude: -79.3680272,
+  },
+  areaServed: [
+    { "@type": "Place", name: "Raeford, North Carolina" },
+    { "@type": "AdministrativeArea", name: "North Carolina" },
+  ],
+  sameAs: [
+    "https://www.facebook.com/carolinahorsepark/",
+    "https://www.instagram.com/carolinahorsepark",
+  ],
+};
+
+function faqEntities(faqs: Array<VisitFaq | PageFaq>): Record<string, unknown>[] {
+  return faqs.map((faq) => {
+    const question = "question" in faq ? faq.question : faq.q;
+    const answer = "answer" in faq ? faq.answer : pageFaqAnswer(faq);
+    return {
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    };
+  });
+}
+
+function faqJsonLd(pathname: string, faqs: Array<VisitFaq | PageFaq>): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url: canonicalUrl(pathname),
+    mainEntity: faqEntities(faqs),
+  };
+}
+
+const FAQ_JSON_LD: Record<string, Array<VisitFaq | PageFaq>> = {
+  "/visit": visitFaqs,
+  "/visit/faq": visitFaqs,
+  "/contact": contactFaqs,
+  "/competitors": competitorFaqs,
+  "/support/volunteer": volunteerFaqs,
+};
+
+const SERIES_EVENT_SLUG: Record<string, string> = {
+  "/events/carolina-international": "carolina-international-2027",
+};
+
+const SERIES_EVENT_FILTERS: Record<string, (event: CompetitorEvent) => boolean> = {
+  "/events/war-horse": (event) => event.series === "War Horse Event Series",
+  "/events/sedgefield": (event) => event.series === "Sedgefield at the Park",
+  "/events/recognized-eventing": (event) => event.series === "Recognized Eventing",
+  "/events/non-equestrian": (event) => event.category === "Non-Equestrian",
+};
+
+const VENUE_PLACE = {
+  "@type": "Place",
+  name: "Carolina Horse Park",
   address: {
     "@type": "PostalAddress",
     streetAddress: "2814 Montrose Road",
@@ -257,9 +380,64 @@ const VENUE_JSON_LD = {
   },
 };
 
-export function jsonLdForPath(pathname: string): Record<string, unknown> | null {
+function drivingCompetitionJsonLd(): Record<string, unknown> {
+  const url = canonicalUrl("/events/driving-events");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: "2027 Carolina Horse Park Combined Driving Competition",
+    description:
+      "The April 30–May 2, 2027, Carolina Horse Park CT/CDE will be recognized by both the American Driving Society (ADS) and United States Equestrian Federation (USEF).",
+    startDate: "2027-04-30",
+    endDate: "2027-05-02",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    url,
+    image: SHARE_IMAGE,
+    location: VENUE_PLACE,
+    organizer: {
+      "@type": "Organization",
+      name: "Carolina Horse Park Foundation",
+      url: SITE_ORIGIN,
+    },
+    offers: [
+      {
+        "@type": "Offer",
+        price: 0,
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url,
+      },
+    ],
+  };
+}
+
+function seriesJsonLd(path: string): Record<string, unknown> | Record<string, unknown>[] | null {
+  const dedicatedSlug = SERIES_EVENT_SLUG[path];
+  if (dedicatedSlug) {
+    const event = getEventBySlug(dedicatedSlug);
+    return event ? eventJsonLd(event, path) : null;
+  }
+
+  if (path === "/events/driving-events") return drivingCompetitionJsonLd();
+
+  const filter = SERIES_EVENT_FILTERS[path];
+  if (!filter) return null;
+  const events = listedCompetitorEvents.filter(filter);
+  if (!events.length) return null;
+  if (events.length === 1) return eventJsonLd(events[0], path);
+  return events.map((event) => eventJsonLd(event));
+}
+
+export type JsonLd = Record<string, unknown> | Record<string, unknown>[];
+
+export function jsonLdForPath(pathname: string): JsonLd | null {
   const path = canonicalPath(pathname);
   if (path === "/") return VENUE_JSON_LD;
+  const faqs = FAQ_JSON_LD[path];
+  if (faqs) return faqJsonLd(path, faqs);
+  const series = seriesJsonLd(path);
+  if (series) return series;
   const slug = path.startsWith("/events/") ? path.slice("/events/".length) : "";
   if (!slug || slug.includes("/")) return null;
   const event = getEventBySlug(slug);
