@@ -5,7 +5,6 @@ import { MapPin, ArrowRight, Phone, Mail, Clock } from "lucide-react";
 import { SubPageHero } from "../components/SubPageHero";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
 
-const imgHeroBg = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Screenshot_2026-06-04_at_3.39.25_PM-1.webp";
 const imgWhatWeDo1 = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/CarolinaInternational1-096334.webp";
 const imgWhatWeDo2 = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/IMG_9511-scaled.webp";
 const imgWhatWeDo3 = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/IMG_9251-scaled.webp";
@@ -57,8 +56,6 @@ export function AboutPage() {
         title="Discover Our Commitment To Equestrian Excellence"
         subtitle="Discover the Heart and Heritage of Carolina Horse Park"
         accentColor={ACCENT}
-        bgImage={imgHeroBg}
-        bgImagePosition="center 50%"
         breadcrumb="About"
         hideBreadcrumb
       />
