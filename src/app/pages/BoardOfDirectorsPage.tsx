@@ -6,7 +6,6 @@ import { SubPageHero } from "../components/SubPageHero";
 
 const ACCENT = "#aecf8a";
 const BG = "#f0ece0";
-const HERO_IMAGE = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Screenshot_2026-06-04_at_3.39.25_PM-1.webp";
 
 export function BoardOfDirectorsPage() {
   return (
@@ -16,8 +15,6 @@ export function BoardOfDirectorsPage() {
         title="Board of Directors"
         subtitle="Meet the leaders whose experience, stewardship, and commitment guide Carolina Horse Park."
         accentColor={ACCENT}
-        bgImage={HERO_IMAGE}
-        bgImagePosition="center 50%"
         breadcrumb="Board of Directors"
         hideBreadcrumb
       />

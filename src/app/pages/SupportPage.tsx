@@ -6,7 +6,6 @@ import { SubPageHero } from "../components/SubPageHero";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { HomepageGiftSections } from "../components/DonorPortal";
 
-const imgHeroBg    = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/Leah-Thiel-Painted-Pony-scaled.webp";
 const imgSedgefield = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/FriendsoftheParkPage-ReplacementforSedgefieldimage.webp";
 
 const ACCENT = "#583820";
@@ -64,8 +63,6 @@ export function SupportPage() {
         title="Invest in Equestrian Excellence"
         subtitle="As a 501(c)(3) nonprofit, every gift stays in the Sandhills region — sustaining world-class sport, youth scholarships, and 317 acres of conservation land."
         accentColor={ACCENT}
-        bgImage={imgHeroBg}
-        bgImagePosition="center 40%"
         breadcrumb="Support"
         hideBreadcrumb
       />
