@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useLocation } from "../compat/navigation";
 import { useWPSiteSettings } from "../hooks/useWPSiteSettings";
-import { SHARE_IMAGE, canonicalUrl, jsonLdForPath, resolvePageSeo } from "../seo";
+import { SHARE_IMAGE, canonicalUrl, jsonLdForPath, resolvePageSeo, type JsonLd } from "../seo";
 
 function setFavicon(url: string) {
   document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach((el) => el.remove());
@@ -55,7 +55,7 @@ function setCanonical(href: string) {
   link.href = href;
 }
 
-function setJsonLd(data: Record<string, unknown> | null) {
+function setJsonLd(data: JsonLd | null) {
   const existing = document.getElementById("chp-jsonld");
   if (!data) {
     existing?.remove();

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useNavigate, useLocation } from "../compat/navigation";
+import { Link, useLocation } from "../compat/navigation";
 import { Menu, X, ChevronDown, ArrowRight, Search } from "lucide-react";
 import { useFontSize } from "../hooks/useFontSize";
 import { motion, AnimatePresence } from "motion/react";
@@ -134,7 +134,6 @@ const ALL_PAGES = NAV.flatMap((section) =>
 function SearchOverlay({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -154,7 +153,6 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
 
   const goTo = (href: string) => {
     onClose();
-    navigate(href);
     const hash = href.split("#")[1];
     if (!hash) return;
     let attempts = 0;
@@ -240,11 +238,12 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
               }}
             >
               {results.map((r, i) => (
-                <button
+                <Link
                   key={i}
+                  href={r.href}
                   onClick={() => goTo(r.href)}
                   className="w-full flex items-center gap-4 px-5 py-3.5 text-left transition-colors duration-100"
-                  style={{ borderBottom: i < results.length - 1 ? "1px solid rgba(201,168,76,0.08)" : "none" }}
+                  style={{ borderBottom: i < results.length - 1 ? "1px solid rgba(201,168,76,0.08)" : "none", textDecoration: "none" }}
                   onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(201,168,76,0.07)")}
                   onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                 >
@@ -269,7 +268,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
                   >
                     {r.section}
                   </span>
-                </button>
+                </Link>
               ))}
             </motion.div>
           )}
@@ -302,8 +301,9 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
                 { label: "Competitors", href: "/competitors" },
               ].map(({ label, href }) => {
                 return (
-                  <button
+                  <Link
                     key={label}
+                    href={href}
                     onClick={() => goTo(href)}
                     className="px-3 py-1.5 transition-colors duration-150"
                     style={{
@@ -313,12 +313,13 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
                       background: "rgba(201,168,76,0.07)",
                       border: "1px solid rgba(201,168,76,0.18)",
                       borderRadius: "6px",
+                      textDecoration: "none",
                     }}
                     onMouseEnter={(e) => (e.currentTarget.style.borderColor = "rgba(201,168,76,0.5)")}
                     onMouseLeave={(e) => (e.currentTarget.style.borderColor = "rgba(201,168,76,0.18)")}
                   >
                     {label}
-                  </button>
+                  </Link>
                 );
               })}
             </div>
@@ -361,8 +362,6 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
-  const navigate = useNavigate();
-
   const scrollToId = (id: string) => {
     let attempts = 0;
     const poll = setInterval(() => {
@@ -379,17 +378,10 @@ export function Navbar() {
   const navigateTo = (href: string) => {
     setActiveMenu(null);
     setMobileOpen(false);
-    if (href.endsWith(".pdf")) {
-      window.open(href, "_blank");
-    } else if (href.includes("#")) {
-      const [path, hash] = href.split("#");
-      if (window.location.pathname === path) {
-        scrollToId(hash);
-      } else {
-        navigate(path);
-      }
-    } else {
-      navigate(href);
+    if (!href.includes("#")) return;
+    const [path, hash] = href.split("#");
+    if (window.location.pathname === (path || "/")) {
+      scrollToId(hash);
     }
   };
 
@@ -413,10 +405,12 @@ export function Navbar() {
         {/* Top bar */}
         <div className="max-w-[1400px] mx-auto px-8 flex items-center justify-between h-[72px] gap-4">
           {/* Logo */}
-          <button
+          <Link
+            href="/"
             onClick={() => navigateTo("/")}
             className="flex-shrink-0 flex flex-col items-start leading-none"
             aria-label="Carolina Horse Park — home"
+            style={{ textDecoration: "none" }}
           >
             {isHome ? (
               <>
@@ -434,13 +428,14 @@ export function Navbar() {
                 style={{ height: "82px", width: "auto", objectFit: "contain", marginRight: "-24px", marginLeft: "0px", paddingTop: "14px" }}
               />
             )}
-          </button>
+          </Link>
 
           {/* Desktop nav items */}
           <div className="hidden lg:flex items-center gap-1 flex-1 justify-center">
             {NAV.map((section) => (
-              <button
+              <Link
                 key={section.label}
+                href={section.href}
                 onMouseEnter={() => openMenu(section.label)}
                 onMouseLeave={closeMenu}
                 onClick={() => navigateTo(section.href)}
@@ -454,11 +449,12 @@ export function Navbar() {
                   color: activeMenu === section.label ? "var(--gold)" : "var(--cream)",
                   background: activeMenu === section.label ? "rgba(201,168,76,0.08)" : "transparent",
                   whiteSpace: "nowrap",
+                  textDecoration: "none",
                 }}
               >
                 {section.label}
                 <ChevronDown size={13} style={{ transition: "transform 0.2s", transform: activeMenu === section.label ? "rotate(180deg)" : "rotate(0deg)", opacity: 0.6 }} />
-              </button>
+              </Link>
             ))}
           </div>
 
@@ -515,8 +511,13 @@ export function Navbar() {
 
 
             {/* Donate CTA */}
-            <button
-              onClick={() => { isHome ? scrollToId("donor-portal") : navigate("/support/donor#donor-portal"); }}
+            <Link
+              href={isHome ? "/#donor-portal" : "/support/donor#donor-portal"}
+              onClick={(event) => {
+                if (!isHome) return;
+                event.preventDefault();
+                scrollToId("donor-portal");
+              }}
               className="px-5 py-2.5 transition-all duration-200"
               style={{
                 background: "var(--gold)",
@@ -527,12 +528,13 @@ export function Navbar() {
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 borderRadius: "6px",
+                textDecoration: "none",
               }}
               onMouseEnter={(e) => (e.currentTarget.style.background = "var(--gold-light)")}
               onMouseLeave={(e) => (e.currentTarget.style.background = "var(--gold)")}
             >
               Donate
-            </button>
+            </Link>
           </div>
 
           {/* Mobile icons */}
@@ -595,14 +597,17 @@ export function Navbar() {
                     }}
                   >
                     {activeSection.links.map((link, i) => (
-                      <motion.button
+                      <motion.div
                         key={`${link.href}-${i}`}
                         initial={{ opacity: 0, x: -6 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.15, delay: i * 0.03 }}
+                      >
+                      <Link
+                        href={link.href}
                         onClick={() => navigateTo(link.href)}
                         className="group flex items-start gap-3 px-4 py-3.5 text-left rounded transition-all duration-150"
-                        style={{ background: "transparent" }}
+                        style={{ background: "transparent", textDecoration: "none" }}
                         onMouseEnter={(e) => (e.currentTarget.style.background = activeSection.hoverBg)}
                         onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                       >
@@ -615,7 +620,8 @@ export function Navbar() {
                             {link.desc}
                           </div>
                         </div>
-                      </motion.button>
+                      </Link>
+                      </motion.div>
                     ))}
                   </div>
                 </div>
@@ -684,32 +690,41 @@ export function Navbar() {
             <div className="flex-1 overflow-y-auto px-6 py-6">
               {NAV.map((section) => (
                 <div key={section.label} className="mb-1" style={{ borderBottom: "1px solid rgba(201,168,76,0.08)" }}>
-                  <button
-                    onClick={() => setMobileExpanded(mobileExpanded === section.label ? null : section.label)}
-                    className="w-full flex items-center justify-between py-4"
-                  >
-                    <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", fontWeight: 600, color: "var(--cream)", letterSpacing: "0.04em", textTransform: "uppercase" }}>
+                  <div className="w-full flex items-center justify-between py-4">
+                    <Link
+                      href={section.href}
+                      onClick={() => navigateTo(section.href)}
+                      style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", fontWeight: 600, color: "var(--cream)", letterSpacing: "0.04em", textTransform: "uppercase", textDecoration: "none" }}
+                    >
                       {section.label}
-                    </span>
-                    <ChevronDown size={16} style={{ color: "var(--gold)", transition: "transform 0.2s", transform: mobileExpanded === section.label ? "rotate(180deg)" : "rotate(0deg)" }} />
-                  </button>
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={`${mobileExpanded === section.label ? "Collapse" : "Expand"} ${section.label} menu`}
+                      onClick={() => setMobileExpanded(mobileExpanded === section.label ? null : section.label)}
+                      style={{ background: "transparent", border: 0, padding: "4px" }}
+                    >
+                      <ChevronDown size={16} style={{ color: "var(--gold)", transition: "transform 0.2s", transform: mobileExpanded === section.label ? "rotate(180deg)" : "rotate(0deg)" }} />
+                    </button>
+                  </div>
                   <AnimatePresence>
                     {mobileExpanded === section.label && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} style={{ overflow: "hidden" }}>
                         <div className="pb-4 flex flex-col gap-0.5">
                           {section.links.map((link, li) => (
-                            <button
+                            <Link
                               key={`${link.href}-${li}`}
+                              href={link.href}
                               onClick={() => navigateTo(link.href)}
                               className="flex items-center gap-3 px-3 py-3 rounded text-left w-full"
-                              style={{ background: "rgba(201,168,76,0.04)" }}
+                              style={{ background: "rgba(201,168,76,0.04)", textDecoration: "none" }}
                             >
                               <ArrowRight size={12} style={{ color: section.accent, flexShrink: 0 }} />
                               <div>
                                 <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", fontWeight: 500, color: "var(--cream)" }}>{link.label}</div>
                                 <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: "var(--nav-text-muted)", marginTop: "1px" }}>{link.desc}</div>
                               </div>
-                            </button>
+                            </Link>
                           ))}
                         </div>
                       </motion.div>
@@ -719,13 +734,19 @@ export function Navbar() {
               ))}
             </div>
             <div className="px-6 py-6 flex-shrink-0" style={{ borderTop: "1px solid rgba(201,168,76,0.15)" }}>
-              <button
-                onClick={() => { setMobileOpen(false); isHome ? scrollToId("donor-portal") : navigate("/support/donor#donor-portal"); }}
-                className="w-full py-4"
-                style={{ background: "var(--gold)", color: "var(--forest)", fontFamily: "'Outfit', sans-serif", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px" }}
+              <Link
+                href={isHome ? "/#donor-portal" : "/support/donor#donor-portal"}
+                onClick={(event) => {
+                  setMobileOpen(false);
+                  if (!isHome) return;
+                  event.preventDefault();
+                  scrollToId("donor-portal");
+                }}
+                className="block w-full py-4 text-center"
+                style={{ background: "var(--gold)", color: "var(--forest)", fontFamily: "'Outfit', sans-serif", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px", textDecoration: "none" }}
               >
                 Donate to the Foundation
-              </button>
+              </Link>
             </div>
           </motion.div>
         )}

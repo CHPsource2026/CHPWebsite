@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isKnownPath } from "./app/routeMatch";
 
 const PRODUCTION_HOSTS = new Set(["carolinahorsepark.com", "www.carolinahorsepark.com"]);
 
@@ -167,6 +168,16 @@ export function proxy(request: NextRequest) {
     url.pathname = redirect.to;
     url.search = "";
     return NextResponse.redirect(url, 301);
+  }
+
+  if (pathname !== "/_not-found" && !isKnownPath(pathname)) {
+    url.pathname = "/_not-found";
+    url.search = "";
+    const notFoundResponse = NextResponse.rewrite(url, { status: 404 });
+    if (!isProductionHost(host)) {
+      notFoundResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    return notFoundResponse;
   }
 
   const response = NextResponse.next();

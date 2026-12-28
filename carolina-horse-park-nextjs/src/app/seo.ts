@@ -1,4 +1,10 @@
-import { competitorEvents, getEventBySlug, type CompetitorEvent, type EventSpectatorOffer } from "./data/eventsData";
+import {
+  competitorEvents,
+  getEventBySlug,
+  listedCompetitorEvents,
+  type CompetitorEvent,
+  type EventSpectatorOffer,
+} from "./data/eventsData";
 import {
   competitorFaqs,
   contactFaqs,
@@ -227,15 +233,15 @@ function offerAvailability(event: CompetitorEvent, endDate?: string): string {
   return "https://schema.org/InStock";
 }
 
-function spectatorOffers(event: CompetitorEvent): EventSpectatorOffer[] {
+function spectatorOffers(event: CompetitorEvent, urlPath?: string): EventSpectatorOffer[] {
   if (event.spectatorOffers?.length) return event.spectatorOffers;
-  return [{ price: 0, url: canonicalUrl(`/events/${event.slug}`) }];
+  return [{ price: 0, url: canonicalUrl(urlPath ?? `/events/${event.slug}`) }];
 }
 
-function eventOffers(event: CompetitorEvent, endDate?: string): Record<string, unknown>[] {
+function eventOffers(event: CompetitorEvent, endDate?: string, urlPath?: string): Record<string, unknown>[] {
   const availability = offerAvailability(event, endDate);
-  const fallbackUrl = canonicalUrl(`/events/${event.slug}`);
-  return spectatorOffers(event).map((offer) => ({
+  const fallbackUrl = canonicalUrl(urlPath ?? `/events/${event.slug}`);
+  return spectatorOffers(event, urlPath).map((offer) => ({
     "@type": "Offer",
     ...(offer.name ? { name: offer.name } : {}),
     price: offer.price,
@@ -245,7 +251,7 @@ function eventOffers(event: CompetitorEvent, endDate?: string): Record<string, u
   }));
 }
 
-function eventJsonLd(event: CompetitorEvent): Record<string, unknown> {
+function eventJsonLd(event: CompetitorEvent, urlPath?: string): Record<string, unknown> {
   const startDate = isoDate(event.startDate) ?? isoDate(event.date);
   const endDate = isoDate(event.endDate) ?? startDate;
   const venue = event.venue;
@@ -258,7 +264,7 @@ function eventJsonLd(event: CompetitorEvent): Record<string, unknown> {
     endDate,
     eventStatus: event.cancelled ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    url: canonicalUrl(`/events/${event.slug}`),
+    url: canonicalUrl(urlPath ?? `/events/${event.slug}`),
     image: SHARE_IMAGE,
     location: {
       "@type": "Place",
@@ -277,7 +283,7 @@ function eventJsonLd(event: CompetitorEvent): Record<string, unknown> {
       name: event.organizer?.name ?? "Carolina Horse Park Foundation",
       url: SITE_ORIGIN,
     },
-    offers: eventOffers(event, endDate),
+    offers: eventOffers(event, endDate, urlPath),
   };
 }
 
@@ -331,11 +337,88 @@ const FAQ_JSON_LD: Record<string, Array<VisitFaq | PageFaq>> = {
   "/support/volunteer": volunteerFaqs,
 };
 
-export function jsonLdForPath(pathname: string): Record<string, unknown> | null {
+const SERIES_EVENT_SLUG: Record<string, string> = {
+  "/events/carolina-international": "carolina-international-2027",
+};
+
+const SERIES_EVENT_FILTERS: Record<string, (event: CompetitorEvent) => boolean> = {
+  "/events/war-horse": (event) => event.series === "War Horse Event Series",
+  "/events/sedgefield": (event) => event.series === "Sedgefield at the Park",
+  "/events/recognized-eventing": (event) => event.series === "Recognized Eventing",
+  "/events/non-equestrian": (event) => event.category === "Non-Equestrian",
+};
+
+const VENUE_PLACE = {
+  "@type": "Place",
+  name: "Carolina Horse Park",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "2814 Montrose Road",
+    addressLocality: "Raeford",
+    addressRegion: "NC",
+    postalCode: "28376",
+    addressCountry: "US",
+  },
+};
+
+function drivingCompetitionJsonLd(): Record<string, unknown> {
+  const url = canonicalUrl("/events/driving-events");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: "2027 Carolina Horse Park Combined Driving Competition",
+    description:
+      "The April 30–May 2, 2027, Carolina Horse Park CT/CDE will be recognized by both the American Driving Society (ADS) and United States Equestrian Federation (USEF).",
+    startDate: "2027-04-30",
+    endDate: "2027-05-02",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    url,
+    image: SHARE_IMAGE,
+    location: VENUE_PLACE,
+    organizer: {
+      "@type": "Organization",
+      name: "Carolina Horse Park Foundation",
+      url: SITE_ORIGIN,
+    },
+    offers: [
+      {
+        "@type": "Offer",
+        price: 0,
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url,
+      },
+    ],
+  };
+}
+
+function seriesJsonLd(path: string): Record<string, unknown> | Record<string, unknown>[] | null {
+  const dedicatedSlug = SERIES_EVENT_SLUG[path];
+  if (dedicatedSlug) {
+    const event = getEventBySlug(dedicatedSlug);
+    return event ? eventJsonLd(event, path) : null;
+  }
+
+  if (path === "/events/driving-events") return drivingCompetitionJsonLd();
+
+  const filter = SERIES_EVENT_FILTERS[path];
+  if (!filter) return null;
+  const events = listedCompetitorEvents.filter(filter);
+  if (!events.length) return null;
+  if (events.length === 1) return eventJsonLd(events[0], path);
+  return events.map((event) => eventJsonLd(event));
+}
+
+export type JsonLd = Record<string, unknown> | Record<string, unknown>[];
+
+export function jsonLdForPath(pathname: string): JsonLd | null {
   const path = canonicalPath(pathname);
   if (path === "/") return VENUE_JSON_LD;
   const faqs = FAQ_JSON_LD[path];
   if (faqs) return faqJsonLd(path, faqs);
+  const series = seriesJsonLd(path);
+  if (series) return series;
   const slug = path.startsWith("/events/") ? path.slice("/events/".length) : "";
   if (!slug || slug.includes("/")) return null;
   const event = getEventBySlug(slug);
