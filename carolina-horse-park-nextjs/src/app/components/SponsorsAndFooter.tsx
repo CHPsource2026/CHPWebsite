@@ -293,10 +293,10 @@ export function Footer() {
               {[
                 { label: "Events Calendar", href: "/events" },
                 { label: "Donate", href: "/support" },
-                { label: "Volunteer", href: "/support" },
+                { label: "Volunteer", href: "/support/volunteer" },
                 { label: "Sponsors", href: "/support" },
-                { label: "Board of Directors", href: "/about" },
-                { label: "Press & Media", href: "/about" },
+                { label: "Board of Directors", href: "/about/board-of-directors" },
+                { label: "Press & Media", href: "/about/news-media" },
                 { label: "Contact", href: "/contact" },
               ].map((link) => (
                 <a
