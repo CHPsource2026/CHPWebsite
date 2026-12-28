@@ -1,3 +1,5 @@
+"use client";
+
 import { BoardCarousel } from "../components/BoardCarousel";
 import { FinancialTransparencySection } from "../components/FinancialTransparencySection";
 import { PageIntroBlock } from "../components/PageIntroBlock";

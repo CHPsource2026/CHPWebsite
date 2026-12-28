@@ -1,6 +1,8 @@
+"use client";
+
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Link } from "react-router";
+import { Link } from "../compat/navigation";
 import { ChevronRight } from "lucide-react";
 
 interface SubPageHeroProps {
@@ -129,7 +131,7 @@ export function SubPageHero({ label, title, subtitle, accentColor, bgColor, bgIm
           {sponsorLogo && (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
               <div style={{ height: "1px", width: "clamp(120px, 14vw, 220px)", background: "rgba(255,255,255,0.2)" }} />
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: "rgba(255,255,255,0.5)", letterSpacing: "0.22em", textTransform: "uppercase" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(255,255,255,0.82)", letterSpacing: "0.22em", textTransform: "uppercase" }}>
                 {sponsorLabel}
               </span>
               <img
@@ -176,8 +178,8 @@ export function SubPageHero({ label, title, subtitle, accentColor, bgColor, bgIm
             to="/"
             style={{
               fontFamily: "'Space Mono', monospace",
-              fontSize: "11px",
-              color: "rgba(240,235,224,0.5)",
+              fontSize: "12px",
+              color: "rgba(240,235,224,0.82)",
               letterSpacing: "0.12em",
               textTransform: "uppercase",
               textDecoration: "none",
@@ -185,11 +187,11 @@ export function SubPageHero({ label, title, subtitle, accentColor, bgColor, bgIm
           >
             Home
           </Link>
-          <ChevronRight size={10} color="rgba(240,235,224,0.35)" />
+          <ChevronRight size={10} color="rgba(240,235,224,0.78)" />
           <span
             style={{
               fontFamily: "'Space Mono', monospace",
-              fontSize: "11px",
+              fontSize: "12px",
               color: accentColor,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
@@ -216,7 +218,7 @@ export function SubPageHero({ label, title, subtitle, accentColor, bgColor, bgIm
             <span
               style={{
                 fontFamily: "'Space Mono', monospace",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "#ffffff",
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
@@ -245,7 +247,7 @@ export function SubPageHero({ label, title, subtitle, accentColor, bgColor, bgIm
               style={{
                 fontFamily: "'Outfit', sans-serif",
                 fontSize: "16px",
-                color: "rgba(240,235,224,0.65)",
+                color: "rgba(240,235,224,0.82)",
                 maxWidth: "520px",
                 lineHeight: 1.6,
               }}

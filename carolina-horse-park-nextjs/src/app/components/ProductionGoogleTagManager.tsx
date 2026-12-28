@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 
 const GTM_ID = "GTM-KDN5VDQ4";

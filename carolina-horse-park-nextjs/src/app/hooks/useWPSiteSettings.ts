@@ -1,8 +1,9 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { gql } from "graphql-request";
-import { cms } from "../lib/cms";
-
-// ── Types ─────────────────────────────────────────────────────────────────────
+import { cms, graphqlEndpoint } from "../lib/cms";
+import { useCmsData } from "../cms/CmsProvider";
 
 export interface CMSSiteSettings {
   siteTitle: string;
@@ -10,15 +11,11 @@ export interface CMSSiteSettings {
   faviconUrl: string | null;
 }
 
-// ── Static fallback ────────────────────────────────────────────────────────────
-
 export const STATIC_SITE_SETTINGS: CMSSiteSettings = {
   siteTitle: "Carolina Horse Park",
   tagline:   "Equestrian Excellence in the Sandhills",
   faviconUrl: "/favicon.png",
 };
-
-// ── Queries ────────────────────────────────────────────────────────────────────
 
 const GET_GENERAL_SETTINGS = gql`
   query GetGeneralSettings {
@@ -29,12 +26,8 @@ const GET_GENERAL_SETTINGS = gql`
   }
 `;
 
-// ── WP REST API base (derived from GraphQL endpoint) ─────────────────────────
-
 function getWpRestBase(): string {
-  const graphqlUrl = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT ?? "https://cms.carolinahorsepark.com/graphql";
-  // Strip the /graphql path to get the WP base URL
-  return graphqlUrl.replace(/\/graphql\/?$/, "");
+  return graphqlEndpoint().replace(/\/graphql\/?$/, "");
 }
 
 async function fetchFaviconUrl(): Promise<string | null> {
@@ -49,33 +42,23 @@ async function fetchFaviconUrl(): Promise<string | null> {
   }
 }
 
-// ── Hook ──────────────────────────────────────────────────────────────────────
+export async function fetchSiteSettings(): Promise<CMSSiteSettings> {
+  const [graphqlData, faviconUrl] = await Promise.all([
+    cms.request<{ generalSettings: { title?: string; description?: string } }>(GET_GENERAL_SETTINGS).catch(() => null),
+    fetchFaviconUrl(),
+  ]);
+  const s = graphqlData?.generalSettings;
+  return {
+    siteTitle:  (s?.title?.trim()       || STATIC_SITE_SETTINGS.siteTitle),
+    tagline:    (s?.description?.trim() || STATIC_SITE_SETTINGS.tagline),
+    faviconUrl: faviconUrl,
+  };
+}
 
 export function useWPSiteSettings() {
-  const [settings, setSettings] = useState<CMSSiteSettings>(STATIC_SITE_SETTINGS);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    Promise.all([
-      cms.request<{ generalSettings: { title?: string; description?: string } }>(GET_GENERAL_SETTINGS)
-        .catch(() => null),
-      fetchFaviconUrl(),
-    ]).then(([graphqlData, faviconUrl]) => {
-      if (cancelled) return;
-
-      const s = graphqlData?.generalSettings;
-      setSettings({
-        siteTitle:  (s?.title?.trim()       || STATIC_SITE_SETTINGS.siteTitle),
-        tagline:    (s?.description?.trim() || STATIC_SITE_SETTINGS.tagline),
-        faviconUrl: faviconUrl,
-      });
-      setLoading(false);
-    });
-
-    return () => { cancelled = true; };
-  }, []);
-
-  return { settings, loading };
+  const cmsData = useCmsData();
+  return {
+    settings: cmsData?.siteSettings ?? STATIC_SITE_SETTINGS,
+    loading: false,
+  };
 }

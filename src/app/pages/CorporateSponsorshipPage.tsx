@@ -43,32 +43,32 @@ const activations = [
   {
     icon: <Users size={20} color={ACCENT} />,
     title: "Canine & Lifestyle Brands",
-    desc: "Thousands of dog owners accompany riders to every event. Product sampling, demos, and branded experiences connect directly with a captive, highly engaged audience.",
+    desc: "Reach dog owners with product samples, demos, and hands-on experiences.",
   },
   {
     icon: <TrendingUp size={20} color={ACCENT} />,
     title: "Auto & Equipment",
-    desc: "On-site test drives and equipment demos across 317 acres — an activation impossible at a stadium. Reach affluent decision-makers in a relaxed, high-dwell environment.",
+    desc: "Showcase vehicles and equipment to decision-makers with on-site test drives and demos.",
   },
   {
     icon: <Award size={20} color={ACCENT} />,
     title: "Hospitality & Dining",
-    desc: "Exclusive tastings and brand experiences in the VIP Carolina Club — a curated venue for an affluent, leisure-focused audience seeking premium experiences.",
+    desc: "Host exclusive tastings and brand experiences in the VIP Carolina Club.",
   },
   {
     icon: <Leaf size={20} color={ACCENT} />,
     title: "The Eco-Halo",
-    desc: "Align your brand with land preservation and ecological education. Sponsoring our trails and conservation programs connects you with sustainability goals, not just sporting goals.",
+    desc: "Sponsor trails and conservation programs that preserve open space and teach visitors about local ecology.",
   },
   {
     icon: <BarChart3 size={20} color={ACCENT} />,
     title: "Professional Services",
-    desc: "Our audience are business owners, executives, and decision-makers. A branded 'Business Hub' or financial services presence places your brand directly in front of community leaders.",
+    desc: "Meet business owners and executives through a branded Business Hub or on-site financial services.",
   },
   {
     icon: <Shield size={20} color={ACCENT} />,
     title: "Health & Wellness",
-    desc: "From endurance athletes at our 5K events to equestrians managing high-performance animals — health, nutrition, and wellness brands find a naturally receptive audience here.",
+    desc: "Introduce health, nutrition, and wellness products to 5K runners and equestrians.",
   },
 ];
 
@@ -87,9 +87,9 @@ export function CorporateSponsorshipPage() {
       />
 
       {/* ── Intro: The Vision ────────────────────────────────────────────── */}
-      <section style={{ background: IVORY, padding: "96px 0" }}>
+      <section className="py-8 md:py-10" style={{ background: IVORY }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
               <Eyebrow>The Vision</Eyebrow>
               <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginTop: "12px" }}>
@@ -126,28 +126,28 @@ export function CorporateSponsorshipPage() {
         </div>
       </section>
 
-      <section aria-labelledby="beyond-sport-heading" style={{ background: IVORY2, padding: "80px 0" }}>
+      <section aria-labelledby="beyond-sport-heading" className="py-8 md:py-10" style={{ background: IVORY2 }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <h2 id="beyond-sport-heading" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>
             More than Equestrian Sport
           </h2>
           <SectionRule />
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {[
-              { title: "A Valuable Audience", text: "Connect with horse owners, professionals, business owners, families and outdoor enthusiasts throughout the Sandhills and beyond." },
-              { title: "High Dwell Time", text: "Competitors and families often spend three to five days on-site, creating repeated brand exposure throughout an event." },
-              { title: "Year-Round Reach", text: "More than 40 annual events provide consistent visibility across competitions, community events and diverse audiences." },
-              { title: "Room to Activate", text: "Our 315-acre venue offers space for product displays, hospitality, demonstrations, sampling and custom brand experiences." },
-              { title: "Regional & National Exposure", text: "Reach audiences across the Carolinas and Southeast, with signature events attracting top athletes from across the country and beyond." },
-              { title: "Community Impact", text: "Support a nonprofit committed to open space, recreation and expanded community programming with an incredible setting for fun runs and walks, canine activities, educational programs and other community events." },
+              { title: "A Valuable Audience", text: "Reach horse owners, professionals, business owners, families and outdoor enthusiasts across the Sandhills and beyond." },
+              { title: "High Dwell Time", text: "Competitors and families often stay 3–5 days, giving them more chances to see your brand." },
+              { title: "Year-Round Reach", text: "Stay visible at 40+ events a year, from competitions to community gatherings." },
+              { title: "Room to Activate", text: "Our 315-acre venue has room for displays, demos, product sampling, hospitality and custom experiences." },
+              { title: "Regional & National Exposure", text: "Reach audiences across the Carolinas and Southeast at signature events that draw top athletes from across the country and beyond." },
+              { title: "Community Impact", text: "Support a nonprofit that preserves open space and hosts fun runs, walks, canine activities and educational programs." },
             ].map((item) => (
-              <article key={item.title} className="p-7" style={{ background: IVORY, border: `1px solid ${BORDER}`, borderTop: `3px solid ${ACCENT}`, borderRadius: "10px" }}>
+              <article key={item.title} className="p-5 md:p-6" style={{ background: IVORY, border: `1px solid ${BORDER}`, borderTop: `3px solid ${ACCENT}`, borderRadius: "10px" }}>
                 <h3 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: HEADING, lineHeight: 1.25 }}>{item.title}</h3>
                 <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: HEADING, lineHeight: 1.8 }}>{item.text}</p>
               </article>
             ))}
           </div>
-          <div className="grid md:grid-cols-[1.35fr_0.85fr] gap-4 mt-12">
+          <div className="grid md:grid-cols-[1.35fr_0.85fr] gap-4 mt-8">
             <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}
               className="overflow-hidden rounded-xl h-[320px] md:h-[440px]">
               <ImageWithFallback
@@ -170,7 +170,7 @@ export function CorporateSponsorshipPage() {
         </div>
       </section>
 
-      <section aria-labelledby="partnership-opportunities-heading" style={{ background: DARK, padding: "80px 0" }}>
+      <section aria-labelledby="partnership-opportunities-heading" className="py-8 md:py-10" style={{ background: DARK }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <h2 id="partnership-opportunities-heading" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.8rem)", fontWeight: 700, color: IVORY, lineHeight: 1.1 }}>
             Partnership Opportunities
@@ -213,7 +213,7 @@ export function CorporateSponsorshipPage() {
         </div>
       </section>
 
-      <section aria-labelledby="partnership-benefits-heading" style={{ background: IVORY, padding: "80px 0" }}>
+      <section aria-labelledby="partnership-benefits-heading" className="py-8 md:py-10" style={{ background: IVORY }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <h2 id="partnership-benefits-heading" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1 }}>Partnership Benefits</h2>
           <SectionRule />
@@ -253,7 +253,7 @@ export function CorporateSponsorshipPage() {
       </section>
 
       {/* ── Audience Stats (dark) ─────────────────────────────────────────── */}
-      <section style={{ background: DARK, padding: "96px 0", position: "relative", overflow: "hidden" }}>
+      <section className="relative overflow-hidden py-8 md:py-10" style={{ background: DARK }}>
         <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse at 70% 50%, ${ACCENT}18 0%, transparent 65%)` }} />
         <div className="max-w-7xl mx-auto px-6 md:px-16 relative">
           <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
@@ -319,7 +319,7 @@ export function CorporateSponsorshipPage() {
       </section>
 
       {/* ── Engagement: Activation Opportunities ────────────────────────── */}
-      <section style={{ background: IVORY2, padding: "96px 0" }}>
+      <section className="py-8 md:py-10" style={{ background: IVORY2 }}>
         <div className="max-w-7xl mx-auto px-6 md:px-16">
           <motion.div className="max-w-2xl mb-14" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
             <Eyebrow>The Engagement</Eyebrow>
@@ -332,14 +332,14 @@ export function CorporateSponsorshipPage() {
             </p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 mb-10 md:mb-12">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {activations.map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.07 }} viewport={{ once: true }}
-                className="grid grid-cols-[32px_minmax(0,1fr)] content-start gap-x-3 gap-y-1 p-4 md:p-5" style={{ background: "#fff", border: `1px solid ${BORDER}`, borderRadius: "10px", boxShadow: "0 2px 16px rgba(26,43,31,0.05)" }}>
-                <div className="row-span-2 w-8 h-8 flex items-center justify-center" style={{ background: `${ACCENT}12`, borderRadius: "8px" }}>
+              <motion.div key={item.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.07 }} viewport={{ once: true }}
+                className="grid min-w-0 grid-cols-[32px_minmax(0,1fr)] content-start gap-x-3 gap-y-1 p-3 xl:grid-cols-1 xl:gap-y-2" style={{ background: "#fff", border: `1px solid ${BORDER}`, borderRadius: "10px", boxShadow: "0 2px 16px rgba(26,43,31,0.05)" }}>
+                <div aria-hidden="true" className="row-span-2 flex h-8 w-8 items-center justify-center xl:row-span-1" style={{ background: `${ACCENT}12`, borderRadius: "8px" }}>
                   {item.icon}
                 </div>
-                <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: HEADING, lineHeight: 1.4 }}>{item.title}</h3>
+                <h3 className="xl:min-h-[2.8em]" style={{ fontFamily: "'Playfair Display', serif", fontSize: "16px", fontWeight: 700, color: HEADING, lineHeight: 1.4 }}>{item.title}</h3>
                 <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: HEADING, lineHeight: 1.55 }}>{item.desc}</p>
               </motion.div>
             ))}
@@ -349,7 +349,7 @@ export function CorporateSponsorshipPage() {
       </section>
 
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
-      <section style={{ background: DARK, padding: "80px 0" }}>
+      <section className="py-8 md:py-10" style={{ background: DARK }}>
         <div className="max-w-4xl mx-auto px-6 md:px-16 text-center">
           <div>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4vw, 3.5rem)", fontWeight: 700, color: IVORY, lineHeight: 1.1, marginBottom: "24px" }}>

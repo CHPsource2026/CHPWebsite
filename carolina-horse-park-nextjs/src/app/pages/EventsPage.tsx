@@ -1,10 +1,10 @@
-import { useSearchParams } from "react-router";
+"use client";
+
 import { SubPageHero } from "../components/SubPageHero";
 import { EventCalendar } from "../components/EventCalendar";
 
-export function EventsPage() {
-  const [searchParams] = useSearchParams();
-  const slugFilter = searchParams.get("filter") ?? undefined;
+export function EventsPage({ filter }: { filter?: string } = {}) {
+  const slugFilter = filter;
 
   return (
     <div style={{ background: "#f0ece0" }}>
@@ -17,7 +17,7 @@ export function EventsPage() {
         videoId="1214006933"
         hideBreadcrumb
       />
-      <EventCalendar theme="light" showHeader={false} breadcrumb="Events" accentColor="#4a7c59" initialSlugFilter={slugFilter} showPastEvents />
+      <EventCalendar theme="light" showHeader={false} breadcrumb="Events" accentColor="#4a7c59" initialSlugFilter={slugFilter} showPastEvents includeUnlisted />
     </div>
   );
 }
