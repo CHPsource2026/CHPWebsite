@@ -45,19 +45,19 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/events/carolina-international": {
     title: titled("Carolina International"),
-    description: "March 18–21, 2027 · FEI CCI4* & HT · Carolina Horse Park",
+    description: "March 18–21, 2027 Carolina International CCI4* and horse trials at Carolina Horse Park in Raeford, with dressage, cross-country, and show jumping.",
   },
   "/events/war-horse": {
     title: titled("War Horse Event Series"),
-    description: "Presented by Foundation Equine Clinic & Matching Anonymous Donor | Our Premier Schooling Show",
+    description: "War Horse Event Series is unrecognized eventing at Carolina Horse Park for grassroots through international competitors, presented by Foundation Equine Clinic.",
   },
   "/events/sedgefield": {
     title: titled("Sedgefield at the Park"),
-    description: "Your Guide to Sedgefield at the Park – Enter, Compete, Connect!",
+    description: "Sedgefield at the Park is a series of NCHJA/SCHJA C hunter-jumper shows and a USEF-rated event at Carolina Horse Park in Raeford.",
   },
   "/events/satp-haunted-classic": {
     title: titled("SATP Haunted Classic"),
-    description: "Come in Costume – Compete in Style – Celebrate Fall!",
+    description: "SATP Haunted Classic is an October 23–25, 2026 NCHJA/SCHJA C hunter show at Carolina Horse Park where competitors may ride in costume.",
   },
   "/events/recognized-eventing": {
     title: titled("Recognized Eventing"),
@@ -73,7 +73,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/competitors": {
     title: titled("Competitors"),
-    description: "Your Guide to Competing at the Park – Enter, Stable, Succeed!",
+    description: "Competitor guide for Carolina Horse Park: calendar, stabling, maps, results, and documents. Entries are submitted on each show's off-site system.",
   },
   "/visit": {
     title: titled("Plan Your Visit"),
@@ -97,7 +97,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/support": {
     title: titled("Support the Park"),
-    description: "Your Guide to Supporting the Park – Give, Sponsor, Volunteer!",
+    description: "Support Carolina Horse Park Foundation with tax-deductible gifts, corporate sponsorship, or volunteer shifts at events in Raeford, North Carolina.",
   },
   "/support/corporate-sponsorship": {
     title: titled("Corporate Sponsorship"),
@@ -113,7 +113,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/support/volunteer": {
     title: titled("Volunteer"),
-    description: "Powering world-class equestrian sport through community",
+    description: "Volunteer at Carolina Horse Park events. More than 200 volunteers fill roles such as jump crew and scoring. No horse experience is required.",
   },
   "/support/buy-a-brick": {
     title: titled("Buy a Brick"),
@@ -121,7 +121,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/support/artists": {
     title: titled("Artists"),
-    description: "Where Passion Meets the Canvas — Support the Artists Who Bring Carolina Horse Park to Life",
+    description: "Artists of the Park features local painters, photographers, sculptors, and storytellers whose work is inspired by Carolina Horse Park and the Sandhills.",
   },
   "/about": {
     title: titled("About"),
@@ -133,19 +133,19 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/about/board-of-directors": {
     title: titled("Board of Directors"),
-    description: "Leadership dedicated to equestrian excellence, responsible governance, and the future of Carolina Horse Park.",
+    description: "Board of directors of Carolina Horse Park Foundation, the 501(c)(3) that operates the equestrian venue in Raeford, North Carolina.",
   },
   "/about/team": {
     title: titled("Our Team"),
-    description: "Staff at Carolina Horse Park.",
+    description: "Meet the year-round staff and competition specialists who run events, care for 317 acres, and serve visitors at Carolina Horse Park.",
   },
   "/about/mission-vision": {
     title: titled("Mission and Vision"),
-    description: "The mission and vision of Carolina Horse Park Foundation.",
+    description: "Carolina Horse Park Foundation's mission is to deliver an exceptional experience for equestrian sport and a sustainable legacy for horses, community, and land.",
   },
   "/about/careers": {
     title: titled("Careers"),
-    description: "Build Something That Lasts — Join the Carolina Horse Park Team",
+    description: "Open roles at Carolina Horse Park Foundation, a 501(c)(3) equestrian venue on 317 acres in Raeford, North Carolina.",
   },
   "/about/land-conservation": {
     title: titled("Land Conservation"),
@@ -153,7 +153,7 @@ const PAGES: Record<string, PageSeo> = {
   },
   "/about/news-media": {
     title: titled("News and Media"),
-    description: "Stories from the Park — and from the publications that cover our community",
+    description: "News, press coverage, and media contact for Carolina Horse Park in Raeford, North Carolina.",
   },
   "/vendors": {
     title: titled("Vendor Information"),
@@ -287,14 +287,20 @@ function eventJsonLd(event: CompetitorEvent, urlPath?: string): Record<string, u
   };
 }
 
+const VENUE_IMAGE =
+  "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/485404783_1371835394048376_7856288884755226051_n.webp";
+
 const VENUE_JSON_LD = {
   "@context": "https://schema.org",
   "@type": ["SportsActivityLocation", "NGO"],
   name: "Carolina Horse Park",
+  alternateName: "Carolina Horse Park Foundation",
+  description: DEFAULT_DESCRIPTION,
   url: `${SITE_ORIGIN}/`,
-  image: SHARE_IMAGE,
+  image: VENUE_IMAGE,
   telephone: "+1-910-875-2074",
   email: "info@carolinahorsepark.com",
+  foundingDate: "1998",
   address: {
     "@type": "PostalAddress",
     streetAddress: "2814 Montrose Road",
@@ -303,6 +309,19 @@ const VENUE_JSON_LD = {
     postalCode: "28376",
     addressCountry: "US",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 35.0157096,
+    longitude: -79.3680272,
+  },
+  areaServed: [
+    { "@type": "Place", name: "Raeford, North Carolina" },
+    { "@type": "AdministrativeArea", name: "North Carolina" },
+  ],
+  sameAs: [
+    "https://www.facebook.com/carolinahorsepark/",
+    "https://www.instagram.com/carolinahorsepark",
+  ],
 };
 
 function faqEntities(faqs: Array<VisitFaq | PageFaq>): Record<string, unknown>[] {
