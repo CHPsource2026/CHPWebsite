@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useState, useEffect } from "react";
-import { useParams, Link } from "react-router";
+import { Link } from "../compat/navigation";
 import { motion } from "motion/react";
 import {
   ChevronRight, ExternalLink, Home,
@@ -29,7 +31,7 @@ function renderWithLinks(text: string, accent: string) {
 
 const BG = "#f0ece0";
 const HEADING = "#1a2b1f";
-const BODY = "rgba(26,43,31,0.65)";
+const BODY = "rgba(26,43,31,0.78)";
 const CARD = "#ffffff";
 
 // ── Calendar link helpers ─────────────────────────────────────────────────────
@@ -91,8 +93,7 @@ const birdsOfPreySlides = [
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export function EventDetailPage() {
-  const { slug } = useParams<{ slug: string }>();
+export function EventDetailPage({ slug }: { slug?: string } = {}) {
   const event = getEventBySlug(slug ?? "");
   const isBirdsOfPrey = slug === "birds-of-prey";
   const [bopSlide, setBopSlide] = useState(0);
@@ -132,9 +133,12 @@ export function EventDetailPage() {
   const isWarHorseSep   = event.slug === "war-horse-sep";
   const isWarHorseOct   = event.slug === "war-horse-oct";
   const isWarHorseChamp = event.slug === "war-horse-championships";
+  const isPipeOpener1   = event.slug === "pipe-opener-1-2027";
   const isSedgefieldC = event.slug.startsWith("sedgefield-c");
   const secondaryActions: { icon: React.ReactNode; label: string; sub: string; href: string }[] = [];
 
+  const entryFormDownloadInSummary = isPipeOpener1 ? undefined : event.entryFormDownload;
+  const eventEntriesInformationLinkInSummary = isPipeOpener1 ? undefined : event.eventEntriesInformationLink;
   const calendarOptions = [
     { label: "Google Calendar",  href: calLinks.google,      download: false },
     { label: "iCalendar (.ics)", href: calLinks.ical,        download: true  },
@@ -152,7 +156,7 @@ export function EventDetailPage() {
 
   const sideLabel: React.CSSProperties = {
     fontFamily: "'Space Mono', monospace",
-    fontSize: "9px",
+    fontSize: "12px",
     color: ACCENT,
     letterSpacing: "0.22em",
     textTransform: "uppercase",
@@ -199,7 +203,7 @@ export function EventDetailPage() {
 
             {/* Series + Name */}
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.24em", textTransform: "uppercase", display: "block", marginBottom: "10px" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.24em", textTransform: "uppercase", display: "block", marginBottom: "10px" }}>
                 {event.series}
               </span>
               <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", fontWeight: 700, color: HEADING, lineHeight: 1.1, marginBottom: "0" }}>
@@ -212,7 +216,7 @@ export function EventDetailPage() {
               <div className="flex items-center gap-3 px-4 py-3" style={{ background: `${ACCENT}0c`, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
                 <Calendar size={13} color={ACCENT} />
                 <div>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>Start Date</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>Start Date</div>
                   <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.startDate ?? event.date.split("–")[0].trim()}</div>
                 </div>
               </div>
@@ -220,7 +224,7 @@ export function EventDetailPage() {
               <div className="flex items-center gap-3 px-4 py-3" style={{ background: `${ACCENT}0c`, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
                 <Calendar size={13} color={ACCENT} />
                 <div>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>End Date</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>End Date</div>
                   <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.endDate ?? event.date.split("–")[1]?.trim() ?? "—"}</div>
                 </div>
               </div>
@@ -230,7 +234,7 @@ export function EventDetailPage() {
                   <div className="flex items-center gap-3 px-4 py-3" style={{ background: `${ACCENT}0c`, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
                     <Clock size={13} color={ACCENT} />
                     <div>
-                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "8px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>Registration Closes</div>
+                      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "2px" }}>Registration Closes</div>
                       <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.entryCloseDate}</div>
                     </div>
                   </div>
@@ -278,8 +282,15 @@ export function EventDetailPage() {
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: BODY, lineHeight: 1.85, margin: 0 }}>
                 {event.description}
               </p>
-              {(event.entryFormDownload || event.onlineEntryFormLink) && (
+              {(entryFormDownloadInSummary || event.onlineEntryFormLink || eventEntriesInformationLinkInSummary) && (
                 <div className="mt-4 flex flex-wrap gap-3">
+                  {eventEntriesInformationLinkInSummary && (
+                    <a href={eventEntriesInformationLinkInSummary} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
+                      <ExternalLink size={16} className="shrink-0" aria-hidden="true" />
+                      Event Entries Information
+                    </a>
+                  )}
                   {event.onlineEntryFormLink && (
                     <a href={event.onlineEntryFormLink} target="_blank" rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
@@ -287,8 +298,8 @@ export function EventDetailPage() {
                       Online Entry Form
                     </a>
                   )}
-                  {event.entryFormDownload && (
-                    <a href={event.entryFormDownload} download={event.entryFormDownload.split("/").pop()}
+                  {entryFormDownloadInSummary && (
+                    <a href={entryFormDownloadInSummary} download={entryFormDownloadInSummary.split("/").pop()}
                       className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#1a2b1f] px-4 py-3 text-sm font-semibold text-white hover:bg-[#294231] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a2b1f]">
                       <Download size={16} className="shrink-0" aria-hidden="true" />
                       Download Printable Entry Form
@@ -311,7 +322,7 @@ export function EventDetailPage() {
                   <HeartHandshake size={22} aria-hidden="true" />
                 </div>
                 <div>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", fontWeight: 700, color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", fontWeight: 700, color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                     Community Giving
                   </span>
                   <h2 className="mt-1 mb-2" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: HEADING }}>
@@ -333,10 +344,97 @@ export function EventDetailPage() {
               </section>
             )}
 
+            {/* Pipe Opener I Primary Buttons + Resource Links */}
+            {isPipeOpener1 && (
+              <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "24px 28px" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
+                  Resources
+                </span>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: HEADING, marginBottom: "20px" }}>
+                  Event Links &amp; Documents
+                </h3>
+
+                <div className="mb-8">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <a
+                      href={event.eventEntriesInformationLink ?? "https://evententries.com/"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 transition-all duration-200"
+                      style={{ border: `1px solid ${ACCENT}`, color: ACCENT, background: "transparent", fontFamily: "'Outfit', sans-serif", fontSize: "15px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", borderRadius: "6px", textDecoration: "none", padding: "14px 28px" }}
+                      onMouseEnter={e => { e.currentTarget.style.background = `${ACCENT}10`; }}
+                      onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
+                    >
+                      Entry Information <ExternalLink size={16} />
+                    </a>
+                    {(event.entryOpenDate || event.entryCloseDate) && (
+                      <div style={{ display: "flex", gap: "1px", border: `1px solid ${ACCENT}40`, borderRadius: "8px", overflow: "hidden", background: `${ACCENT}08` }}>
+                        {event.entryOpenDate && (
+                          <div style={{ padding: "10px 18px", borderRight: event.entryCloseDate ? `1px solid ${ACCENT}30` : "none" }}>
+                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Open</div>
+                            <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.entryOpenDate}</div>
+                          </div>
+                        )}
+                        {event.entryCloseDate && (
+                          <div style={{ padding: "10px 18px" }}>
+                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Close</div>
+                            <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.entryCloseDate}</div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  <ResourceGroup title="Live Event" eyebrow="Real-Time" gridCols="grid-cols-1 sm:grid-cols-2">
+                    {[
+                      { label: "Live Scoring", href: null, Icon: Activity, live: true },
+                    ].map(item => <ResourceLink key={item.label} {...item} accent={ACCENT} heading={HEADING} body={BODY} card={CARD} border={BORDER} />)}
+                  </ResourceGroup>
+
+                  <ResourceGroup title="Entry & Registration" eyebrow="Compete" gridCols="grid-cols-1 sm:grid-cols-2">
+                    {[
+                      { label: "Online Entry",         href: "https://evententries.com/#Welcome", Icon: ExternalLink },
+                      { label: "Printable Entry Form", href: event.entryFormDownload ?? "/downloads/2027-Pipe-Opener-Entry-Form.docx", Icon: Download },
+                      { label: "CHP Liability Waiver", href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/2026-CHP-Liability-Release-Form.pdf", Icon: Download },
+                      { label: "Volunteer",            href: "https://www.eventingvolunteers.com/venues/77", Icon: Users },
+                    ].map(item => <ResourceLink key={item.label} {...item} accent={ACCENT} heading={HEADING} body={BODY} card={CARD} border={BORDER} />)}
+                  </ResourceGroup>
+
+                  <ResourceGroup title="Documents" eyebrow="Downloads" gridCols="grid-cols-1 sm:grid-cols-2">
+                    {[
+                      { label: "Grounds Maps",       href: "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/WHES-CHP-Map.pdf", Icon: Map },
+                      { label: "Tentative Schedule", href: "https://drive.google.com/file/d/1lCOq1SNQGJ53S5Ceu7EbWMUztS-VgYvT/view?usp=drive_link", Icon: Calendar },
+                      { label: "Entry Status",       href: "https://carolinahp.heoshows.com/EntryStatusList?Show=carh000855689&Raw=Y", Icon: BarChart2 },
+                      { label: "Ride Times",         href: "https://carolinahp.heoshows.com/RideTimes?Show=carh000855689", Icon: Clock },
+                      { label: "Order of Go",        href: "https://drive.google.com/file/d/19mdr12o7HD0-xlUNL_ngqtyiHawc3bNR/view?usp=drive_link", Icon: ChevronRight },
+                      { label: "Show Center",        href: "https://evententries.com/#ShowCenterZKnvrFpfNFYKHf68", Icon: ExternalLink },
+                    ].map(item => <ResourceLink key={item.label} {...item} accent={ACCENT} heading={HEADING} body={BODY} card={CARD} border={BORDER} />)}
+                  </ResourceGroup>
+
+                  <ResourceGroup title="Courses" eyebrow="On Course" gridCols="grid-cols-1 sm:grid-cols-2">
+                    {[
+                      { label: "Overly Arena SJ Courses", href: "https://drive.google.com/file/d/19jhaJ0C0bIFXg4GVmTKoZOqH4REW7NQD/view?usp=drive_link", Icon: Activity },
+                    ].map(item => <ResourceLink key={item.label} {...item} accent={ACCENT} heading={HEADING} body={BODY} card={CARD} border={BORDER} />)}
+                  </ResourceGroup>
+
+                  <ResourceGroup title="Logistics & Community" eyebrow="On-Site" gridCols="grid-cols-1 sm:grid-cols-2">
+                    {[
+                      { label: "WhatsApp Group",             href: "https://drive.google.com/file/d/17NtgmZ0VyqSD7AiS1lmIj2CKACXTyPrF/view?usp=drive_link", Icon: MessageCircle },
+                      { label: "Stall Chart",                href: "https://drive.google.com/file/d/1gpDIREa4c720bWPTX0yqdLNMeSYiyOLb/view?usp=drive_link", Icon: FileText },
+                      { label: "RV/Camper Assignments",      href: "https://drive.google.com/file/d/1750AZ57FMdJW_NyrjxT9NqgEBiJMkUvj/view?usp=drive_link", Icon: MapPin },
+                      { label: "Alphabetical Stabling List", href: "https://drive.google.com/file/d/1nfXxJzmVaA6TgYBGOpDlA32xGsqvuJ4Y/view?usp=drive_link", Icon: FileText },
+                    ].map(item => <ResourceLink key={item.label} {...item} accent={ACCENT} heading={HEADING} body={BODY} card={CARD} border={BORDER} />)}
+                  </ResourceGroup>
+                </div>
+              </div>
+            )}
+
             {/* WHES Primary Buttons + Resource Links */}
             {isWarHorse && (
               <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px", padding: "24px 28px" }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
                   Resources
                 </span>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: HEADING, marginBottom: "20px" }}>
@@ -361,13 +459,13 @@ export function EventDetailPage() {
                       <div style={{ display: "flex", gap: "1px", border: `1px solid ${ACCENT}40`, borderRadius: "8px", overflow: "hidden", background: `${ACCENT}08` }}>
                         {event.entryOpenDate && (
                           <div style={{ padding: "10px 18px", borderRight: event.entryCloseDate ? `1px solid ${ACCENT}30` : "none" }}>
-                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Open</div>
+                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Open</div>
                             <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.entryOpenDate}</div>
                           </div>
                         )}
                         {event.entryCloseDate && (
                           <div style={{ padding: "10px 18px" }}>
-                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Close</div>
+                            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "3px" }}>Entries Close</div>
                             <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING }}>{event.entryCloseDate}</div>
                           </div>
                         )}
@@ -459,7 +557,7 @@ export function EventDetailPage() {
             {event.seriesSponsors && event.seriesSponsors.length > 0 && (
               <div style={{ background: "#ffffff", borderRadius: "10px", padding: "24px 28px" }}>
                 <div className="mb-6">
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
                     Thank You To Our
                   </span>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: HEADING, margin: 0 }}>
@@ -517,7 +615,7 @@ export function EventDetailPage() {
             {/* Category + Tags */}
             <div className="flex flex-wrap gap-2">
               <span style={{
-                fontFamily: "'Outfit', sans-serif", fontSize: "11px", fontWeight: 600,
+                fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 600,
                 color: "#fff", background: ACCENT, borderRadius: "5px",
                 padding: "4px 12px", letterSpacing: "0.06em", textTransform: "uppercase",
               }}>
@@ -525,7 +623,7 @@ export function EventDetailPage() {
               </span>
               {event.tags?.map((tag) => (
                 <span key={tag} style={{
-                  fontFamily: "'Outfit', sans-serif", fontSize: "11px", fontWeight: 500,
+                  fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 500,
                   color: ACCENT, background: `${ACCENT}12`, border: `1px solid ${ACCENT}30`,
                   borderRadius: "5px", padding: "4px 12px", letterSpacing: "0.06em",
                 }}>
@@ -564,20 +662,20 @@ export function EventDetailPage() {
                   <ImageWithFallback src={heroImg} alt={event.name} className="w-full object-cover" style={{ maxHeight: "220px", height: event.imageFit === "contain" ? "220px" : undefined, objectFit: event.imageFit ?? "cover", objectPosition: "center", background: event.imageFit === "contain" ? "#fff" : undefined, padding: event.imageFit === "contain" ? "16px" : undefined }} />
                 ) : (
                   <div className="flex items-center justify-center" style={{ height: "140px", background: `${ACCENT}08` }}>
-                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, opacity: 0.5, letterSpacing: "0.15em", textTransform: "uppercase" }}>Photo Coming Soon</span>
+                    <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, opacity: 0.5, letterSpacing: "0.15em", textTransform: "uppercase" }}>Photo Coming Soon</span>
                   </div>
                 )}
               </div>
 
               {/* Event identity card */}
               <div style={{ background: HEADING, borderRadius: "10px", padding: "20px 22px" }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>
+                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "6px" }}>
                   {event.series}
                 </div>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2, marginBottom: "6px" }}>
                   {event.name}
                 </div>
-                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.5)" }}>
+                <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: "rgba(240,236,224,0.82)" }}>
                   {event.date}
                 </div>
               </div>
@@ -615,7 +713,7 @@ export function EventDetailPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, color: HEADING, lineHeight: 1.2 }}>{action.label}</div>
-                      <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "11px", color: BODY, marginTop: "1px" }}>{action.sub}</div>
+                      <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: BODY, marginTop: "1px" }}>{action.sub}</div>
                     </div>
                     <ChevronRight size={13} color={ACCENT} className="flex-shrink-0" />
                   </motion.a>
@@ -724,6 +822,15 @@ export function EventDetailPage() {
                     </div>
                   )}
                   <div className="flex flex-col gap-2">
+                    {event.contact.mailingAddress && (
+                      <div className="flex items-start gap-2 text-sm" style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>
+                        <MapPin size={14} color={ACCENT} className="mt-0.5 shrink-0" aria-hidden="true" />
+                        <div>
+                          <div className="font-semibold">Mailing Address</div>
+                          <div>{event.contact.mailingAddress}</div>
+                        </div>
+                      </div>
+                    )}
                     {event.contact.phone && (
                       <a href={`tel:${event.contact.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "12px", color: BODY, textDecoration: "none" }}>
                         <Phone size={11} color={ACCENT} /> {event.contact.phone}

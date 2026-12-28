@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react'
 
 const ERROR_IMG_SRC =
@@ -12,9 +14,7 @@ export function ImageWithFallback(props: React.ImgHTMLAttributes<HTMLImageElemen
 
   const { src, alt, style, className, ...rest } = props
 
-  const safeSrc = src || undefined
-
-  return (didError || !safeSrc) ? (
+  return didError ? (
     <div
       className={`inline-block bg-gray-100 text-center align-middle ${className ?? ''}`}
       style={style}
@@ -24,6 +24,6 @@ export function ImageWithFallback(props: React.ImgHTMLAttributes<HTMLImageElemen
       </div>
     </div>
   ) : (
-    <img src={safeSrc} alt={alt} className={className} style={style} {...rest} onError={handleError} />
+    <img src={src} alt={alt} className={className} style={style} {...rest} onError={handleError} />
   )
 }

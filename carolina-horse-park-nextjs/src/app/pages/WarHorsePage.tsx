@@ -1,7 +1,9 @@
+"use client";
+
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { Calendar, MapPin, Trophy, Users, ChevronRight, Mail, Phone, ExternalLink, Shield, Zap, Star } from "lucide-react";
-import { Link } from "react-router";
+import { Link } from "../compat/navigation";
 import { SubPageHero } from "../components/SubPageHero";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { competitorEvents } from "../data/eventsData";
@@ -17,7 +19,7 @@ const BG      = "#f0ece0";
 const BG2     = "#e8e4d6";
 const DARK    = "#0d1f10";
 const HEADING = "#1a2b1f";
-const BODY    = "rgba(26,43,31,0.65)";
+const BODY    = "rgba(26,43,31,0.78)";
 const CARD    = "#ffffff";
 const BORDER  = `${ACCENT}35`;
 
@@ -243,7 +245,7 @@ export function WarHorsePage() {
             {/* Logo + intro */}
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                   Presented by Foundation Equine Clinic
                 </span>
                 <h2 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 3vw, 2.6rem)", fontWeight: 700, color: HEADING, lineHeight: 1.15 }}>
@@ -438,7 +440,7 @@ export function WarHorsePage() {
 
             {/* ── Upcoming War Horse Events ── */}
             <div>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>2026 Season</span>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>2026 Season</span>
               <h2 className="mt-2 mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: HEADING }}>
                 Important Information for War Horse Competitors
               </h2>
@@ -465,7 +467,7 @@ export function WarHorsePage() {
                         </div>
                         {/* Content */}
                         <div className="p-5">
-                          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: ACCENT, letterSpacing: "0.12em", textTransform: "uppercase" }}>{event.series}</span>
+                          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.12em", textTransform: "uppercase" }}>{event.series}</span>
                           <h3 className="mt-1 mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 600, color: HEADING, lineHeight: 1.3 }}>{event.name}</h3>
                           <div className="flex flex-col gap-1.5 mb-4">
                             <div className="flex items-center gap-2">
@@ -500,7 +502,7 @@ export function WarHorsePage() {
             {/* Contact + Official Media */}
             <div className="grid md:grid-cols-2 gap-6">
               <div className="p-8" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "8px" }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Get In Touch</span>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>Get In Touch</span>
                 <h3 className="mt-3 mb-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 600, color: HEADING }}>Contact the Show Office</h3>
                 <div className="flex flex-col gap-4">
                   <a href="mailto:secretary@carolinahorsepark.com" className="flex items-center gap-3" style={{ textDecoration: "none" }}>
@@ -538,10 +540,10 @@ export function WarHorsePage() {
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,10,9,0.85) 0%, rgba(8,10,9,0.35) 55%, rgba(8,10,9,0.1) 100%)" }} />
                 <div style={{ position: "absolute", top: "14px", right: "14px", background: "rgba(255,255,255,0.15)", backdropFilter: "blur(6px)", borderRadius: "6px", padding: "5px 8px", display: "flex", alignItems: "center", gap: "5px" }}>
                   <ExternalLink size={11} color="#ffffff" />
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "#ffffff", letterSpacing: "0.1em" }}>Visit Site</span>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "#ffffff", letterSpacing: "0.1em" }}>Visit Site</span>
                 </div>
                 <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "20px 22px" }}>
-                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(255,255,255,0.6)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "5px" }}>Official Photographer</div>
+                  <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(255,255,255,0.82)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "5px" }}>Official Photographer</div>
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: "#f0ece0", lineHeight: 1.1 }}>High Time Photography</div>
                 </div>
               </motion.a>
@@ -577,7 +579,7 @@ export function WarHorsePage() {
               const textSponsors = whesSponsors.filter(s => !sponsorLogos[s.name]);
               return (
                 <div className="p-8" style={{ background: CARD, borderRadius: "10px", border: `1px solid ${BORDER}` }}>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
                     Thank You To Our
                   </span>
                   <h3 className="mb-6" style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: HEADING, margin: "0 0 20px" }}>
@@ -619,7 +621,7 @@ export function WarHorsePage() {
               <h2 className="mb-3" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: "#f0ece0", lineHeight: 1.2 }}>
                 Develop Your Skills. Achieve Your Personal Best.
               </h2>
-              <p className="mb-8 max-w-xl mx-auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.65)", lineHeight: 1.8 }}>
+              <p className="mb-8 max-w-xl mx-auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "15px", color: "rgba(240,236,224,0.82)", lineHeight: 1.8 }}>
                 Whether you're a grassroots competitor gaining your first experience or an ambitious rider developing a young horse, the War Horse Event Series offers the environment, the courses, and the community to help you grow.
               </p>
               <div className="flex items-center justify-center gap-4 flex-wrap mb-10">
@@ -639,7 +641,7 @@ export function WarHorsePage() {
 
               {/* CTA sponsor credit */}
               <div style={{ borderTop: "1px solid rgba(240,236,224,0.1)", paddingTop: "24px", display: "flex", alignItems: "center", justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(240,236,224,0.4)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(240,236,224,0.82)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
                   Proudly Presented By
                 </span>
                 <a href="https://foundationequine.com" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center" }}>

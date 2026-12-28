@@ -1,6 +1,9 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { gql } from "graphql-request";
 import { cms } from "../lib/cms";
+import { useCmsData } from "../cms/CmsProvider";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -155,28 +158,9 @@ function normalise(s: Record<string, unknown>): CMSDonation {
 // ── Hook ──────────────────────────────────────────────────────────────────────
 
 export function useWPDonation() {
-  const [donation, setDonation] = useState<CMSDonation>(STATIC_DONATION);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    cms
-      .request<{ donations: { nodes: Array<{ donationSettings: Record<string, unknown> }> } }>(GET_DONATION)
-      .then((data) => {
-        if (cancelled) return;
-        const s = data?.donations?.nodes?.[0]?.donationSettings;
-        if (s) setDonation(normalise(s));
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        console.warn("[CMS] Donation fetch failed — using static fallback.", err?.message);
-        setLoading(false);
-      });
-
-    return () => { cancelled = true; };
-  }, []);
-
-  return { donation, loading };
+  const cmsData = useCmsData();
+  return {
+    donation: cmsData?.donation ?? STATIC_DONATION,
+    loading: false,
+  };
 }

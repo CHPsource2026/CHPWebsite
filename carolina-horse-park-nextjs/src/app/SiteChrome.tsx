@@ -1,18 +1,19 @@
-import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router";
+"use client";
+
+import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/SponsorsAndFooter";
-import { SiteHead } from "./components/SiteHead";
 import { WebsiteAlerts } from "./components/WebsiteAlerts";
 import { ProductionGoogleTagManager } from "./components/ProductionGoogleTagManager";
 
-export function Root() {
-  const location = useLocation();
-  const isHome = location.pathname === "/";
+export function SiteChrome({ children }: { children: ReactNode }) {
+  const pathname = usePathname() ?? "/";
+  const isHome = pathname === "/";
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [location.pathname]);
+  }, [pathname]);
 
   return (
     <div
@@ -30,10 +31,9 @@ export function Root() {
         html, body { overflow-anchor: none; }
       `}</style>
       <ProductionGoogleTagManager />
-      <SiteHead />
       <Navbar />
       <WebsiteAlerts />
-      <Outlet />
+      {children}
       <Footer />
     </div>
   );
