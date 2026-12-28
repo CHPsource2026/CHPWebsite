@@ -116,3 +116,11 @@ Always update `public/sitemap.xml` in the same change whenever a page is added t
 - Remove the matching `<url>` entry when a page is taken down.
 - Keep sitemap URLs aligned with the live routes so every listed page exists and every public page is listed.
 
+# Media and documents
+
+If someone tries to upload a document, PDF, image, video, or other asset, do not add that file to the codebase.
+
+- Instruct them to upload the file to WordPress first.
+- Use the WordPress media URL from `https://cms.carolinahorsepark.com/wp-content/uploads/` in the site instead of a direct upload.
+- Keep new downloads, photos, and videos on WordPress so the site links to those files rather than storing them in `public/` or source folders.
+

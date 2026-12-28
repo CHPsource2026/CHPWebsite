@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 
 const LEVELS = ["default", "large", "larger"] as const;
@@ -18,18 +20,16 @@ function getStored(): Level {
 }
 
 export function useFontSize() {
-  const [level, setLevelState] = useState<Level>(getStored);
+  const [level, setLevelState] = useState<Level>("default");
 
   useEffect(() => {
-    // Apply zoom to the html element (initial containing block) instead of body.
-    // body.zoom can drift fixed-position elements and trigger scroll-anchor adjustments
-    // that push the page top below the viewport edge, creating a gap above the hero.
-    (document.documentElement.style as any).zoom = ZOOM[level];
-    // Clear any legacy body-level zoom that may have been persisted.
-    (document.body.style as any).zoom = "";
+    setLevelState(getStored());
+  }, []);
 
-    // After the browser re-lays out with the new zoom, reset scroll to the true top
-    // if the user was still within the hero area — prevents zoom-induced scroll drift.
+  useEffect(() => {
+    (document.documentElement.style as CSSStyleDeclaration & { zoom?: string }).zoom = ZOOM[level];
+    (document.body.style as CSSStyleDeclaration & { zoom?: string }).zoom = "";
+
     requestAnimationFrame(() => {
       if (window.scrollY < window.innerHeight) {
         window.scrollTo({ top: 0, behavior: "instant" } as ScrollToOptions);

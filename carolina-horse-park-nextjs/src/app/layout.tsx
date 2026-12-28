@@ -1,29 +1,48 @@
 import type { Metadata } from "next";
-// Global styles — same chain the Vite app used (fonts -> tailwind -> theme).
+import { headers } from "next/headers";
 import "../styles/index.css";
+import { CmsProvider } from "./cms/CmsProvider";
+import { loadSiteCms } from "./cms/load";
+import { SiteChrome } from "./SiteChrome";
 
-export const metadata: Metadata = {
-  title: "Carolina Horse Park Foundation",
-  description:
-    "Carolina Horse Park Foundation — equestrian events, facilities, and community programs.",
-  metadataBase: new URL("https://carolinahorsepark.com"),
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.png", type: "image/png" },
-    ],
-    apple: [{ url: "/favicon.png", type: "image/png" }],
-  },
-};
+function isProductionHost(host: string | null) {
+  return host === "carolinahorsepark.com" || host === "www.carolinahorsepark.com";
+}
 
-export default function RootLayout({
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await loadSiteCms();
+  const host = (await headers()).get("host");
+  const preview = !isProductionHost(host);
+  const favicon = cms.siteSettings.faviconUrl || "/favicon.png";
+
+  return {
+    metadataBase: new URL("https://carolinahorsepark.com"),
+    title: "Carolina Horse Park",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: favicon },
+      ],
+      apple: [{ url: favicon }],
+    },
+    robots: preview ? { index: false, follow: false } : undefined,
+  };
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const cms = await loadSiteCms();
+
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <CmsProvider value={cms}>
+          <SiteChrome>{children}</SiteChrome>
+        </CmsProvider>
+      </body>
     </html>
   );
 }

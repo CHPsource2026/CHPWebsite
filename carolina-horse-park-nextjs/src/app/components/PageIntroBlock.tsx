@@ -1,4 +1,6 @@
-import { Link } from "react-router";
+"use client";
+
+import { Link } from "../compat/navigation";
 import { ChevronRight } from "lucide-react";
 
 interface Crumb {
@@ -15,7 +17,7 @@ interface PageIntroBlockProps {
 
 export function PageIntroBlock({ crumbs, tagline, accentColor, theme = "light" }: PageIntroBlockProps) {
   const headingColor = theme === "dark" ? "var(--cream)" : "#1a2b1f";
-  const mutedColor   = theme === "dark" ? "rgba(240,235,224,0.5)" : "rgba(26,43,31,0.5)";
+  const mutedColor   = theme === "dark" ? "rgba(240,235,224,0.82)" : "rgba(26,43,31,0.78)";
 
   return (
     <div className="max-w-7xl mx-auto px-8 md:px-16 pt-(--section-space) pb-2">
@@ -25,7 +27,7 @@ export function PageIntroBlock({ crumbs, tagline, accentColor, theme = "light" }
           to="/"
           style={{
             fontFamily: "'Space Mono', monospace",
-            fontSize: "11px",
+            fontSize: "12px",
             color: mutedColor,
             letterSpacing: "0.12em",
             textTransform: "uppercase",
@@ -42,7 +44,7 @@ export function PageIntroBlock({ crumbs, tagline, accentColor, theme = "light" }
                 to={crumb.href}
                 style={{
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: "11px",
+                  fontSize: "12px",
                   color: i === crumbs.length - 1 ? accentColor : mutedColor,
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
@@ -55,7 +57,7 @@ export function PageIntroBlock({ crumbs, tagline, accentColor, theme = "light" }
               <span
                 style={{
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: "11px",
+                  fontSize: "12px",
                   color: i === crumbs.length - 1 ? accentColor : mutedColor,
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",

@@ -1,12 +1,14 @@
+"use client";
+
 import { motion } from "motion/react";
-import { Link } from "react-router";
+import { Link } from "../compat/navigation";
 import { Calendar, Flag, Zap, Target } from "lucide-react";
 
 const ACCENT = "#4a7c59";
 const GOLD = "#c9a84c";
 const BG = "#f0ece0";
 const HEADING = "#1a2b1f";
-const BODY = "rgba(26,43,31,0.65)";
+const BODY = "rgba(26,43,31,0.78)";
 const CARD = "#ffffff";
 const BORDER = `${ACCENT}35`;
 
@@ -95,7 +97,7 @@ export function DrivingEventsPage() {
               className="inline-flex items-center gap-2 mb-4 px-3 py-1"
               style={{ background: `${ACCENT}22`, border: `1px solid ${ACCENT}55`, borderRadius: "4px" }}
             >
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "#ffffff", letterSpacing: "0.2em", textTransform: "uppercase" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "#ffffff", letterSpacing: "0.2em", textTransform: "uppercase" }}>
                 Combined Driving · Carolina Horse Park
               </span>
             </div>
@@ -106,7 +108,7 @@ export function DrivingEventsPage() {
             </h1>
             <p
               className="mt-3"
-              style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,235,224,0.65)", maxWidth: "520px", lineHeight: 1.6 }}
+              style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,235,224,0.82)", maxWidth: "520px", lineHeight: 1.6 }}
             >
               More than 20 years of combined driving history — and a world-class ADS/USEF CT/CDE returning in April 2027.
             </p>
@@ -131,7 +133,7 @@ export function DrivingEventsPage() {
         {/* History intro */}
         <div className="mb-8 md:mb-10 grid md:grid-cols-5 gap-8 md:gap-12 items-start">
           <div className="md:col-span-3">
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
               20+ Years of History
             </span>
             <h2
@@ -193,7 +195,7 @@ export function DrivingEventsPage() {
               />
               <figcaption
                 className="px-4 py-3"
-                style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: BODY, letterSpacing: "0.12em", textTransform: "uppercase" }}
+                style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.12em", textTransform: "uppercase" }}
               >
                 Photo: Liz Murray
               </figcaption>
@@ -202,7 +204,7 @@ export function DrivingEventsPage() {
               className="p-8"
               style={{ background: CARD, border: `1px solid ${BORDER}`, borderLeft: `4px solid ${GOLD}`, borderRadius: "8px", boxShadow: "0 2px 14px rgba(26,43,31,0.06)" }}
             >
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                 Coming April 2027
               </span>
               <h3
@@ -223,7 +225,7 @@ export function DrivingEventsPage() {
           className="mb-8 md:mb-10 p-6 md:p-10"
           style={{ background: HEADING, borderRadius: "10px" }}
         >
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.8 }}>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.8 }}>
             April 30 – May 2, 2027
           </span>
           <h2
@@ -251,7 +253,7 @@ export function DrivingEventsPage() {
             />
             <figcaption
               className="absolute bottom-0 right-0 px-4 py-2"
-              style={{ background: "rgba(12,20,15,0.78)", fontFamily: "'Space Mono', monospace", fontSize: "9px", color: "rgba(240,236,224,0.8)", letterSpacing: "0.12em", textTransform: "uppercase" }}
+              style={{ background: "rgba(12,20,15,0.78)", fontFamily: "'Space Mono', monospace", fontSize: "12px", color: "rgba(240,236,224,0.8)", letterSpacing: "0.12em", textTransform: "uppercase" }}
             >
               Photo: Wendy O&apos;Brien
             </figcaption>
@@ -277,7 +279,7 @@ export function DrivingEventsPage() {
                 >
                   {org.name}
                 </div>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.65)", lineHeight: 1.7 }}>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>
                   {org.description}
                 </p>
                 <a
@@ -297,7 +299,7 @@ export function DrivingEventsPage() {
         <div className="mb-8 md:mb-10">
           <div className="mb-6 md:mb-8 grid md:grid-cols-5 gap-8 md:gap-12 items-center">
             <div className="md:col-span-3">
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: ACCENT, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                 The Sport
               </span>
               <h2
@@ -323,7 +325,7 @@ export function DrivingEventsPage() {
               />
               <figcaption
                 className="px-4 py-3"
-                style={{ fontFamily: "'Space Mono', monospace", fontSize: "9px", color: BODY, letterSpacing: "0.12em", textTransform: "uppercase" }}
+                style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: BODY, letterSpacing: "0.12em", textTransform: "uppercase" }}
               >
                 Photo: Deb Branson
               </figcaption>
