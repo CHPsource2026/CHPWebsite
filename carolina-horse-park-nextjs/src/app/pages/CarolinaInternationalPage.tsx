@@ -651,8 +651,8 @@ export function CarolinaInternationalPage() {
                 </p>
                 <div className="flex flex-col gap-4">
                   {[
-                    { day: "Thursday & Friday",  desc: "Large party tent at FEI Dressage with closed-circuit TV and livestream commentary.\nReserved tables available." },
-                    { day: "Saturday – Daily 8am to 4pm", desc: "Large party tent at FEI Show Jumping with closed-circuit TV and livestream commentary.\nReserved tables available." },
+                    { day: "Thursday & Friday",  desc: "Large party tent at FEI Dressage.\nReserved tables available." },
+                    { day: "Saturday – Daily 8am to 4pm", desc: "Large party tent at FEI Show Jumping.\nReserved tables available." },
                     { day: "Saturday 4–6pm",      desc: "FEI Awards & Competitor Party – Celebrate the week's champions!" },
                     { day: "Artist in Residence", desc: "Larissa Lycholai creates a custom painting throughout the event; artwork on display and available for purchase." },
                   ].map((item) => (
@@ -774,7 +774,7 @@ export function CarolinaInternationalPage() {
                 {" "}We are proud to offer FEI Stabling options in addition to our permanent stabling.
               </p>
               <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", color: BODY, lineHeight: 1.7 }}>
-                Stabling Manager: <strong style={{ color: HEADING }}>To Be Announced.</strong>
+                Stabling Manager: <strong style={{ color: HEADING }}>Rachel Livermore</strong>
               </p>
             </div>
             <div className="p-7" style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: "10px" }}>
@@ -787,7 +787,7 @@ export function CarolinaInternationalPage() {
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
                 {[
                   "On-site at Carolina Horse Park",
-                  "$50 per night — water & electric hookups",
+                  "$65 per night — water & electric hookups",
                   "30-amp outlets; converter required for 50-amp",
                   "Some sites share water — bring a water splitter",
                   "Reservations made through the show secretary",
@@ -1008,10 +1008,41 @@ export function CarolinaInternationalPage() {
         </div>
       </section>
 
+      <CarolinaInternationalSponsors />
+
       {/* ── Photo Gallery ──────────────────────────────────────────────────── */}
       <GallerySection />
 
 
     </div>
+  );
+}
+
+const carolinaInternationalSponsors: ReadonlyArray<{ name: string; logo: string }> = [];
+
+function CarolinaInternationalSponsors() {
+  return (
+    <section aria-labelledby="carolina-international-sponsors" className="py-8 md:py-10" style={{ background: BG }}>
+      <div className="mx-auto max-w-7xl px-6 text-center md:px-16">
+        <div aria-hidden="true" className="mx-auto mb-4 h-0.5 w-10" style={{ background: GOLD }} />
+        <h2 id="carolina-international-sponsors" className="text-2xl font-bold md:text-4xl" style={{ fontFamily: "'Playfair Display', serif", color: HEADING }}>
+          2027 Carolina International Sponsors
+        </h2>
+        {carolinaInternationalSponsors.length > 0 ? (
+          <ul className="mt-6 grid list-none grid-cols-1 gap-3 p-0 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {carolinaInternationalSponsors.map(({ name, logo }) => (
+              <li key={name} className="min-w-0 rounded-lg border bg-white px-4 py-4" style={{ borderColor: BORDER }}>
+                <ImageWithFallback src={logo} alt="" loading="lazy" className="h-20 w-full object-contain" />
+                <span className="mt-2 block text-sm font-semibold" style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>{name}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 text-base" style={{ fontFamily: "'Outfit', sans-serif", color: HEADING }}>
+            Sponsor logos will be posted here.
+          </p>
+        )}
+      </div>
+    </section>
   );
 }
