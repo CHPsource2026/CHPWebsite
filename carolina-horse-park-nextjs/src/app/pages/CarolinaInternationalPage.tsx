@@ -651,7 +651,8 @@ export function CarolinaInternationalPage() {
                 </p>
                 <div className="flex flex-col gap-4">
                   {[
-                    { day: "Thursday & Friday",  desc: "Large party tent at FEI Dressage.\nReserved tables available." },
+                    { day: "Thursday Daily 8am to 4pm", desc: "Large party tent at FEI Dressage.\nReserved tables available." },
+                    { day: "Friday Daily 8am to 4pm", desc: "Large party tent at FEI Show Jumping.\nReserved tables available." },
                     { day: "Saturday – Daily 8am to 4pm", desc: "Large party tent at FEI Show Jumping.\nReserved tables available." },
                     { day: "Saturday 4–6pm",      desc: "FEI Awards & Competitor Party – Celebrate the week's champions!" },
                     { day: "Artist in Residence", desc: "Larissa Lycholai creates a custom painting throughout the event; artwork on display and available for purchase." },
