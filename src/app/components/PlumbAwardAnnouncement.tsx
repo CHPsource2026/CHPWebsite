@@ -1,5 +1,8 @@
 import { useEffect } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { NewsStoryDetails } from "./NewsStoryDetails";
+
+const title = "The Better & Better / J. Michael Plumb Award";
 
 const sections = [
   {
@@ -42,7 +45,10 @@ export function PlumbAwardAnnouncement() {
   useEffect(() => {
     if (window.location.hash !== "#plumb-award") return;
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById("plumb-award")?.scrollIntoView();
+      const award = document.getElementById("plumb-award");
+      const details = award?.querySelector("details");
+      if (details) details.open = true;
+      award?.scrollIntoView();
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
@@ -50,20 +56,24 @@ export function PlumbAwardAnnouncement() {
   return (
     <section id="plumb-award" aria-labelledby="plumb-award-title" className="scroll-mt-28">
       <article className="rounded-xl border border-[#1a2b1f]/11 bg-white p-7 shadow-[0_14px_38px_rgba(26,43,31,0.08)] md:p-10 lg:p-12">
-        <header className="mb-7 border-b border-[#1a2b1f]/11 pb-6">
+        <header className="mb-3">
           <span className="mb-4 inline-block rounded bg-[#e8e4d6] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#1a2b1f]">
             Award Announcement
           </span>
           <h3 id="plumb-award-title" className="font-bold leading-[1.15] text-[#1a2b1f]" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.65rem, 3vw, 2.45rem)" }}>
-            The Better & Better / J. Michael Plumb Award
+            {title}
           </h3>
-          <div className="mt-4 space-y-1 text-[15px] leading-relaxed text-[#48574c]" style={{ fontFamily: "'Outfit', sans-serif" }}>
+          <p className="mt-4 text-[15px] leading-relaxed text-[#48574c]" style={{ fontFamily: "'Outfit', sans-serif" }}>
+            The inaugural award includes a $5,000 training grant and recognizes an emerging horse-and-rider partnership at the 2027 Carolina International.
+          </p>
+        </header>
+        <NewsStoryDetails title={title}>
+          <div className="mb-6 space-y-1 text-[15px] leading-relaxed text-[#48574c]" style={{ fontFamily: "'Outfit', sans-serif" }}>
             <p className="text-lg font-semibold text-[#1a2b1f]">Celebrating Horsemanship, Partnership &amp; Potential</p>
             <p>Presented annually at the Carolina International CCI &amp; Horse Trial</p>
             <p>Inaugural Award | March 18–21, 2027</p>
             <p>Available for 3* and 4* Eventers</p>
           </div>
-        </header>
         <div className="flow-root max-w-[104ch] space-y-7 text-[15px] leading-[1.82] text-[#48574c]" style={{ fontFamily: "'Outfit', sans-serif" }}>
           <ImageWithFallback
             src="/assets/j-michael-plumb-group.jpg"
@@ -90,6 +100,7 @@ export function PlumbAwardAnnouncement() {
             Honoring an extraordinary legacy while investing in the next generation of equestrian talent.
           </p>
         </div>
+        </NewsStoryDetails>
       </article>
     </section>
   );

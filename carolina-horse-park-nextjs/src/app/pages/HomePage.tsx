@@ -7,13 +7,13 @@ import { EventCalendar } from "../components/EventCalendar";
 import { DonorPortal } from "../components/DonorPortal";
 import { AboutSection, SponsorsSection } from "../components/SponsorsAndFooter";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { yearEndReflection } from "../components/YearEndReflection";
 const legacyPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/untitled-3249_Topaz_Gigapixel_2x_scale.webp";
 const competitionPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/485404783_1371835394048376_7856288884755226051_n.webp";
 const communityPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/500411059_18478785838068973_1998526646611955983_n.webp";
 const stewardshipPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/482237174_1365299521368630_794251326262252660_n.webp";
 const legacyBuildingPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/484977105_1370095347555714_7175782897452981655_n.webp";
 const educationalPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/2024-11-10CHP-WHESFullShoot-4379.webp";
-const newsDeskPhoto = "https://cms.carolinahorsepark.com/wp-content/uploads/2026/09/A090D549-7274-494B-B145-82063C06A89C.webp";
 
 // Temporary homepage promo. Set to false to take the section down.
 const showNewsDesk = true;
@@ -142,8 +142,8 @@ function NewsDeskSection() {
     <section className="px-6 md:px-16 pb-(--section-space)" aria-labelledby="news-desk-heading">
       <div className="max-w-7xl mx-auto">
         <a
-          href="/about/news-media"
-          className="grid items-center gap-8 overflow-hidden md:grid-cols-[minmax(200px,280px)_1fr] md:gap-12"
+          href={`/about/news-media#${yearEndReflection.id}`}
+          className="grid items-center gap-8 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a84c] md:grid-cols-[minmax(200px,280px)_1fr] md:gap-12"
           style={{
             textDecoration: "none",
             background: "rgba(240,236,224,0.04)",
@@ -151,15 +151,12 @@ function NewsDeskSection() {
             borderRadius: "10px",
           }}
         >
-          <img
-            src={newsDeskPhoto}
-            alt="A woman stands beside a horse and its mounted rider outside a barn."
-            className="h-full max-h-[460px] w-full object-contain md:max-h-none"
-            style={{ background: "#e8e4d6" }}
-          />
+          <div className="relative min-h-[180px] self-stretch bg-[#1a2b1f]">
+            <ImageWithFallback src={legacyPhoto} alt="The Carolina Horse Park clock tower at golden hour" className="absolute inset-0 h-full w-full object-cover object-left" />
+          </div>
           <div className="px-6 pb-8 md:px-2 md:py-10 md:pr-12">
             <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "12px", color: GOLD, letterSpacing: "0.2em", textTransform: "uppercase" }}>
-              December 17, 2026
+              2026 Year-End Reflection
             </span>
             <h2
               id="news-desk-heading"
@@ -169,13 +166,13 @@ function NewsDeskSection() {
               From the News Desk
             </h2>
             <p className="mt-5" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.25rem, 2vw, 1.6rem)", fontWeight: 600, color: "#f0ece0", lineHeight: 1.3 }}>
-              Carolina Horse Park Unveils Faith Caldwell Memorial Dedication plus Announcement of 2027 Charitable Partners
+              {yearEndReflection.title}
             </p>
             <p className="mt-4 max-w-2xl" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "16px", color: "rgba(240,236,224,0.82)", lineHeight: 1.7 }}>
-              The Carolina Horse Park Foundation announced a landmark milestone in its mission of stewardship and community impact honoring the late equestrian visionary Faith Caldwell alongside seven new official Charitable Partners for 2027.
+              {yearEndReflection.introduction}
             </p>
-            <span className="mt-6 inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>
-              Read the latest <ArrowRight size={15} />
+            <span className="mt-6 inline-flex items-center gap-2" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "14px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: GOLD }}>
+              Read the full reflection <ArrowRight size={15} aria-hidden="true" />
             </span>
           </div>
         </a>

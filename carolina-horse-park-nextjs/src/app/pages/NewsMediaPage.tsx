@@ -5,6 +5,8 @@ import { CalendarDays, ExternalLink, Mail, Newspaper } from "lucide-react";
 import { SubPageHero } from "../components/SubPageHero";
 import { PageIntroBlock } from "../components/PageIntroBlock";
 import { PlumbAwardAnnouncement } from "../components/PlumbAwardAnnouncement";
+import { NewsStoryDetails } from "../components/NewsStoryDetails";
+import { YearEndReflection } from "../components/YearEndReflection";
 import { SponsorsSection } from "../components/SponsorsAndFooter";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
@@ -122,11 +124,12 @@ export function NewsMediaPage() {
               }}
             >
               <Newspaper size={14} color={ACCENT} />
-              {articles.length + 1} {articles.length === 0 ? "Story" : "Stories"}
+              {articles.length + 2} Stories
             </div>
           </div>
 
           <div className="flex flex-col gap-8">
+            <YearEndReflection />
             <PlumbAwardAnnouncement />
             {articles.map((article, index) => (
               <motion.article
@@ -143,8 +146,8 @@ export function NewsMediaPage() {
                   boxShadow: "0 14px 38px rgba(26,43,31,0.08)",
                 }}
               >
-                {article.image && <div className="relative min-h-[300px] lg:min-h-[480px] overflow-hidden" style={{ background: BG2 }}>
-                  <img
+                {article.image && <div className="relative min-h-[180px] lg:min-h-[230px] overflow-hidden" style={{ background: BG2 }}>
+                  <ImageWithFallback
                     src={article.image}
                     alt={article.imageAlt}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-[1.02]"
@@ -213,6 +216,10 @@ export function NewsMediaPage() {
                       {article.subtitle}
                     </p>
                   )}
+                  <p className="text-[15px] leading-[1.82]" style={{ fontFamily: "'Outfit', sans-serif", color: BODY }}>
+                    {article.summary[0]}
+                  </p>
+                  <NewsStoryDetails title={article.title}>
                   <div className="flow-root">
                     {article.pressPhoto && (
                       <ImageWithFallback
@@ -223,7 +230,7 @@ export function NewsMediaPage() {
                       />
                     )}
 
-                    {article.summary.map((paragraph) => (
+                    {article.summary.slice(1).map((paragraph) => (
                       <p
                         key={paragraph}
                         style={{
@@ -258,45 +265,31 @@ export function NewsMediaPage() {
                     </div>
                   )}
 
-                  {article.url && <>
+                  {article.url && (
                   <div className="flex flex-wrap items-center gap-4 mt-5">
                     <a
                       href={article.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 transition-opacity duration-150 hover:opacity-85"
+                      className="inline-flex min-h-11 items-center gap-2 px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-4"
                       style={{
                         background: ACCENT,
                         color: "#fff",
                         borderRadius: "6px",
                         fontFamily: "'Outfit', sans-serif",
-                        fontSize: "12px",
+                        fontSize: "14px",
                         fontWeight: 700,
                         letterSpacing: "0.09em",
                         textTransform: "uppercase",
                         textDecoration: "none",
                       }}
                     >
-                      Read on Eventing Nation <ExternalLink size={13} />
+                      Read on Eventing Nation <ExternalLink size={13} aria-hidden="true" />
                     </a>
                   </div>
 
-                  <a
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 break-all"
-                    style={{
-                      fontFamily: "'Space Mono', monospace",
-                      fontSize: "12px",
-                      color: "rgba(26,43,31,0.78)",
-                      lineHeight: 1.6,
-                      textDecoration: "none",
-                    }}
-                  >
-                    {article.url}
-                  </a>
-                  </>}
+                  )}
+                  </NewsStoryDetails>
                 </div>
               </motion.article>
             ))}
